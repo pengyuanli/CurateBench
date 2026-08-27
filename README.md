@@ -1,19 +1,21 @@
 # CurateBench
 
-**Training and evaluating 7–8B language models for evidence-grounded biomedical curation**
+**Training and evaluating language models for evidence-grounded biomedical curation**
 
 CurateBench adapts open-weight language models to workflows used by professional
 biological database curators. It combines Alliance/WormBase annotations,
 ontology metadata, and PMC full text to construct supervised fine-tuning (SFT)
 data and evaluate whether generated facts are supported by experimental evidence.
 
-The current training track targets
+The current pilot configurations use
 [Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct)
-(7.61B parameters) and
+and
 [Granite-3.3-8B-Instruct](https://huggingface.co/ibm-granite/granite-3.3-8b-instruct)
-(8B parameters) with 4-bit QLoRA. This repository versions deterministic
-PMID-level data splits, training configurations, trainer code, and evaluation
-infrastructure. Checkpoints and full-text corpora are excluded because of size.
+with 4-bit QLoRA. The pipeline is model-agnostic and is intended to extend to
+additional model families and larger-scale models. This repository versions
+deterministic PMID-level data splits, training configurations, trainer code, and
+evaluation infrastructure. Checkpoints and full-text corpora are excluded
+because of size.
 
 ## Motivation
 
@@ -31,7 +33,7 @@ Alliance/WormBase annotations + GO/DO/WBbt/ECO + PMC BioC full text
                               │
                 ┌─────────────┴─────────────┐
                 ▼                           ▼
-       Base-model evaluation          7–8B QLoRA SFT
+       Base-model evaluation        QLoRA / full SFT
                 │                           │
                 └─────────────┬─────────────┘
                               ▼
@@ -47,9 +49,9 @@ types planned.
 
 ## People, supervision, and research context
 
-This work is being developed by a **Caltech student researcher** under the
-supervision of **Dr. Pengyuan Li**, in collaboration with the
-**MIT–IBM Watson AI Lab**. Dr. Li is a Research Staff Member at the MIT–IBM
+CurateBench is developed under the supervision of **Dr. Pengyuan Li**, in
+collaboration with the **MIT–IBM Watson AI Lab** and **Caltech**. Dr. Li is a
+Research Staff Member at the MIT–IBM
 Watson AI Lab, an adjunct faculty member at the University of Delaware, and a
 member of the Alliance of Genome Resources.
 
@@ -127,13 +129,13 @@ checkpointing, and an effective batch size of 16. Both configs target attention
 (`q/k/v/o`) and MLP (`gate/up/down`) projections. Sequence length is initially
 4096 tokens; longer-context experiments can be introduced after the pilot runs.
 
-| Family | Model | Size | Adaptation | Status | Baseline P/R/F1 | Post-SFT P/R/F1 |
-|---|---|---:|---|---|---|---|
-| Qwen | Qwen2.5-7B-Instruct | 7.61B | 4-bit QLoRA | Configured / experiments ongoing | TBD | TBD |
-| Granite | Granite-3.3-8B-Instruct | 8B | 4-bit QLoRA | Configured | TBD | TBD |
-| Phi | TBD | ≥7B target | SFT | Not tested | — | — |
-| Gemma | TBD | ≥7B target | SFT | Not tested | — | — |
-| InternVL | TBD | ≥7B target | Multimodal SFT | Not tested | — | — |
+| Family | Current model/configuration | Adaptation | Status | Baseline P/R/F1 | Post-SFT P/R/F1 |
+|---|---|---|---|---|---|
+| Qwen | Qwen2.5-7B-Instruct | 4-bit QLoRA | Configured / experiments ongoing | TBD | TBD |
+| Granite | Granite-3.3-8B-Instruct | 4-bit QLoRA | Configured | TBD | TBD |
+| Phi | TBD | SFT | Not tested | — | — |
+| Gemma | TBD | SFT | Not tested | — | — |
+| InternVL | TBD | Multimodal SFT | Not tested | — | — |
 
 `TBD` values are populated only from saved predictions and reproducible logs.
 Status is tracked in [`results/experiment_status.csv`](results/experiment_status.csv).
@@ -144,8 +146,8 @@ Status is tracked in [`results/experiment_status.csv`](results/experiment_status
 |---|---|---|
 | SFT dataset builder | [`src/build_sft_dataset.py`](src/build_sft_dataset.py) | Converts aligned papers into chat JSONL and assigns deterministic PMID splits |
 | QLoRA trainer | [`src/train_qlora.py`](src/train_qlora.py) | Loads a 4-bit base model, attaches LoRA adapters, trains, evaluates, and saves metrics |
-| Qwen configuration | [`configs/qwen2.5-7b-qlora.yaml`](configs/qwen2.5-7b-qlora.yaml) | Reproducible Qwen2.5-7B hyperparameters |
-| Granite configuration | [`configs/granite-3.3-8b-qlora.yaml`](configs/granite-3.3-8b-qlora.yaml) | Reproducible Granite 3.3 8B hyperparameters |
+| Qwen configuration | [`configs/qwen2.5-7b-qlora.yaml`](configs/qwen2.5-7b-qlora.yaml) | Reproducible Qwen pilot hyperparameters |
+| Granite configuration | [`configs/granite-3.3-8b-qlora.yaml`](configs/granite-3.3-8b-qlora.yaml) | Reproducible Granite pilot hyperparameters |
 | Training notebook | [`notebooks/04_Qwen_Granite_QLoRA_SFT.ipynb`](notebooks/04_Qwen_Granite_QLoRA_SFT.ipynb) | End-to-end dataset build, training launch, and metrics inspection |
 | Experiment registry | [`results/experiment_status.csv`](results/experiment_status.csv) | Tracks configured/completed runs and baseline/post-SFT scores |
 | Run-log policy | [`results/README.md`](results/README.md) | Required metadata and log layout for completed experiments |

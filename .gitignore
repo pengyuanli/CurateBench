@@ -38,6 +38,17 @@ env/
 /Alliance_Groundtruth_wb_20260125.json
 /Alliance_Groundtruth_wb_20260125(1).json
 
+# Root-level data sources are retained for legacy notebook paths. Curated copies
+# intended for GitHub live under data/.
+/Alliance_selected_papers_gold.json
+/Alliance_selected_papers_balanced.json
+/Alliance_Groundtruth_wb_20260125_selected.json
+/disease_annotations_wb_20260125.json
+/Disease_Groundtruth_wb_20260125.json
+/evidence_ontology_obo.json
+/expression_ontology_obo.json
+/disease_ontology_obo.json
+
 # Duplicate downloaded copies; canonical files without "(1)" remain eligible
 /*(1).json
 
@@ -59,4 +70,3 @@ env/
 *.log
 *.tmp
 *.temp
-

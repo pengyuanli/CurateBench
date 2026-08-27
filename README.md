@@ -45,6 +45,29 @@ The initial benchmark focuses on *C. elegans* annotations from the Alliance of
 Genome Resources and WormBase, with expansion to other organisms and annotation
 types planned.
 
+## People, supervision, and research context
+
+This work is being developed by a **Caltech student researcher** under the
+supervision of **Dr. Pengyuan Li**, in collaboration with the
+**MIT–IBM Watson AI Lab**. Dr. Li is a Research Staff Member at the MIT–IBM
+Watson AI Lab, an adjunct faculty member at the University of Delaware, and a
+member of the Alliance of Genome Resources.
+
+CurateBench was presented by Dr. Li as the third invited talk/demo in the
+International Society for Biocuration's **February 9, 2026 AI in Biocuration
+Workshop**:
+
+- [Workshop program — Virtual Biocuration Conference Series 2026](https://www.biocuration.org/events/biocuration2026-virtual/)
+- [Conference recording — CurateBench segment/Part 3](https://www.youtube.com/watch?v=jXHmHHLp9q0&t=1956s)
+- [Project presentation slides](docs/BioCurateBench_20260412.pptx)
+
+The workshop placed CurateBench alongside work on curator-in-the-loop agentic
+AI, multi-agent literature curation, and ontology curation. The broader research
+motivation is discussed in
+[“AI in biocuration: challenges, opportunities, and a roadmap for sustainable integration”](https://doi.org/10.1093/bioadv/vbag102),
+which includes Dr. Li as a co-author and emphasizes provenance, human validation,
+domain-specific datasets, model quality, and hallucination control.
+
 ## Research tasks
 
 **Task 1 — ontology-aligned fact extraction.** Given a paper, extract structured
@@ -115,7 +138,7 @@ checkpointing, and an effective batch size of 16. Both configs target attention
 `TBD` values are populated only from saved predictions and reproducible logs.
 Status is tracked in [`results/experiment_status.csv`](results/experiment_status.csv).
 
-### Training code and run evidence
+### Training implementation and artifacts
 
 | Artifact | Link | Purpose |
 |---|---|---|

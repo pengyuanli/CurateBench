@@ -1,0 +1,7 @@
+model,parameters,method,status,baseline_precision,baseline_recall,baseline_f1,post_sft_precision,post_sft_recall,post_sft_f1,artifacts
+Qwen/Qwen2.5-7B-Instruct,7.61B,QLoRA,configured,,,,,,,configs/qwen2.5-7b-qlora.yaml
+ibm-granite/granite-3.3-8b-instruct,8B,QLoRA,configured,,,,,,,configs/granite-3.3-8b-qlora.yaml
+Phi,TBD,SFT,not tested,,,,,,,
+Gemma,TBD,SFT,not tested,,,,,,,
+InternVL,TBD,SFT,not tested,,,,,,,
+

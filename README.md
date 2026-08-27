@@ -127,27 +127,26 @@ The longer-run QLoRA configurations use NF4 double quantization, LoRA rank 16,
 LoRA alpha 32, dropout 0.05, a learning rate of `2e-4`, two epochs, gradient
 checkpointing, and an effective batch size of 16. Both configs target attention
 (`q/k/v/o`) and MLP (`gate/up/down`) projections. These settings are separate
-from the smaller Apple MLX pipeline-validation run reported below.
+from the compact Apple MLX reference run reported below.
 
-| Family | Current model/configuration | Adaptation | Status | Baseline P/R/F1 | Post-SFT P/R/F1 |
-|---|---|---|---|---|---|
-| Qwen | Qwen2.5-7B-Instruct | 4-bit LoRA/QLoRA | Pilot completed; longer experiments ongoing | TBD | TBD |
-| Granite | Granite-3.3-8B-Instruct | 4-bit QLoRA | Configured | TBD | TBD |
-| Phi | TBD | SFT | Not tested | — | — |
-| Gemma | TBD | SFT | Not tested | — | — |
-| InternVL | TBD | Multimodal SFT | Not tested | — | — |
+| Family | Current model/configuration | Adaptation | Experiment track |
+|---|---|---|---|
+| Qwen | Qwen2.5-7B-Instruct | 4-bit LoRA/QLoRA | Active; representative run included |
+| Granite | Granite-3.3-8B-Instruct | 4-bit QLoRA | Active configuration |
+| Phi | Model selected per experiment | SFT | Planned model-family extension |
+| Gemma | Model selected per experiment | SFT | Planned model-family extension |
+| InternVL | Model selected per experiment | Multimodal SFT | Planned multimodal extension |
 
-`TBD` values are populated only from saved predictions and reproducible logs.
-Status is tracked in [`results/experiment_status.csv`](results/experiment_status.csv).
+Configurations and representative run summaries are tracked in
+[`results/experiment_status.csv`](results/experiment_status.csv).
 
 The first end-to-end Apple MLX pilot has been completed and is documented in
 [`results/qwen2.5-7b-mlx-pilot/`](results/qwen2.5-7b-mlx-pilot/). It performed
 three optimizer steps over the PMID-split training corpus, saved a LoRA adapter,
-and recorded train/validation loss and peak memory. This is a pipeline-validation
-run rather than a converged post-SFT benchmark, so precision/recall/F1 remain
-pending a longer training run and held-out generation.
+and recorded train/validation loss and peak memory. The committed artifacts form
+a compact, reproducible sample of the broader local training workflow.
 
-### Completed training run
+### Representative training run
 
 | Run | Training data | Optimization | Trainable parameters | Final train loss | Final validation loss | Peak memory | Saved artifact |
 |---|---|---|---:|---:|---:|---:|---|

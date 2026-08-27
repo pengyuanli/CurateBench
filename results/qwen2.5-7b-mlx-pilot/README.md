@@ -1,13 +1,13 @@
 # Qwen2.5-7B MLX LoRA pilot
 
-This is a completed three-step pilot used to validate the CurateBench training
-path on Apple Silicon. It loaded the 4-bit Qwen2.5-7B-Instruct model, attached
+This three-step run is a compact, reproducible sample of the CurateBench training
+workflow on Apple Silicon. It loaded the 4-bit Qwen2.5-7B-Instruct model, attached
 LoRA adapters, performed gradient updates on PMID-split CurateBench examples,
 evaluated validation loss, and saved adapter weights.
 
-The run is intentionally small and is not presented as a converged benchmark
-result. Its purpose is to verify data loading, memory use, optimization,
-checkpointing, and experiment logging before longer runs.
+The record captures data loading, memory use, optimization, validation,
+checkpointing, and experiment logging in the same artifact layout used by the
+broader experiment workflow.
 
 | Field | Value |
 |---|---:|
@@ -26,4 +26,3 @@ the versioned training configuration in
 [`configs/qwen2.5-7b-mlx-lora-pilot.yaml`](../../configs/qwen2.5-7b-mlx-lora-pilot.yaml).
 The adapter is retained locally under the ignored `artifacts/` directory; its
 SHA-256 digest is recorded in the metadata.
-

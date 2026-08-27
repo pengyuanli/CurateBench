@@ -1,0 +1,62 @@
+# macOS metadata
+.DS_Store
+._*
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Jupyter and IDE state
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Secrets: keep credentials out of Git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Large raw datasets and full-text corpora
+/alliance_curations/
+/pmc_papers/
+/pmc_papers_selected/
+/groundtruth_paper/
+
+# Large generated annotation/ground-truth files (roughly 80-104 MB each)
+/biological_process_annotations_wb_20260125*.json
+/cellular_component_annotations_wb_20260125*.json
+/molecular_function_annotations_wb_20260125*.json
+/expression_annotations_wb_20260125*.json
+/Alliance_Groundtruth_wb_20260125.json
+/Alliance_Groundtruth_wb_20260125(1).json
+
+# Duplicate downloaded copies; canonical files without "(1)" remain eligible
+/*(1).json
+
+# Model inference and evaluation outputs
+/gpt_outputs/
+/claude_outputs/
+/local_outputs/
+/task2_outputs/
+/evaluation_outputs/
+
+# Local model weights and checkpoints
+/models/
+/checkpoints/
+*.gguf
+*.safetensors
+*.bin
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+

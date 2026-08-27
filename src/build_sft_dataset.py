@@ -32,7 +32,9 @@ def main():
         random.Random(a.seed).shuffle(rows)
         with open(out/f"{split}.jsonl","w") as f:
             for row in rows: f.write(json.dumps(row,ensure_ascii=False)+"\n")
+    # MLX-LM names the validation file valid.jsonl.
+    with open(out/"valid.jsonl", "w") as f:
+        for row in buckets["validation"]: f.write(json.dumps(row,ensure_ascii=False)+"\n")
     manifest={"seed":a.seed,"split_unit":"PMID","counts":{k:len(v) for k,v in buckets.items()},"source":a.ground_truth}
     json.dump(manifest,open(out/"manifest.json","w"),indent=2); print(json.dumps(manifest,indent=2))
 if __name__ == "__main__": main()
-

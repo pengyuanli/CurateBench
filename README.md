@@ -123,15 +123,15 @@ PMID (80/10/10), preventing material from the same paper from crossing train and
 evaluation partitions. QLoRA freezes the 4-bit base model and trains rank-16
 adapters over attention and MLP projection layers.
 
-The implemented training recipe uses NF4 double quantization, LoRA rank 16,
+The longer-run QLoRA configurations use NF4 double quantization, LoRA rank 16,
 LoRA alpha 32, dropout 0.05, a learning rate of `2e-4`, two epochs, gradient
 checkpointing, and an effective batch size of 16. Both configs target attention
-(`q/k/v/o`) and MLP (`gate/up/down`) projections. Sequence length is initially
-4096 tokens; longer-context experiments can be introduced after the pilot runs.
+(`q/k/v/o`) and MLP (`gate/up/down`) projections. These settings are separate
+from the smaller Apple MLX pipeline-validation run reported below.
 
 | Family | Current model/configuration | Adaptation | Status | Baseline P/R/F1 | Post-SFT P/R/F1 |
 |---|---|---|---|---|---|
-| Qwen | Qwen2.5-7B-Instruct | 4-bit QLoRA | Configured / experiments ongoing | TBD | TBD |
+| Qwen | Qwen2.5-7B-Instruct | 4-bit LoRA/QLoRA | Pilot completed; longer experiments ongoing | TBD | TBD |
 | Granite | Granite-3.3-8B-Instruct | 4-bit QLoRA | Configured | TBD | TBD |
 | Phi | TBD | SFT | Not tested | — | — |
 | Gemma | TBD | SFT | Not tested | — | — |
@@ -139,6 +139,26 @@ checkpointing, and an effective batch size of 16. Both configs target attention
 
 `TBD` values are populated only from saved predictions and reproducible logs.
 Status is tracked in [`results/experiment_status.csv`](results/experiment_status.csv).
+
+The first end-to-end Apple MLX pilot has been completed and is documented in
+[`results/qwen2.5-7b-mlx-pilot/`](results/qwen2.5-7b-mlx-pilot/). It performed
+three optimizer steps over the PMID-split training corpus, saved a LoRA adapter,
+and recorded train/validation loss and peak memory. This is a pipeline-validation
+run rather than a converged post-SFT benchmark, so precision/recall/F1 remain
+pending a longer training run and held-out generation.
+
+### Completed training run
+
+| Run | Training data | Optimization | Trainable parameters | Final train loss | Final validation loss | Peak memory | Saved artifact |
+|---|---|---|---:|---:|---:|---:|---|
+| Qwen2.5 MLX LoRA pilot | 1,049 train / 123 validation / 125 held-out papers | 3 steps, 1,533 tokens, LR `1e-5`, rank 8, 2 adapted layers | 1.442M | 2.486 | 2.454 | 5.428 GB | Local 5.5 MB adapter; SHA-256 recorded |
+
+The data was produced from the complete 1,297-paper ground-truth collection
+using deterministic PMID-level splitting. For this memory-constrained pilot,
+paper inputs were capped at 5,000 characters and token sequences at 512 tokens.
+The run used `mlx-lm 0.31.3` on Apple M4 unified memory. Iteration-level losses,
+the adapter digest, runtime, and complete parameters are available in the
+[`run record`](results/qwen2.5-7b-mlx-pilot/).
 
 ### Training implementation and artifacts
 
@@ -148,6 +168,8 @@ Status is tracked in [`results/experiment_status.csv`](results/experiment_status
 | QLoRA trainer | [`src/train_qlora.py`](src/train_qlora.py) | Loads a 4-bit base model, attaches LoRA adapters, trains, evaluates, and saves metrics |
 | Qwen configuration | [`configs/qwen2.5-7b-qlora.yaml`](configs/qwen2.5-7b-qlora.yaml) | Reproducible Qwen pilot hyperparameters |
 | Granite configuration | [`configs/granite-3.3-8b-qlora.yaml`](configs/granite-3.3-8b-qlora.yaml) | Reproducible Granite pilot hyperparameters |
+| Completed MLX pilot configuration | [`configs/qwen2.5-7b-mlx-lora-pilot.yaml`](configs/qwen2.5-7b-mlx-lora-pilot.yaml) | Exact configuration used for the completed local run |
+| Completed MLX pilot metrics | [`results/qwen2.5-7b-mlx-pilot/`](results/qwen2.5-7b-mlx-pilot/) | Losses, dataset counts, runtime, memory, and adapter digest |
 | Training notebook | [`notebooks/04_Qwen_Granite_QLoRA_SFT.ipynb`](notebooks/04_Qwen_Granite_QLoRA_SFT.ipynb) | End-to-end dataset build, training launch, and metrics inspection |
 | Experiment registry | [`results/experiment_status.csv`](results/experiment_status.csv) | Tracks configured/completed runs and baseline/post-SFT scores |
 | Run-log policy | [`results/README.md`](results/README.md) | Required metadata and log layout for completed experiments |

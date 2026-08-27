@@ -1,0 +1,16 @@
+{
+  "iteration_1": {
+    "train_loss": 2.417,
+    "validation_loss": 2.343
+  },
+  "iteration_2": {
+    "train_loss": 2.403
+  },
+  "iteration_3": {
+    "train_loss": 2.486,
+    "validation_loss": 2.454
+  },
+  "final_train_loss": 2.486,
+  "final_validation_loss": 2.454,
+  "note": "Three-step pipeline-validation pilot; not a converged model-quality result."
+}

@@ -1,6 +1,0 @@
-model,method,status,train_examples,validation_examples,optimizer_steps,final_train_loss,final_validation_loss,baseline_precision,baseline_recall,baseline_f1,post_sft_precision,post_sft_recall,post_sft_f1,artifacts
-Qwen/Qwen2.5-7B-Instruct,MLX LoRA,representative run,1049,123,3,2.486,2.454,,,,,,,results/qwen2.5-7b-mlx-pilot/
-ibm-granite/granite-3.3-8b-instruct,QLoRA,active configuration,,,,,,,,,,,,configs/granite-3.3-8b-qlora.yaml
-Phi,SFT,planned extension,,,,,,,,,,,,
-Gemma,SFT,planned extension,,,,,,,,,,,,
-InternVL,Multimodal SFT,planned multimodal extension,,,,,,,,,,,,

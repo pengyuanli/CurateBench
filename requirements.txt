@@ -4,11 +4,3 @@ matplotlib
 openai
 pandas
 tqdm
-accelerate
-bitsandbytes
-datasets
-peft
-pyyaml
-torch
-transformers>=4.37
-trl

@@ -1,34 +1,30 @@
-# Experiment logs and results
+# Results
 
-This directory contains small, auditable summaries. Large checkpoints, raw
-predictions, and trainer logs live under the ignored `artifacts/` directory or
-external experiment storage.
+This directory contains small, versioned summaries and reference values. Raw
+per-paper model responses and generated evaluation tables remain in the ignored
+output directories because a complete benchmark run can be large.
 
 ## Current files
 
-- `professor_baselines.csv`: exploratory GPT results transcribed from the project
-  slides and explicitly labelled by source.
-- `experiment_status.csv`: registry for Qwen, Granite, and planned model families.
+- `professor_baselines.csv`: exploratory GPT results transcribed from the
+  project slides and labelled with their source.
 
-## Required evidence for a completed training run
+## Evaluation outputs
 
-A row may be marked `completed` only after the following are available:
-
-1. exact base-model identifier and revision;
-2. training configuration and random seed;
-3. train/validation/test dataset manifest with PMID-level splitting;
-4. hardware, runtime, optimizer steps, and effective batch size;
-5. training and validation loss from `trainer_state.json`/`metrics.json`;
-6. saved LoRA adapter or an external checkpoint link;
-7. raw held-out predictions and baseline-versus-SFT evaluation output.
-
-Recommended committed summary layout:
+Running `notebooks/Bench_Alliance_Evaluate_Tasks1_2_step3.ipynb` produces:
 
 ```text
-results/<experiment-name>/
-├── run_metadata.json
-├── metrics.json
+evaluation_outputs/
+├── fact_level.csv
+├── evidence_level.csv
 ├── model_summary.csv
-└── README.md
+├── judge_requests.jsonl
+└── judge_prompt_bundle.jsonl
 ```
 
+After judge responses are saved to `judge_decisions.jsonl`, the notebook writes
+judge-adjusted summaries under `evaluation_outputs/judged/`.
+
+Every reported benchmark should record the model identifier/version, prompt,
+decoding settings, evaluated PMID list, raw responses, judge model/version, and
+evaluation date.

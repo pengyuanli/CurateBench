@@ -1,190 +1,136 @@
 # CurateBench
 
-**Training and evaluating language models for evidence-grounded biomedical curation**
+**Evaluating language models on evidence-based, ontology-aligned biocuration tasks**
 
-CurateBench adapts open-weight language models to workflows used by professional
-biological database curators. It combines Alliance/WormBase annotations,
-ontology metadata, and PMC full text to construct supervised fine-tuning (SFT)
-data and evaluate whether generated facts are supported by experimental evidence.
+CurateBench is a benchmark for measuring how well language models support real
+biocuration workflows. It combines Alliance of Genome Resources/WormBase
+annotations, biomedical ontologies, and PMC full text to test whether models can
+extract structured gene facts and locate the experimental evidence supporting
+those facts.
 
-The current pilot configurations use
-[Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct)
-and
-[Granite-3.3-8B-Instruct](https://huggingface.co/ibm-granite/granite-3.3-8b-instruct)
-with 4-bit QLoRA. The pipeline is model-agnostic and is intended to extend to
-additional model families and larger-scale models. This repository versions
-deterministic PMID-level data splits, training configurations, trainer code, and
-evaluation infrastructure. Checkpoints and full-text corpora are excluded
-because of size.
+The initial benchmark focuses on *C. elegans* and supports comparable,
+transparent evaluation across model families.
 
 ## Motivation
 
-Biocuration turns claims in primary literature into structured, ontology-backed
-database records. A curator must read the full paper, identify a gene–concept
-relationship, locate the supporting experiment, select the appropriate ontology
-term and evidence code, and preserve publication provenance. CurateBench turns
-that workflow into a reproducible model-training and evaluation problem:
+Biocuration turns claims in primary literature into structured,
+ontology-backed database records. A curator must read the paper, identify a
+gene–concept relationship, find the supporting experiment, select an ontology
+term and evidence code, and preserve publication provenance. CurateBench maps
+that workflow into benchmark tasks with structured outputs and auditable
+evidence.
 
 ```text
-Alliance/WormBase annotations + GO/DO/WBbt/ECO + PMC BioC full text
+Alliance/WormBase annotations + ontologies + PMC BioC full text
                               │
                               ▼
-              PMID-aligned supervised examples
+                     Benchmark examples
                               │
-                ┌─────────────┴─────────────┐
-                ▼                           ▼
-       Base-model evaluation        QLoRA / full SFT
-                │                           │
-                └─────────────┬─────────────┘
+                 ┌────────────┴────────────┐
+                 ▼                         ▼
+       Task 1: fact extraction   Task 2: evidence retrieval
+                 │                         │
+                 └────────────┬────────────┘
                               ▼
-            Fact matching + evidence verification
-                              │
-                              ▼
-                 LLM judge / curator review
+          Deterministic metrics + LLM/curator review
 ```
 
-The initial benchmark focuses on *C. elegans* annotations from the Alliance of
-Genome Resources and WormBase, with expansion to other organisms and annotation
-types planned.
-
-## People, supervision, and research context
+## Research context
 
 CurateBench is developed under the supervision of **Dr. Pengyuan Li**, in
 collaboration with the **MIT–IBM Watson AI Lab** and **Caltech**. Dr. Li is a
-Research Staff Member at the MIT–IBM
-Watson AI Lab, an adjunct faculty member at the University of Delaware, and a
-member of the Alliance of Genome Resources.
+Research Staff Member at the MIT–IBM Watson AI Lab, an adjunct faculty member at
+the University of Delaware, and a member of the Alliance of Genome Resources.
 
-CurateBench was presented by Dr. Li as the third invited talk/demo in the
-International Society for Biocuration's **February 9, 2026 AI in Biocuration
-Workshop**:
+Project resources:
 
-- [Workshop program — Virtual Biocuration Conference Series 2026](https://www.biocuration.org/events/biocuration2026-virtual/)
-- [Conference recording — CurateBench segment/Part 3](https://www.youtube.com/watch?v=jXHmHHLp9q0&t=1956s)
-- [Project presentation slides](docs/BioCurateBench_20260412.pptx)
+- [Virtual Biocuration Conference Series 2026 program](https://www.biocuration.org/events/biocuration2026-virtual/)
+- [CurateBench presentation, Part 3](https://www.youtube.com/watch?v=jXHmHHLp9q0&t=1956s)
+- [Project slides](docs/BioCurateBench_20260412.pptx)
+- [AI in biocuration: challenges, opportunities, and a roadmap for sustainable integration](https://doi.org/10.1093/bioadv/vbag102)
 
-The workshop placed CurateBench alongside work on curator-in-the-loop agentic
-AI, multi-agent literature curation, and ontology curation. The broader research
-motivation is discussed in
-[“AI in biocuration: challenges, opportunities, and a roadmap for sustainable integration”](https://doi.org/10.1093/bioadv/vbag102),
-which includes Dr. Li as a co-author and emphasizes provenance, human validation,
-domain-specific datasets, model quality, and hallucination control.
+## Benchmark tasks
 
-## Research tasks
+### Task 1 — ontology-aligned fact extraction
 
-**Task 1 — ontology-aligned fact extraction.** Given a paper, extract structured
-gene annotations for biological process, molecular function, cellular component,
-expression, and disease relevance.
+Given a full-text paper, extract structured gene annotations for biological
+process, molecular function, cellular component, expression, disease relevance,
+interactions, and pathways. Each prediction includes the gene, an
+ontology-aligned statement, its category, and verbatim supporting sentences.
 
-**Task 2 — evidence retrieval and grounding.** Given a curated gene–ontology
-fact, retrieve verbatim evidence and distinguish direct experiments from
-background statements and hallucinated citations.
+Primary metrics are precision, recall, F1, correct gene–term pairing, category
+correctness, and ontology specificity.
 
-**Task 3 — evidence-supported structured generation (planned).** Generate a
-database-ready record containing the gene, normalized ontology identifier,
-relation, evidence code, evidence span, and publication provenance.
+### Task 2 — evidence retrieval and grounding
 
-## Data and supervision
+Given a curated gene–ontology fact and its source paper, retrieve the sentence
+or sentences that support the fact. Evaluation distinguishes direct
+experimental support from background statements and unsupported or hallucinated
+evidence.
+
+Primary metrics are evidence faithfulness (1–10), direct experimental-support
+rate, background-only rate, and hallucinated-evidence rate.
+
+Task 3, evidence-supported database-ready generation, remains part of the
+broader roadmap but is outside the current Task 1/Task 2 workflow.
+
+## Data
 
 The complete local build aligns **1,297 papers** with curated annotations and
-BioC full text. Two paper-disjoint benchmark selections are produced:
+BioC full text. The data-preparation notebook produces two benchmark selections:
 
-| Split | Papers | Intended use | Selection characteristics |
+| Set | Papers | Use | Selection characteristics |
 |---|---:|---|---|
 | Gold | 468 | Task 1 fact extraction | ≥5 annotations, ≥3 categories, expression capped at 100 |
 | Balanced | 812 | Task 2 evidence retrieval | 3–50 annotations, ≥2 categories, text ≤80k characters |
-
-Coverage measured by the data-preparation notebook:
 
 | Set | Disease | Biological process | Cellular component | Molecular function | Expression | Avg. annotations/paper |
 |---|---:|---:|---:|---:|---:|---:|
 | Gold | 34/468 | 444/468 | 427/468 | 305/468 | 409/468 | 20.1 |
 | Balanced | 47/812 | 633/812 | 594/812 | 362/812 | 615/812 | 13.6 |
 
-Each supervision record includes a gene identifier/name, relation, ontology ID
-and label, evidence code, PMID, and the aligned paper text. A repository-sized
-sample is available at
-[`data/samples/Alliance_Groundtruth_wb_20260125_selected.json`](data/samples/Alliance_Groundtruth_wb_20260125_selected.json).
-The Gold and Balanced paper lists are in [`data/selection/`](data/selection/).
+Each ground-truth record includes a gene identifier/name, relation, ontology ID
+and label, evidence code, PMID, and aligned paper text. A repository-sized
+sample is available in
+[`data/samples/Alliance_Groundtruth_wb_20260125_selected.json`](data/samples/Alliance_Groundtruth_wb_20260125_selected.json),
+and selection manifests are under [`data/selection/`](data/selection/).
 
-Representative source papers include:
+The source annotations come from the
+[Alliance of Genome Resources downloads](https://www.alliancegenome.org/downloads)
+and are aligned with Gene Ontology, Disease Ontology, WormBase Anatomy Ontology,
+and Evidence & Conclusion Ontology.
 
-- [PMID 18316409](https://pubmed.ncbi.nlm.nih.gov/18316409/) — nephrocystin/cilium annotations used in the project slides.
-- [PMID 21422230](https://pubmed.ncbi.nlm.nih.gov/21422230/) — MKS/NPHP transition-zone annotations used in pipeline tests.
+## Model inference
 
-Data originates from the [Alliance of Genome Resources downloads](https://www.alliancegenome.org/downloads),
-with ontology alignment to Gene Ontology, Disease Ontology, WormBase Anatomy
-Ontology, and Evidence & Conclusion Ontology.
+The benchmark stores one JSON response per PMID using a common schema so API
+and local models can be evaluated together.
 
-## Model adaptation
-
-Each aligned paper is converted to a chat SFT example. Splits are assigned by
-PMID (80/10/10), preventing material from the same paper from crossing train and
-evaluation partitions. QLoRA freezes the 4-bit base model and trains rank-16
-adapters over attention and MLP projection layers.
-
-The longer-run QLoRA configurations use NF4 double quantization, LoRA rank 16,
-LoRA alpha 32, dropout 0.05, a learning rate of `2e-4`, two epochs, gradient
-checkpointing, and an effective batch size of 16. Both configs target attention
-(`q/k/v/o`) and MLP (`gate/up/down`) projections. These settings are separate
-from the compact Apple MLX reference run reported below.
-
-| Family | Current model/configuration | Adaptation | Experiment track |
-|---|---|---|---|
-| Qwen | Qwen2.5-7B-Instruct | 4-bit LoRA/QLoRA | Active; representative run included |
-| Granite | Granite-3.3-8B-Instruct | 4-bit QLoRA | Active configuration |
-| Phi | Model selected per experiment | SFT | Planned model-family extension |
-| Gemma | Model selected per experiment | SFT | Planned model-family extension |
-| InternVL | Model selected per experiment | Multimodal SFT | Planned multimodal extension |
-
-Configurations and representative run summaries are tracked in
-[`results/experiment_status.csv`](results/experiment_status.csv).
-
-The first end-to-end Apple MLX pilot has been completed and is documented in
-[`results/qwen2.5-7b-mlx-pilot/`](results/qwen2.5-7b-mlx-pilot/). It performed
-three optimizer steps over the PMID-split training corpus, saved a LoRA adapter,
-and recorded train/validation loss and peak memory. The committed artifacts form
-a compact, reproducible sample of the broader local training workflow.
-
-### Representative training run
-
-| Run | Training data | Optimization | Trainable parameters | Final train loss | Final validation loss | Peak memory | Saved artifact |
-|---|---|---|---:|---:|---:|---:|---|
-| Qwen2.5 MLX LoRA pilot | 1,049 train / 123 validation / 125 held-out papers | 3 steps, 1,533 tokens, LR `1e-5`, rank 8, 2 adapted layers | 1.442M | 2.486 | 2.454 | 5.428 GB | Local 5.5 MB adapter; SHA-256 recorded |
-
-The data was produced from the complete 1,297-paper ground-truth collection
-using deterministic PMID-level splitting. For this memory-constrained pilot,
-paper inputs were capped at 5,000 characters and token sequences at 512 tokens.
-The run used `mlx-lm 0.31.3` on Apple M4 unified memory. Iteration-level losses,
-the adapter digest, runtime, and complete parameters are available in the
-[`run record`](results/qwen2.5-7b-mlx-pilot/).
-
-### Training implementation and artifacts
-
-| Artifact | Link | Purpose |
+| Workflow | Models | Output location |
 |---|---|---|
-| SFT dataset builder | [`src/build_sft_dataset.py`](src/build_sft_dataset.py) | Converts aligned papers into chat JSONL and assigns deterministic PMID splits |
-| QLoRA trainer | [`src/train_qlora.py`](src/train_qlora.py) | Loads a 4-bit base model, attaches LoRA adapters, trains, evaluates, and saves metrics |
-| Qwen configuration | [`configs/qwen2.5-7b-qlora.yaml`](configs/qwen2.5-7b-qlora.yaml) | Reproducible Qwen pilot hyperparameters |
-| Granite configuration | [`configs/granite-3.3-8b-qlora.yaml`](configs/granite-3.3-8b-qlora.yaml) | Reproducible Granite pilot hyperparameters |
-| Completed MLX pilot configuration | [`configs/qwen2.5-7b-mlx-lora-pilot.yaml`](configs/qwen2.5-7b-mlx-lora-pilot.yaml) | Exact configuration used for the completed local run |
-| Completed MLX pilot metrics | [`results/qwen2.5-7b-mlx-pilot/`](results/qwen2.5-7b-mlx-pilot/) | Losses, dataset counts, runtime, memory, and adapter digest |
-| Training notebook | [`notebooks/04_Qwen_Granite_QLoRA_SFT.ipynb`](notebooks/04_Qwen_Granite_QLoRA_SFT.ipynb) | End-to-end dataset build, training launch, and metrics inspection |
-| Experiment registry | [`results/experiment_status.csv`](results/experiment_status.csv) | Tracks configured/completed runs and baseline/post-SFT scores |
-| Run-log policy | [`results/README.md`](results/README.md) | Required metadata and log layout for completed experiments |
+| GPT notebook | OpenAI models | `gpt_outputs/` |
+| Claude notebook | Claude models | `claude_outputs/` |
+| Qwen notebook | local Qwen | `local_outputs/qwen2.5_7b/` |
+| Llama notebook | local Llama | `local_outputs/llama3.1_8b/` |
+| Dedicated Task 2 runs | provider-neutral | `task2_outputs/` |
+
+The GPT and Claude notebooks originate from the supplied project. The local
+model notebooks reuse [`local_model_benchmark.py`](local_model_benchmark.py) to
+produce the same per-paper layout.
 
 ## Evaluation
 
-Task 1 reports TP, FP, FN, precision, recall, and F1. Task 2 reports evidence
-faithfulness (1–10), direct experimental-support rate, background-only rate, and
-hallucinated-evidence rate. Deterministic checks are followed by a
-provider-neutral LLM-as-a-judge stage.
+[`curatebench_evaluation.py`](curatebench_evaluation.py) provides deterministic
+fact matching, evidence-in-document checks, section classification, aggregation,
+and application of external judge decisions. The provider-neutral evaluation
+notebook exports ambiguous fact pairs and evidence-support questions as JSONL,
+allowing GPT, Claude, a local judge, or manual annotation to be used without
+rerunning model inference.
 
-Professor-provided exploratory results from the project slides are retained with
-provenance in [`results/professor_baselines.csv`](results/professor_baselines.csv).
-They are reference baselines, not post-SFT results from this repository.
+Database ground truth may be incomplete, so deterministic false positives and
+semantic near-matches should be reviewed before publication. Deterministic and
+judge-adjusted metrics are reported separately.
 
-### Professor-provided exploratory baselines
+### Exploratory results from the project slides
 
 Task 1 fact counts for PMID 18316409:
 
@@ -201,65 +147,44 @@ Task 2 judge results shown in the slides:
 | GPT-5 | 14 | 7.857 | 1.000 | 0.143 |
 | GPT-4o | 14 | 8.071 | 0.929 | 0.286 |
 
-These values establish the comparison format. They do not substitute for
-held-out baseline and post-SFT measurements for Qwen or Granite.
-
-### Evaluation implementation
-
-- [`curatebench_evaluation.py`](curatebench_evaluation.py) performs one-to-one
-  fact matching, evidence location, section classification, aggregation, and
-  judge-decision application.
-- [`notebooks/Bench_Alliance_Evaluate_Tasks1_2_step3.ipynb`](notebooks/Bench_Alliance_Evaluate_Tasks1_2_step3.ipynb)
-  generates `fact_level.csv`, `evidence_level.csv`, `model_summary.csv`, and
-  provider-neutral judge requests.
-- GPT, Claude, Qwen, and Llama inference notebooks are indexed in
-  [`notebooks/README.md`](notebooks/README.md).
+These are professor-provided exploratory reference values, not full benchmark
+scores. Their provenance is retained in
+[`results/professor_baselines.csv`](results/professor_baselines.csv).
 
 ## Repository layout
 
 ```text
-configs/       Qwen and Granite QLoRA configurations
-src/           SFT dataset construction and training entry points
-notebooks/     data preparation, inference, and evaluation workflows
-data/          repository-sized selections, samples, and ontologies
-results/       baseline provenance and experiment-status tables
+notebooks/     data preparation, model inference, and Task 1/2 evaluation
+data/          repository-sized selections, samples, and ontology files
+results/       versioned reference results and result documentation
 docs/          project slides and annotation documentation
 ```
 
-## Reproducing training
+Large corpora and generated outputs remain local and are excluded by
+`.gitignore`.
+
+## Quick start
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-
-python src/build_sft_dataset.py \
-  --ground-truth Alliance_Groundtruth_wb_20260125.json \
-  --output-dir artifacts/sft
-
-python src/train_qlora.py --config configs/qwen2.5-7b-qlora.yaml
-python src/train_qlora.py --config configs/granite-3.3-8b-qlora.yaml
+jupyter lab
 ```
 
-Training writes adapters, checkpoints, and `metrics.json` under ignored
-`artifacts/`. Completed runs should record model ID, seed, LoRA parameters,
-hardware, runtime, loss, and held-out metrics in `results/`.
+Run Jupyter from the repository root. The intended workflow is:
 
-A completed run is expected to produce:
+1. `notebooks/Bench_Alliance_GTdata_step1_0412.ipynb`
+2. one or more `notebooks/Bench_Alliance_FactExtract_*_step2_*.ipynb`
+3. `notebooks/Bench_Alliance_Evaluate_Tasks1_2_step3.ipynb`
 
-```text
-artifacts/checkpoints/<run>/
-├── adapter_config.json
-├── adapter_model.safetensors
-├── tokenizer_config.json
-├── trainer_state.json
-└── metrics.json
-```
+Before an API run, place credentials in environment variables such as
+`OPENAI_API_KEY`; never commit secrets. Start with one or a few PMIDs, validate
+the JSON schema, and then scale to the selected benchmark set.
 
-## Reproducibility policy
+## Reproducibility
 
-- Split by PMID rather than annotation to limit leakage.
-- Evaluate base and adapted models on identical held-out papers.
-- Preserve raw predictions and training logs outside Git.
-- Audit unmatched predictions because database ground truth may be incomplete.
-- Mark results completed only when corresponding logs and artifacts exist.
+For every comparison, preserve the exact model identifier and version, prompt,
+decoding parameters, benchmark selection, raw per-PMID responses, evaluation
+code version, judge model and prompt, and run date. All compared models should
+receive the same source documents and task definition.

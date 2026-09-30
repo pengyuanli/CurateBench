@@ -4,8 +4,8 @@ The pipeline deliberately stops before evaluation. It has two stages:
 
 1. prepare one deterministic, normalized dataset from Alliance annotations and
    BioC papers;
-2. run any Hugging Face model against that frozen dataset using a shared prompt,
-   parser, output schema, and resumable directory layout.
+2. run any Hugging Face model against that frozen dataset using a shared,
+   versioned prompt contract and immutable experiment records.
 
 ## 1. Prepare the data
 
@@ -79,7 +79,24 @@ hf auth whoami
 
 Do not place a Hugging Face token in source code or commit it to Git.
 
-## 3. Preview without downloading a model
+## 3. Shared Task 1 contract
+
+All models use `curatebench/prompts.py`, which reproduces the category
+definitions and statement templates in the project slides and the original
+GPT/Claude notebooks. The contract fixes:
+
+- all seven output properties and the JSON structure;
+- GO Biological Process and Molecular Function statement templates;
+- physical-interaction, pathway, modifier, tissue-expression, cellular-location,
+  and disease templates;
+- GO, Disease Ontology, and WormBase Anatomy terminology requirements; and
+- verbatim evidence requirements.
+
+The prompt has a human-readable version and a SHA-256 contract hash. Both are
+stored with every run. Provider-specific code may change model loading or chat
+formatting, but must not redefine this task contract.
+
+## 4. Preview without downloading a model
 
 Always inspect a prompt first:
 
@@ -94,7 +111,7 @@ python -m curatebench.hf_inference \
 The dry run reads the prepared dataset and prints the first prompt, but does not
 load or download model weights.
 
-## 4. Run one-paper smoke inference
+## 5. Run one-paper smoke inference
 
 On Apple Silicon, enable CPU fallback for any unsupported MPS operation:
 
@@ -113,13 +130,16 @@ python -m curatebench.hf_inference \
   --temperature 0.7 \
   --top-p 0.8 \
   --top-k 20 \
+  --experiment-name qwen35-professor-prompt-pilot \
+  --notes "One-paper validation of the professor-aligned Task 1 contract." \
   --limit 1
 ```
 
-Qwen3.5-2B can enter repetitive generation loops under greedy decoding. The
-sampling settings above, together with the runner's fixed default seed, are the
-verified local configuration. Generation parameters and the seed are written
-to each paper's metadata file.
+Qwen3.5-2B can enter repetitive generation loops. The sampling settings above,
+together with the runner's fixed default seed, are recorded in each paper's
+metadata file. `--no-repeat-ngram-size` is available for explicit decoding
+ablations, but is not recommended for the official run: an anchor test showed
+that the constraint could trade exact repetition for malformed text and JSON.
 
 Llama-3.2-1B:
 
@@ -139,20 +159,45 @@ confirmed to be `meta-llama/Llama-3.2-1B-Instruct`, only the `--model` value mus
 change.
 
 First use downloads model weights into the Hugging Face cache. Later runs reuse
-that cache. If unified memory is tight, reduce the input window or restrict the
-paper sections:
+that cache. The runner refuses to silently truncate a paper: if a rendered
+prompt exceeds `--max-input-tokens`, the failed attempt and exact prompt are
+recorded. Raise the limit or intentionally restrict the paper sections:
 
 ```bash
 python -m curatebench.hf_inference \
   --model meta-llama/Llama-3.2-1B \
   --model-kind causal \
   --device mps \
-  --max-input-tokens 8192 \
   --section-mode results_methods \
   --limit 1
 ```
 
-## 5. Resume and scale
+## 6. Experiment provenance
+
+Every non-dry run gets a unique immutable run directory. For every attempted
+PMID the runner saves:
+
+- the exact system/user prompt transcript and its SHA-256 hash;
+- the untouched raw model response;
+- the normalized parsed response;
+- separate JSON, schema, target-gene, statement-template, and verbatim-evidence
+  checks, plus per-category fact counts;
+- token counts, timing, device, dtype, decoding parameters, and seed; and
+- success, invalid-output, or runtime-failure status.
+
+The run manifest additionally records the dataset and selection hashes, exact
+selected PMIDs, prompt version and contract hash, requested and resolved model
+revision, software/platform versions, Git commit and dirty status, timestamps,
+experiment name, notes, and per-file hashes of the runnable Python package.
+Invalid model responses are research results: they are preserved and counted
+rather than silently repaired or discarded. A resumed run is pinned to the
+model revision resolved by its first invocation.
+
+Before a new official experiment, commit the code so the manifest records a
+clean Git state. Use `--experiment-name` for a short label and `--notes` for the
+hypothesis or reason for the run.
+
+## 7. Resume and scale
 
 The safe default is one paper. Use a small batch next:
 
@@ -164,12 +209,65 @@ python -m curatebench.hf_inference \
   --temperature 0.7 \
   --top-p 0.8 \
   --top-k 20 \
+  --experiment-name qwen35-gold10-pilot \
+  --notes "Measure format compliance and extraction quality on ten Gold papers." \
   --limit 10
 ```
 
-Existing PMID outputs are skipped, so rerunning the same command resumes the
-job. After inspecting the first ten outputs, use `--limit 0` for the complete
-selected set. Use `--overwrite` only when intentionally replacing results.
+Each invocation creates a new experiment, even for the same PMID, so prompt or
+decoding changes never overwrite the historical record. To resume an interrupted
+run, reuse its ID explicitly:
+
+```bash
+python -m curatebench.hf_inference \
+  --model Qwen/Qwen3.5-2B \
+  --model-kind multimodal \
+  --device mps \
+  --temperature 0.7 \
+  --top-p 0.8 \
+  --top-k 20 \
+  --run-id <existing-run-id> \
+  --resume \
+  --limit 10
+```
+
+Papers already present in that run are skipped. `--overwrite` reruns them only
+inside the same resumed run; the earlier raw response in that run would then be
+replaced, so prefer a new run for prompt or parameter comparisons. After
+inspecting the ten-paper pilot, use `--limit 0` for the complete selected set.
+
+For the current 468-paper Gold set, an exact tokenizer preflight found a maximum
+rendered input length of 48,859 tokens. The longest record completed a local MPS
+hardware smoke test without an out-of-memory error, so the full Qwen run should
+use an explicit 50,000-token input ceiling:
+
+```bash
+caffeinate -i env \
+  PYTORCH_ENABLE_MPS_FALLBACK=1 \
+  HF_HUB_OFFLINE=1 \
+  TRANSFORMERS_OFFLINE=1 \
+  .venv/bin/python -m curatebench.hf_inference \
+  --model Qwen/Qwen3.5-2B \
+  --model-kind multimodal \
+  --device mps \
+  --test A \
+  --max-input-tokens 50000 \
+  --max-new-tokens 2048 \
+  --temperature 0.7 \
+  --top-p 0.8 \
+  --top-k 20 \
+  --experiment-name qwen35-v1.1-gold468-mps \
+  --notes "Official Qwen3.5-2B Task 1 Gold run with the frozen v1.1 contract." \
+  --limit 0
+```
+
+The 2,048-token output ceiling is a deliberate resource-bounded baseline. Some
+multi-gene papers may reach it; this is recorded as `hit_output_token_limit`
+rather than hidden. Raising it to 4,096 may improve completion on long outputs,
+but substantially increases worst-case runtime and does not itself fix repetitive
+generation. The runner prints `run_id` and `run_dir` before model loading. If the
+process stops, rerun the same configuration with `--run-id <printed-run-id>
+--resume`.
 
 Each model receives the same prepared records and prompt builder. Changing model
 families only requires changing `--model` and, when necessary, `--model-kind`.
@@ -178,13 +276,23 @@ families only requires changing `--model` and, when necessary, `--model-kind`.
 
 ```text
 local_outputs/<model-slug>/
-├── test_A_targeted/<PMID>.json
-├── _raw/test_A_targeted/<PMID>.txt
-├── _metadata/test_A_targeted/<PMID>.json
+├── runs/<run-id>/
+│   ├── manifest.json
+│   ├── summary.json
+│   ├── prompts/<PMID>.txt
+│   ├── raw/<PMID>.txt
+│   ├── parsed/<PMID>.json
+│   ├── metadata/<PMID>.json
+│   └── errors.jsonl
+├── test_A_targeted/<PMID>.json          # latest/evaluator view
+├── _raw/test_A_targeted/<PMID>.txt      # latest raw response
+├── _metadata/test_A_targeted/<PMID>.json # latest validation and provenance
 ├── run_history.jsonl
 └── errors.jsonl
 ```
 
 The parsed `<PMID>.json` retains the same `{model: response}` layout used by the
-original GPT and Claude notebooks. Raw generations and per-paper metadata are
-kept separately for auditing and debugging.
+original GPT and Claude notebooks. The top-level latest view makes downstream
+evaluation convenient; the immutable `runs/<run-id>/` tree is the authoritative
+research record. On the first tracked run, older pre-tracking outputs are copied
+to `runs/legacy-unversioned/` so the existing Qwen pilot is not lost.

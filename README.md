@@ -121,7 +121,9 @@ produce the same per-paper layout.
 
 The reusable command-line pipeline separates data preparation from model
 inference. Build the normalized dataset once, then change only the Hugging Face
-model identifier for subsequent runs:
+model identifier for subsequent runs. All models share the professor-aligned,
+versioned statement-template contract, and each run preserves its exact prompt,
+raw response, parsed output, validation report, parameters, and data/code hashes:
 
 ```bash
 python -m curatebench.data_pipeline --output-dir prepared_data

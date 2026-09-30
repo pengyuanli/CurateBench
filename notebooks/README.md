@@ -17,7 +17,10 @@ Suggested order:
 For repeatable new runs, prefer `python -m curatebench.data_pipeline` followed
 by `python -m curatebench.hf_inference`. The original notebooks remain as the
 research provenance and exploratory reference implementation; the reusable
-modules remove machine-specific paths and duplicated provider logic. See
+modules remove machine-specific paths and duplicated provider logic. The shared
+prompt module preserves the statement templates used by the original GPT and
+Claude experiments, while immutable run directories retain every prompt change,
+raw response, and validation result. See
 [`docs/PIPELINE.md`](../docs/PIPELINE.md).
 
 The GPT and Claude notebooks are the original inference workflows. The Qwen

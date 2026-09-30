@@ -14,6 +14,12 @@ Suggested order:
 2. `Bench_Alliance_FactExtract_*_step2_*.ipynb` — run Task 1 extraction models.
 3. `Bench_Alliance_Evaluate_Tasks1_2_step3.ipynb` — evaluate facts/evidence and prepare LLM-judge requests.
 
+For repeatable new runs, prefer `python -m curatebench.data_pipeline` followed
+by `python -m curatebench.hf_inference`. The original notebooks remain as the
+research provenance and exploratory reference implementation; the reusable
+modules remove machine-specific paths and duplicated provider logic. See
+[`docs/PIPELINE.md`](../docs/PIPELINE.md).
+
 The GPT and Claude notebooks are the original inference workflows. The Qwen
 and Llama notebooks use the same output layout through the shared local-model
 runner, so their predictions can be evaluated alongside the API models.

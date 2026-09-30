@@ -117,6 +117,25 @@ The GPT and Claude notebooks originate from the supplied project. The local
 model notebooks reuse [`local_model_benchmark.py`](local_model_benchmark.py) to
 produce the same per-paper layout.
 
+### Reproducible pipeline
+
+The reusable command-line pipeline separates data preparation from model
+inference. Build the normalized dataset once, then change only the Hugging Face
+model identifier for subsequent runs:
+
+```bash
+python -m curatebench.data_pipeline --output-dir prepared_data
+
+python -m curatebench.hf_inference \
+  --model Qwen/Qwen3.5-2B \
+  --model-kind multimodal \
+  --limit 1 \
+  --dry-run
+```
+
+Setup, Apple Silicon commands, Llama authentication, resuming, and output
+formats are documented in [`docs/PIPELINE.md`](docs/PIPELINE.md).
+
 ## Evaluation
 
 [`curatebench_evaluation.py`](curatebench_evaluation.py) provides deterministic

@@ -58,6 +58,7 @@ env/
 /local_outputs/
 /task2_outputs/
 /evaluation_outputs/
+/prepared_data/
 /artifacts/
 
 # Local model weights and checkpoints

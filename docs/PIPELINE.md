@@ -294,6 +294,42 @@ Task 1 precision/recall; interactions, pathways, and modifiers are retained for
 audit and evidence evaluation but labelled unscored. Exact deterministic and
 future judge-adjusted metrics must be reported separately.
 
+The tracked evaluator also saves `evaluation_state.json`, so judge decisions
+can be applied without rerunning inference or reconstructing CSV types.
+
+### Run an LLM judge
+
+The judge runner supports a resumable local Hugging Face backend and the OpenAI
+Responses API. For a small local wiring test:
+
+```bash
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+python -m curatebench.judge_runner \
+  --bundle evaluation_outputs/<run-id>/judge_prompt_bundle.jsonl \
+  --output-dir evaluation_outputs/<judge-run-id> \
+  --backend hf \
+  --model Qwen/Qwen3.5-2B \
+  --model-kind multimodal \
+  --device mps \
+  --task task1_fact_equivalence \
+  --limit 3
+```
+
+Apply completed decisions with:
+
+```bash
+python curatebench_evaluation.py apply-judge \
+  --evaluation-dir evaluation_outputs/<run-id> \
+  --decisions evaluation_outputs/<judge-run-id>/decisions.jsonl \
+  --output-dir evaluation_outputs/<judge-run-id>/applied
+```
+
+A self-judge run is only a plumbing test. Benchmark metrics require an
+independent judge model/version, a frozen semantic-equivalence policy, and a
+small human-audited calibration sample. The current evidence requests diagnose
+evidence attached to Task 1 predictions; the slides' formal curated-fact Task 2
+remains a separate experiment.
+
 ## Output layout
 
 ```text

@@ -167,6 +167,7 @@ class TrackedEvaluationTests(unittest.TestCase):
                 "evaluation_manifest.json",
                 "judge_requests.jsonl",
                 "judge_prompt_bundle.jsonl",
+                "evaluation_state.json",
             }
             self.assertTrue(all((output_dir / name).is_file() for name in expected_files))
             with open(output_dir / "fact_level.csv", newline="", encoding="utf-8") as handle:
@@ -197,8 +198,9 @@ class TrackedEvaluationTests(unittest.TestCase):
             fact("p-conflict", "FP", "gt-2"),
         ]
 
-        def evidence(prediction_id, sentence):
+        def evidence(prediction_id, sentence, request_id):
             return {
+                "judge_request_id": request_id,
                 "prediction_id": prediction_id,
                 "pmid": "1",
                 "model": "example/model",
@@ -216,9 +218,12 @@ class TrackedEvaluationTests(unittest.TestCase):
             }
 
         evidence_rows = [
-            evidence("p-low", "direct sentence"),
-            evidence("p-low", "background sentence"),
-            evidence("p-high", "speculative sentence"),
+            evidence("p-low", "direct sentence", "ev-direct"),
+            evidence("p-low", "background sentence", "ev-background"),
+            # Same text, different occurrence: a decision for the first row
+            # must not silently annotate this one as well.
+            evidence("p-low", "background sentence", "ev-background-duplicate"),
+            evidence("p-high", "speculative sentence", "ev-speculative"),
         ]
         requests = [
             {
@@ -330,9 +335,21 @@ class TrackedEvaluationTests(unittest.TestCase):
             summary["fact_with_any_direct_experimental_evidence_rate"], 0.5
         )
         self.assertEqual(
-            summary["fact_with_any_hallucinated_evidence_rate"], 0.5
+            summary["fact_with_any_hallucinated_evidence_rate"], 0.0
+        )
+        self.assertEqual(
+            summary["judge_fact_with_any_hallucinated_evidence_rate"], 0.5
         )
         self.assertEqual(summary["avg_best_evidence_faithfulness_per_fact"], 5.0)
+        duplicate = next(
+            row
+            for row in judged["evidence_rows"]
+            if row["judge_request_id"] == "ev-background-duplicate"
+        )
+        self.assertNotIn("judge_faithfulness_score", duplicate)
+        self.assertEqual(
+            judged["judge_summary"]["score_stage"], "judge_adjusted_complete"
+        )
 
 
 if __name__ == "__main__":

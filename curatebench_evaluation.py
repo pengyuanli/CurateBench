@@ -490,7 +490,9 @@ def evaluate_evidence(predictions, paper_record):
         for evidence_index, sentence in enumerate(evidence):
             found, section_type, section_index = locate_evidence(sentence, sections)
             section_root = section_type.split("_")[0]
+            request_id = f"judge:evidence:{prediction['prediction_id']}:{evidence_index}"
             row = {
+                "judge_request_id": request_id,
                 "prediction_id": prediction["prediction_id"],
                 "pmid": prediction["pmid"],
                 "model": prediction["model"],
@@ -508,7 +510,6 @@ def evaluate_evidence(predictions, paper_record):
                 "missing_evidence": False,
             }
             rows.append(row)
-            request_id = f"judge:evidence:{prediction['prediction_id']}:{evidence_index}"
             judge_requests.append(
                 {
                     "request_id": request_id,
@@ -758,6 +759,12 @@ def apply_judge_decisions(
     decisions = load_jsonl(decisions) if isinstance(decisions, (str, Path)) else list(decisions)
     requests = evaluation.get("judge_requests", []) if requests is None else requests
     request_by_id = {item["request_id"]: item for item in requests}
+    recognized_by_id = {
+        decision["request_id"]: decision
+        for decision in decisions
+        if decision.get("request_id") in request_by_id
+    }
+    recognized_decisions = list(recognized_by_id.values())
     facts = [dict(row) for row in evaluation["fact_rows"]]
     evidence = [dict(row) for row in evaluation["evidence_rows"]]
 
@@ -787,7 +794,7 @@ def apply_judge_decisions(
         if row.get("status") == "TP" and row.get("prediction_id")
     }
     fact_decisions = []
-    for decision in decisions:
+    for decision in recognized_decisions:
         request = request_by_id.get(decision.get("request_id"))
         if request and request.get("task") == "task1_fact_equivalence":
             fact_decisions.append((decision, request))
@@ -845,30 +852,39 @@ def apply_judge_decisions(
                 row["match_method"] = "llm_judge"
                 break
 
-    for decision in decisions:
+    for decision in recognized_decisions:
         request = request_by_id.get(decision.get("request_id"))
         if request and request.get("task") == "task2_evidence_support":
+            matched_row = None
             for row in evidence:
-                if (
+                if row.get("judge_request_id") == decision.get("request_id"):
+                    matched_row = row
+                    break
+                if not row.get("judge_request_id") and (
                     row.get("prediction_id") == request["prediction_id"]
                     and row.get("evidence_sentence") == request["evidence_sentence"]
                 ):
-                    for key in (
-                        "supports_fact",
-                        "evidence_class",
-                        "experimental_support",
-                        "experiment_type",
-                        "faithfulness_score",
-                        "hallucination",
-                        "reason",
-                    ):
-                        row[f"judge_{key}"] = decision.get(key, "")
+                    # Backward compatibility for evaluation outputs created
+                    # before evidence rows carried their unique request ID.
+                    matched_row = row
+                    break
+            if matched_row is not None:
+                for key in (
+                    "supports_fact",
+                    "evidence_class",
+                    "experimental_support",
+                    "experiment_type",
+                    "faithfulness_score",
+                    "hallucination",
+                    "reason",
+                ):
+                    matched_row[f"judge_{key}"] = decision.get(key, "")
 
     summaries = aggregate_model_metrics(facts, evidence)
     # Add sentence- and fact-level Task 2 metrics requested by the slides.
     judged_by_group = defaultdict(list)
     for row in evidence:
-        if row.get("judge_faithfulness_score") != "":
+        if row.get("judge_faithfulness_score") not in ("", None):
             judged_by_group[(row["model"], row["test"])].append(row)
 
     def judge_bool(value):
@@ -904,62 +920,77 @@ def apply_judge_decisions(
         best_scores = [max(faithfulness_value(row) for row in rows) for rows in fact_groups]
 
         summary["judge_evidence_count"] = len(judged)
-        summary["avg_evidence_faithfulness"] = round(_safe_div(sum(scores), len(scores)), 4)
-        summary["sentence_direct_experimental_rate"] = round(
-            _safe_div(
-                sum(evidence_class(row) == "direct_experimental" for row in judged),
-                len(judged),
-            ),
-            4,
-        )
-        summary["sentence_background_only_rate"] = round(
-            _safe_div(
-                sum(evidence_class(row) == "background_only" for row in judged),
-                len(judged),
-            ),
-            4,
-        )
-        summary["sentence_interpretive_or_speculative_rate"] = round(
-            _safe_div(
-                sum(
-                    evidence_class(row) == "interpretive_or_speculative"
-                    for row in judged
-                ),
-                len(judged),
-            ),
-            4,
-        )
-        summary["sentence_hallucinated_rate"] = round(
-            _safe_div(
-                sum(judge_bool(row.get("judge_hallucination")) for row in judged),
-                len(judged),
-            ),
-            4,
-        )
         summary["judge_fact_count"] = len(fact_groups)
-        summary["fact_with_any_direct_experimental_evidence_rate"] = round(
-            _safe_div(
-                sum(
-                    any(evidence_class(row) == "direct_experimental" for row in rows)
-                    for rows in fact_groups
+        if judged:
+            summary["avg_evidence_faithfulness"] = round(
+                _safe_div(sum(scores), len(scores)), 4
+            )
+            summary["sentence_direct_experimental_rate"] = round(
+                _safe_div(
+                    sum(evidence_class(row) == "direct_experimental" for row in judged),
+                    len(judged),
                 ),
-                len(fact_groups),
-            ),
-            4,
-        )
-        summary["fact_with_any_hallucinated_evidence_rate"] = round(
-            _safe_div(
-                sum(
-                    any(judge_bool(row.get("judge_hallucination")) for row in rows)
-                    for rows in fact_groups
+                4,
+            )
+            summary["sentence_background_only_rate"] = round(
+                _safe_div(
+                    sum(evidence_class(row) == "background_only" for row in judged),
+                    len(judged),
                 ),
-                len(fact_groups),
-            ),
-            4,
-        )
-        summary["avg_best_evidence_faithfulness_per_fact"] = round(
-            _safe_div(sum(best_scores), len(best_scores)), 4
-        )
+                4,
+            )
+            summary["sentence_interpretive_or_speculative_rate"] = round(
+                _safe_div(
+                    sum(
+                        evidence_class(row) == "interpretive_or_speculative"
+                        for row in judged
+                    ),
+                    len(judged),
+                ),
+                4,
+            )
+            summary["sentence_hallucinated_rate"] = round(
+                _safe_div(
+                    sum(judge_bool(row.get("judge_hallucination")) for row in judged),
+                    len(judged),
+                ),
+                4,
+            )
+            summary["fact_with_any_direct_experimental_evidence_rate"] = round(
+                _safe_div(
+                    sum(
+                        any(evidence_class(row) == "direct_experimental" for row in rows)
+                        for rows in fact_groups
+                    ),
+                    len(fact_groups),
+                ),
+                4,
+            )
+            summary["judge_fact_with_any_hallucinated_evidence_rate"] = round(
+                _safe_div(
+                    sum(
+                        any(judge_bool(row.get("judge_hallucination")) for row in rows)
+                        for rows in fact_groups
+                    ),
+                    len(fact_groups),
+                ),
+                4,
+            )
+            summary["avg_best_evidence_faithfulness_per_fact"] = round(
+                _safe_div(sum(best_scores), len(best_scores)), 4
+            )
+        else:
+            for metric in (
+                "avg_evidence_faithfulness",
+                "sentence_direct_experimental_rate",
+                "sentence_background_only_rate",
+                "sentence_interpretive_or_speculative_rate",
+                "sentence_hallucinated_rate",
+                "fact_with_any_direct_experimental_evidence_rate",
+                "judge_fact_with_any_hallucinated_evidence_rate",
+                "avg_best_evidence_faithfulness_per_fact",
+            ):
+                summary[metric] = None
         # Slide-compatible aliases for the three headline Task 2 metrics.
         summary["avg_best_evidence_faithfulness"] = summary[
             "avg_best_evidence_faithfulness_per_fact"
@@ -968,14 +999,41 @@ def apply_judge_decisions(
             "fact_with_any_direct_experimental_evidence_rate"
         ]
         summary["any_hallucinated_evidence_rate"] = summary[
-            "fact_with_any_hallucinated_evidence_rate"
+            "judge_fact_with_any_hallucinated_evidence_rate"
         ]
+        summary["score_stage"] = (
+            "judge_adjusted_complete"
+            if len(recognized_decisions) == len(request_by_id)
+            else "judge_adjusted_partial"
+        )
 
     output_dir = Path(output_dir)
     _write_csv(output_dir / "fact_level_judged.csv", facts)
     _write_csv(output_dir / "evidence_level_judged.csv", evidence)
     _write_csv(output_dir / "model_summary_judged.csv", summaries)
-    return {"fact_rows": facts, "evidence_rows": evidence, "model_summary": summaries}
+    decision_counts = defaultdict(int)
+    for decision in recognized_decisions:
+        decision_counts[request_by_id[decision["request_id"]]["task"]] += 1
+    judge_summary = {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "score_stage": (
+            "judge_adjusted_complete"
+            if len(recognized_decisions) == len(request_by_id)
+            else "judge_adjusted_partial"
+        ),
+        "request_count": len(request_by_id),
+        "recognized_decision_count": len(recognized_decisions),
+        "unknown_decision_count": len(decisions) - len(recognized_decisions),
+        "decision_counts_by_task": dict(sorted(decision_counts.items())),
+        "model_summary": summaries,
+    }
+    _write_json(output_dir / "judge_summary.json", judge_summary)
+    return {
+        "fact_rows": facts,
+        "evidence_rows": evidence,
+        "model_summary": summaries,
+        "judge_summary": judge_summary,
+    }
 
 
 def evaluate_runs(run_specs, gt_file, output_dir="evaluation_outputs", fuzzy_threshold=0.92):
@@ -1433,6 +1491,7 @@ def evaluate_tracked_run(
         "evaluation_manifest": "evaluation_manifest.json",
         "judge_requests": "judge_requests.jsonl",
         "judge_prompt_bundle": "judge_prompt_bundle.jsonl",
+        "evaluation_state": "evaluation_state.json",
     }
     evaluation_manifest = {
         "schema_version": TRACKED_EVALUATION_SCHEMA_VERSION,
@@ -1468,6 +1527,17 @@ def evaluate_tracked_run(
     write_judge_prompt_bundle(
         judge_requests, output_dir / output_files["judge_prompt_bundle"]
     )
+    _write_json(
+        output_dir / output_files["evaluation_state"],
+        {
+            "fact_rows": fact_rows,
+            "evidence_rows": evidence_rows,
+            "model_summary": model_summary,
+            "run_rows": run_rows,
+            "summary": summary,
+            "judge_requests": judge_requests,
+        },
+    )
     return {
         "fact_rows": fact_rows,
         "evidence_rows": evidence_rows,
@@ -1490,6 +1560,13 @@ def _build_cli_parser():
     tracked.add_argument("--ground-truth", default="prepared_data/papers.jsonl")
     tracked.add_argument("--output-dir")
     tracked.add_argument("--fuzzy-threshold", type=float, default=0.92)
+    apply_parser = subparsers.add_parser(
+        "apply-judge",
+        help="apply validated judge decisions to a saved tracked evaluation",
+    )
+    apply_parser.add_argument("--evaluation-dir", required=True)
+    apply_parser.add_argument("--decisions", required=True)
+    apply_parser.add_argument("--output-dir")
     return parser
 
 
@@ -1504,6 +1581,25 @@ def main(argv=None):
         )
         print(f"evaluation_output={result['output_dir']}")
         print(json.dumps(result["summary"], indent=2, ensure_ascii=False))
+        return 0
+    if args.command == "apply-judge":
+        evaluation_dir = Path(args.evaluation_dir)
+        state_path = evaluation_dir / "evaluation_state.json"
+        if not state_path.is_file():
+            raise SystemExit(
+                f"Saved evaluation state not found: {state_path}. "
+                "Rerun the tracked evaluation with the current evaluator first."
+            )
+        evaluation = json.loads(state_path.read_text(encoding="utf-8"))
+        output_dir = args.output_dir or str(evaluation_dir / "judged")
+        result = apply_judge_decisions(
+            evaluation,
+            args.decisions,
+            requests=evaluation.get("judge_requests", []),
+            output_dir=output_dir,
+        )
+        print(f"judge_output={output_dir}")
+        print(json.dumps(result["judge_summary"], indent=2, ensure_ascii=False))
         return 0
     return 2
 

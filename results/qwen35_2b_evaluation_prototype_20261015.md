@@ -102,6 +102,14 @@ Each evidence request asks for:
 No external judge or API has been called. The exported requests and prompt
 bundle are ready for a selected GPT, Claude, local model, or manual audit.
 
+The execution layer was separately smoke-tested on three Task 1 requests with
+the same cached Qwen3.5-2B model. All three returned schema-valid JSON and were
+successfully applied to the saved evaluation state. Because this is circular
+self-judging with the small model under test, it is labelled a plumbing test and
+does not change the official deterministic metrics. The sample also produced a
+`relation` label that conflicted with its own explanation, supporting the need
+for an independent stronger judge and a manually audited calibration sample.
+
 ## Reproducible command
 
 ```bash
@@ -122,6 +130,7 @@ summary.json
 evaluation_manifest.json
 judge_requests.jsonl
 judge_prompt_bundle.jsonl
+evaluation_state.json
 ```
 
 ## Questions for the next meeting

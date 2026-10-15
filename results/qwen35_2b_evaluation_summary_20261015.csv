@@ -1,0 +1,2 @@
+run_id,model,test,score_stage,attempted_papers,json_valid_papers,output_limit_papers,scored_category_count,TP,FP,FN,precision,recall,f1,unscored_prediction_count,evidence_count,evidence_from_paper_rate,judge_request_count,judge_executed
+20260930T155658830111Z_qwen35-v1.1-gold468-mps,Qwen/Qwen3.5-2B,A,deterministic_pre_judge,67,22,44,5,10,202,1050,0.0472,0.0094,0.0157,81,293,0.6451,411,false

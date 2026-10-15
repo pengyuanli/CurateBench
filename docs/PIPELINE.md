@@ -272,6 +272,28 @@ process stops, rerun the same configuration with `--run-id <printed-run-id>
 Each model receives the same prepared records and prompt builder. Changing model
 families only requires changing `--model` and, when necessary, `--model-kind`.
 
+The benchmark's open, targeted-all-gene, and targeted-per-gene conditions are
+defined separately in [`EXPERIMENT_TRACKS.md`](EXPERIMENT_TRACKS.md). Results
+from these tracks must not be combined without preserving the test label.
+
+## 8. Evaluate a tracked run
+
+Run deterministic Task 1 scoring, evidence-location checks, and export the
+provider-neutral LLM-judge bundle with:
+
+```bash
+python curatebench_evaluation.py tracked \
+  --run-dir local_outputs/<model-slug>/runs/<run-id> \
+  --ground-truth prepared_data/papers.jsonl \
+  --output-dir evaluation_outputs/<run-id>
+```
+
+The evaluator reports run validity separately from fact accuracy. Only the five
+categories represented in the supplied Alliance ground truth contribute to
+Task 1 precision/recall; interactions, pathways, and modifiers are retained for
+audit and evidence evaluation but labelled unscored. Exact deterministic and
+future judge-adjusted metrics must be reported separately.
+
 ## Output layout
 
 ```text

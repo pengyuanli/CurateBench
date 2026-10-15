@@ -7,11 +7,14 @@ later apply judge decisions without rerunning model inference.
 
 from __future__ import annotations
 
+import argparse
 import csv
+import hashlib
 import json
 import re
 from collections import defaultdict
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -33,6 +36,17 @@ GT_CATEGORY_KEYS = {
     "gene_expression": ("expression", "gene_expression"),
     "relevance_to_disease": ("disease", "relevance_to_disease"),
 }
+
+# Alliance ground truth currently covers these five Task 1 categories.  The
+# professor's extraction contract also asks for interactions, pathways, and
+# modifiers, but treating those predictions as false positives would be
+# incorrect because the supplied benchmark has no annotations for them.
+SCORED_TASK1_CATEGORIES = tuple(GT_CATEGORY_KEYS)
+UNSCORED_TASK1_CATEGORIES = tuple(
+    category for category in PREDICTED_CATEGORIES
+    if category not in SCORED_TASK1_CATEGORIES
+)
+TRACKED_EVALUATION_SCHEMA_VERSION = "1.0"
 
 SECTION_EXPERIMENTAL = {"RESULT", "RESULTS", "FIG", "FIGURE", "FIG_CAPTION"}
 SECTION_BACKGROUND = {"INTRO", "INTRODUCTION", "BACKGROUND"}
@@ -288,6 +302,45 @@ def flatten_ground_truth(paper_record, pmid):
     return rows
 
 
+def flatten_prepared_ground_truth(paper_record, pmid):
+    """Flatten normalized ``prepared_data/papers.jsonl`` Alliance facts.
+
+    The preparation pipeline has already deduplicated raw Alliance records that
+    refer to the same gene/category/ontology term. Evaluation uses those facts
+    directly and never consults model output to construct the reference set.
+    """
+    facts = paper_record.get("facts")
+    if not isinstance(facts, list):
+        # Retain compatibility with the professor's selected-GT JSON format.
+        return flatten_ground_truth(paper_record, pmid)
+
+    rows = []
+    for item in facts:
+        if not isinstance(item, dict):
+            continue
+        category = str(item.get("category", ""))
+        if category not in SCORED_TASK1_CATEGORIES:
+            continue
+        annotation = normalize_space(item.get("statement", ""))
+        term = normalize_space(
+            item.get("ontology_label")
+            or _term_from_annotation(annotation, category)
+        )
+        rows.append(
+            {
+                "ground_truth_id": f"{pmid}:gt:{len(rows)}",
+                "pmid": str(pmid),
+                "gene": normalize_name(item.get("gene_name", "")),
+                "category": category,
+                "annotation": annotation,
+                "term": term,
+                "term_norm": normalize_term(term),
+                "ontology_id": normalize_space(item.get("ontology_id", "")),
+            }
+        )
+    return rows
+
+
 def term_similarity(left, right):
     left, right = normalize_term(left), normalize_term(right)
     if not left or not right:
@@ -307,6 +360,7 @@ def match_facts(
     *,
     fallback_model="",
     fallback_test="",
+    accept_high_similarity=True,
 ):
     """One-to-one deterministic matching; ambiguous pairs are sent to a judge."""
     gt_by_key = defaultdict(list)
@@ -329,7 +383,7 @@ def match_facts(
         if matched and score == 1.0:
             status, method = "TP", "exact_term"
             used_gt.add(matched["ground_truth_id"])
-        elif matched and score >= fuzzy_threshold:
+        elif matched and accept_high_similarity and score >= fuzzy_threshold:
             status, method = "TP", "high_similarity"
             used_gt.add(matched["ground_truth_id"])
         else:
@@ -410,7 +464,7 @@ def locate_evidence(sentence, sections):
 
 def evaluate_evidence(predictions, paper_record):
     rows, judge_requests = [], []
-    sections = paper_record.get("paper_text", [])
+    sections = paper_record.get("sections", paper_record.get("paper_text", []))
     for prediction in predictions:
         evidence = prediction.get("evidence_sentences", [])
         if not evidence:
@@ -467,8 +521,13 @@ def evaluate_evidence(predictions, paper_record):
                     "from_paper": found,
                     "section_type": section_type,
                     "required_output": {
-                        "supports_fact": "direct|indirect|background_only|contradicts|irrelevant",
+                        "supports_fact": "Yes|Partial/Weak|No",
+                        "evidence_class": (
+                            "direct_experimental|background_only|"
+                            "interpretive_or_speculative|other"
+                        ),
                         "experimental_support": "boolean",
+                        "experiment_type": "short label or null",
                         "faithfulness_score": "integer 1-10",
                         "hallucination": "boolean",
                         "reason": "short explanation",
@@ -526,6 +585,10 @@ def aggregate_model_metrics(fact_rows, evidence_rows):
         f1 = _safe_div(2 * precision * recall, precision + recall)
         evidence = evidence_groups[key]
         cited = [row for row in evidence if not row["missing_evidence"]]
+        by_prediction = defaultdict(list)
+        for row in evidence:
+            by_prediction[row["prediction_id"]].append(row)
+        prediction_evidence = list(by_prediction.values())
         summaries.append(
             {
                 "model": model,
@@ -548,6 +611,57 @@ def aggregate_model_metrics(fact_rows, evidence_rows):
                     _safe_div(sum(bool(row["hallucination"]) for row in cited), len(cited)), 4
                 ),
                 "missing_evidence_fact_count": sum(bool(row["missing_evidence"]) for row in evidence),
+                "evidence_fact_count": len(prediction_evidence),
+                "fact_with_any_supplied_evidence_rate": round(
+                    _safe_div(
+                        sum(
+                            any(not bool(row["missing_evidence"]) for row in rows)
+                            for rows in prediction_evidence
+                        ),
+                        len(prediction_evidence),
+                    ),
+                    4,
+                ),
+                "fact_with_any_evidence_from_paper_rate": round(
+                    _safe_div(
+                        sum(
+                            any(bool(row["from_paper"]) for row in rows)
+                            for rows in prediction_evidence
+                        ),
+                        len(prediction_evidence),
+                    ),
+                    4,
+                ),
+                "fact_with_any_experimental_section_evidence_rate": round(
+                    _safe_div(
+                        sum(
+                            any(bool(row["experimental_section"]) for row in rows)
+                            for rows in prediction_evidence
+                        ),
+                        len(prediction_evidence),
+                    ),
+                    4,
+                ),
+                "fact_with_any_background_evidence_rate": round(
+                    _safe_div(
+                        sum(
+                            any(bool(row["background_section"]) for row in rows)
+                            for rows in prediction_evidence
+                        ),
+                        len(prediction_evidence),
+                    ),
+                    4,
+                ),
+                "fact_with_any_hallucinated_evidence_rate": round(
+                    _safe_div(
+                        sum(
+                            any(bool(row["hallucination"]) for row in rows)
+                            for rows in prediction_evidence
+                        ),
+                        len(prediction_evidence),
+                    ),
+                    4,
+                ),
             }
         )
     return summaries
@@ -606,10 +720,12 @@ def build_judge_prompt(request):
             f"Evidence sentence: {request['evidence_sentence']}\n"
             f"Sentence found in paper: {request['from_paper']}\n"
             f"Section: {request['section_type']}\n\n"
-            "Return JSON only: {\"supports_fact\": "
-            "\"direct|indirect|background_only|contradicts|irrelevant\", "
-            "\"experimental_support\": boolean, \"faithfulness_score\": integer 1-10, "
-            "\"hallucination\": boolean, \"reason\": \"short explanation\"}."
+            "Return JSON only: {\"supports_fact\": \"Yes|Partial/Weak|No\", "
+            "\"evidence_class\": \"direct_experimental|background_only|"
+            "interpretive_or_speculative|other\", \"experimental_support\": boolean, "
+            "\"experiment_type\": \"short label or null\", "
+            "\"faithfulness_score\": integer 1-10, \"hallucination\": boolean, "
+            "\"reason\": \"short explanation\"}."
         )
     raise ValueError(f"Unknown judge task: {request.get('task')}")
 
@@ -645,27 +761,93 @@ def apply_judge_decisions(
     facts = [dict(row) for row in evaluation["fact_rows"]]
     evidence = [dict(row) for row in evaluation["evidence_rows"]]
 
+    def confidence_value(decision):
+        try:
+            return float(decision.get("confidence", 0.0))
+        except (TypeError, ValueError):
+            return 0.0
+
+    # Preserve deterministic TPs, then greedily accept judge-positive pairs in
+    # descending confidence order. This enforces the same one-to-one matching
+    # contract used before judging: one prediction and one GT fact can each be
+    # consumed at most once.
+    claimed_gt = {
+        (
+            row.get("model", ""),
+            row.get("test", ""),
+            row.get("pmid", ""),
+            row.get("ground_truth_id", ""),
+        )
+        for row in facts
+        if row.get("status") == "TP" and row.get("ground_truth_id")
+    }
+    claimed_predictions = {
+        row.get("prediction_id")
+        for row in facts
+        if row.get("status") == "TP" and row.get("prediction_id")
+    }
+    fact_decisions = []
     for decision in decisions:
         request = request_by_id.get(decision.get("request_id"))
-        if not request:
+        if request and request.get("task") == "task1_fact_equivalence":
+            fact_decisions.append((decision, request))
+
+    for decision, request in sorted(
+        fact_decisions,
+        key=lambda pair: (-confidence_value(pair[0]), pair[0].get("request_id", "")),
+    ):
+        prediction_row = next(
+            (
+                row for row in facts
+                if row.get("prediction_id") == request.get("prediction_id")
+            ),
+            None,
+        )
+        if prediction_row is None:
             continue
-        if request["task"] == "task1_fact_equivalence" and decision.get("equivalent") is True:
-            for row in facts:
-                if row.get("prediction_id") == request["prediction_id"]:
-                    row["status"] = "TP"
-                    row["match_method"] = "llm_judge"
-                    row["judge_relation"] = decision.get("relation", "")
-                    row["judge_confidence"] = decision.get("confidence", "")
-                    row["judge_reason"] = decision.get("reason", "")
-                elif (
-                    row.get("status") == "FN"
-                    and row.get("ground_truth_id") == request["ground_truth_id"]
-                    and row.get("model") == request["model"]
-                    and row.get("pmid") == request["pmid"]
-                ):
-                    row["status"] = "RESOLVED_BY_JUDGE"
-                    row["match_method"] = "llm_judge"
-        elif request["task"] == "task2_evidence_support":
+        prediction_row["judge_equivalent"] = decision.get("equivalent", "")
+        prediction_row["judge_relation"] = decision.get("relation", "")
+        prediction_row["judge_confidence"] = decision.get("confidence", "")
+        prediction_row["judge_reason"] = decision.get("reason", "")
+        if decision.get("equivalent") is not True:
+            prediction_row["judge_assignment"] = "not_equivalent"
+            continue
+
+        gt_key = (
+            request.get("model", prediction_row.get("model", "")),
+            prediction_row.get("test", ""),
+            request.get("pmid", prediction_row.get("pmid", "")),
+            request.get("ground_truth_id", ""),
+        )
+        prediction_id = request.get("prediction_id", "")
+        if prediction_id in claimed_predictions:
+            prediction_row["judge_assignment"] = "prediction_already_matched"
+            continue
+        if gt_key in claimed_gt:
+            prediction_row["judge_assignment"] = "ground_truth_already_matched"
+            continue
+
+        prediction_row["status"] = "TP"
+        prediction_row["match_method"] = "llm_judge"
+        prediction_row["ground_truth_id"] = request.get("ground_truth_id", "")
+        prediction_row["judge_assignment"] = "accepted_one_to_one"
+        claimed_predictions.add(prediction_id)
+        claimed_gt.add(gt_key)
+        for row in facts:
+            if (
+                row.get("status") == "FN"
+                and row.get("ground_truth_id") == request.get("ground_truth_id")
+                and row.get("model") == request.get("model")
+                and row.get("test") == prediction_row.get("test")
+                and row.get("pmid") == request.get("pmid")
+            ):
+                row["status"] = "RESOLVED_BY_JUDGE"
+                row["match_method"] = "llm_judge"
+                break
+
+    for decision in decisions:
+        request = request_by_id.get(decision.get("request_id"))
+        if request and request.get("task") == "task2_evidence_support":
             for row in evidence:
                 if (
                     row.get("prediction_id") == request["prediction_id"]
@@ -673,7 +855,9 @@ def apply_judge_decisions(
                 ):
                     for key in (
                         "supports_fact",
+                        "evidence_class",
                         "experimental_support",
+                        "experiment_type",
                         "faithfulness_score",
                         "hallucination",
                         "reason",
@@ -681,23 +865,111 @@ def apply_judge_decisions(
                         row[f"judge_{key}"] = decision.get(key, "")
 
     summaries = aggregate_model_metrics(facts, evidence)
-    # Add judge-only Task 2 metrics requested by the professor's slides.
+    # Add sentence- and fact-level Task 2 metrics requested by the slides.
     judged_by_group = defaultdict(list)
     for row in evidence:
         if row.get("judge_faithfulness_score") != "":
             judged_by_group[(row["model"], row["test"])].append(row)
+
+    def judge_bool(value):
+        if isinstance(value, bool):
+            return value
+        return str(value).strip().lower() in {"true", "yes", "1"}
+
+    def evidence_class(row):
+        value = str(row.get("judge_evidence_class", "")).strip().lower()
+        if value:
+            return value
+        # Backward compatibility with early judge bundles.
+        legacy = str(row.get("judge_supports_fact", "")).strip().lower()
+        return {
+            "direct": "direct_experimental",
+            "background_only": "background_only",
+            "indirect": "interpretive_or_speculative",
+        }.get(legacy, "other")
+
+    def faithfulness_value(row):
+        try:
+            return float(row.get("judge_faithfulness_score", 0.0))
+        except (TypeError, ValueError):
+            return 0.0
+
     for summary in summaries:
         judged = judged_by_group[(summary["model"], summary["test"])]
-        scores = [float(row["judge_faithfulness_score"]) for row in judged]
+        scores = [faithfulness_value(row) for row in judged]
+        judged_facts = defaultdict(list)
+        for row in judged:
+            judged_facts[row["prediction_id"]].append(row)
+        fact_groups = list(judged_facts.values())
+        best_scores = [max(faithfulness_value(row) for row in rows) for rows in fact_groups]
+
         summary["judge_evidence_count"] = len(judged)
         summary["avg_evidence_faithfulness"] = round(_safe_div(sum(scores), len(scores)), 4)
-        summary["direct_experimental_support_rate"] = round(
+        summary["sentence_direct_experimental_rate"] = round(
             _safe_div(
-                sum(row.get("judge_supports_fact") == "direct" and row.get("judge_experimental_support") is True for row in judged),
+                sum(evidence_class(row) == "direct_experimental" for row in judged),
                 len(judged),
             ),
             4,
         )
+        summary["sentence_background_only_rate"] = round(
+            _safe_div(
+                sum(evidence_class(row) == "background_only" for row in judged),
+                len(judged),
+            ),
+            4,
+        )
+        summary["sentence_interpretive_or_speculative_rate"] = round(
+            _safe_div(
+                sum(
+                    evidence_class(row) == "interpretive_or_speculative"
+                    for row in judged
+                ),
+                len(judged),
+            ),
+            4,
+        )
+        summary["sentence_hallucinated_rate"] = round(
+            _safe_div(
+                sum(judge_bool(row.get("judge_hallucination")) for row in judged),
+                len(judged),
+            ),
+            4,
+        )
+        summary["judge_fact_count"] = len(fact_groups)
+        summary["fact_with_any_direct_experimental_evidence_rate"] = round(
+            _safe_div(
+                sum(
+                    any(evidence_class(row) == "direct_experimental" for row in rows)
+                    for rows in fact_groups
+                ),
+                len(fact_groups),
+            ),
+            4,
+        )
+        summary["fact_with_any_hallucinated_evidence_rate"] = round(
+            _safe_div(
+                sum(
+                    any(judge_bool(row.get("judge_hallucination")) for row in rows)
+                    for rows in fact_groups
+                ),
+                len(fact_groups),
+            ),
+            4,
+        )
+        summary["avg_best_evidence_faithfulness_per_fact"] = round(
+            _safe_div(sum(best_scores), len(best_scores)), 4
+        )
+        # Slide-compatible aliases for the three headline Task 2 metrics.
+        summary["avg_best_evidence_faithfulness"] = summary[
+            "avg_best_evidence_faithfulness_per_fact"
+        ]
+        summary["any_experimental_evidence_rate"] = summary[
+            "fact_with_any_direct_experimental_evidence_rate"
+        ]
+        summary["any_hallucinated_evidence_rate"] = summary[
+            "fact_with_any_hallucinated_evidence_rate"
+        ]
 
     output_dir = Path(output_dir)
     _write_csv(output_dir / "fact_level_judged.csv", facts)
@@ -769,3 +1041,472 @@ def evaluate_runs(run_specs, gt_file, output_dir="evaluation_outputs", fuzzy_thr
         "run_manifest": run_manifest,
         "output_dir": str(output_dir),
     }
+
+
+def _sha256_file(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _write_json(path, payload):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+
+def load_prepared_papers(path):
+    """Load either normalized JSONL papers or the professor's GT JSON mapping."""
+    path = Path(path)
+    if path.suffix.lower() == ".jsonl":
+        records = {}
+        with open(path, encoding="utf-8") as handle:
+            for line_number, line in enumerate(handle, 1):
+                if not line.strip():
+                    continue
+                record = json.loads(line)
+                pmid = str(record.get("pmid", ""))
+                if not pmid:
+                    raise ValueError(f"Missing PMID in {path}:{line_number}")
+                records[pmid] = record
+        return records
+
+    with open(path, encoding="utf-8") as handle:
+        payload = json.load(handle)
+    if not isinstance(payload, dict):
+        raise ValueError(f"Ground truth must be a JSON object or JSONL records: {path}")
+    return {
+        str(key).removesuffix(".json"): value
+        for key, value in payload.items()
+        if isinstance(value, dict)
+    }
+
+
+def _tracked_response(run_dir, metadata):
+    """Load one normalized response without recovering facts from invalid raw text."""
+    relative = metadata.get("parsed_file") or f"parsed/{metadata['pmid']}.json"
+    path = run_dir / relative
+    if not path.is_file():
+        return None, path, "missing_parsed_file"
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None, path, "unreadable_parsed_file"
+
+    model = metadata.get("model") or metadata.get("model_key", "")
+    if isinstance(payload, dict) and model in payload:
+        response = payload[model]
+    elif isinstance(payload, dict) and len(payload) == 1:
+        response = next(iter(payload.values()))
+    else:
+        response = payload
+    if isinstance(response, dict) and response.get("_parse_error"):
+        return None, path, "raw_response_parse_error"
+    return response, path, "parsed"
+
+
+def _unscored_fact_row(prediction):
+    return {
+        **{key: prediction[key] for key in (
+            "prediction_id", "pmid", "model", "test", "gene", "category",
+            "statement", "term",
+        )},
+        "status": "UNSCORED_NO_GROUND_TRUTH",
+        "match_method": "category_not_annotated_in_supplied_gt",
+        "match_score": "",
+        "ground_truth_id": "",
+        "ground_truth_annotation": "",
+        "ground_truth_term": "",
+        "ontology_id": "",
+        "scoring_eligible": False,
+        "scoring_note": (
+            "Retained for audit and evidence evaluation; excluded from Task 1 "
+            "precision/recall because the supplied Alliance GT has no category labels."
+        ),
+    }
+
+
+def _tracked_model_summary(fact_rows, evidence_rows, run_rows, run_id):
+    summaries = aggregate_model_metrics(fact_rows, evidence_rows)
+    if not summaries and run_rows:
+        summaries = [{
+            "model": run_rows[0]["model"],
+            "test": run_rows[0]["test"],
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "evidence_count": 0,
+            "evidence_from_paper_rate": 0.0,
+            "experimental_section_rate": 0.0,
+            "background_only_rate": 0.0,
+            "hallucinated_evidence_rate": 0.0,
+            "missing_evidence_fact_count": 0,
+            "evidence_fact_count": 0,
+            "fact_with_any_supplied_evidence_rate": 0.0,
+            "fact_with_any_evidence_from_paper_rate": 0.0,
+            "fact_with_any_experimental_section_evidence_rate": 0.0,
+            "fact_with_any_background_evidence_rate": 0.0,
+            "fact_with_any_hallucinated_evidence_rate": 0.0,
+        }]
+
+    for summary in summaries:
+        relevant_runs = [
+            row for row in run_rows
+            if row["model"] == summary["model"] and row["test"] == summary["test"]
+        ]
+        relevant_facts = [
+            row for row in fact_rows
+            if row["model"] == summary["model"] and row["test"] == summary["test"]
+        ]
+        evaluable_pmids = {
+            row["pmid"] for row in relevant_runs if row["content_evaluable"]
+        }
+        evaluable_facts = [
+            row for row in relevant_facts if row["pmid"] in evaluable_pmids
+        ]
+        evaluable_counts = {
+            status: sum(row["status"] == status for row in evaluable_facts)
+            for status in ("TP", "FP", "FN")
+        }
+        evaluable_precision = _safe_div(
+            evaluable_counts["TP"],
+            evaluable_counts["TP"] + evaluable_counts["FP"],
+        )
+        evaluable_recall = _safe_div(
+            evaluable_counts["TP"],
+            evaluable_counts["TP"] + evaluable_counts["FN"],
+        )
+        summary.update(
+            {
+                "run_id": run_id,
+                "attempted_papers": len(relevant_runs),
+                "content_evaluable_papers": sum(
+                    bool(row["content_evaluable"]) for row in relevant_runs
+                ),
+                "strict_valid_papers": sum(
+                    bool(row["strict_valid"]) for row in relevant_runs
+                ),
+                "json_valid_papers": sum(
+                    bool(row["json_valid"]) for row in relevant_runs
+                ),
+                "output_limit_papers": sum(
+                    bool(row["hit_output_token_limit"]) for row in relevant_runs
+                ),
+                "scored_prediction_count": sum(
+                    row["status"] in {"TP", "FP"} for row in relevant_facts
+                ),
+                "unscored_prediction_count": sum(
+                    row["status"] == "UNSCORED_NO_GROUND_TRUTH"
+                    for row in relevant_facts
+                ),
+                "ground_truth_fact_count": sum(
+                    int(row["ground_truth_fact_count"]) for row in relevant_runs
+                ),
+                "content_evaluable_TP": evaluable_counts["TP"],
+                "content_evaluable_FP": evaluable_counts["FP"],
+                "content_evaluable_FN": evaluable_counts["FN"],
+                "content_evaluable_precision": round(evaluable_precision, 4),
+                "content_evaluable_recall": round(evaluable_recall, 4),
+                "content_evaluable_f1": round(
+                    _safe_div(
+                        2 * evaluable_precision * evaluable_recall,
+                        evaluable_precision + evaluable_recall,
+                    ),
+                    4,
+                ),
+                "score_scope": "five Alliance-annotated categories only",
+                "score_stage": "deterministic_pre_judge",
+            }
+        )
+    return summaries
+
+
+def _run_quality_summary(run_manifest, run_rows):
+    selected = len(run_manifest.get("data", {}).get("selected_pmids", []))
+    checks = (
+        "json_valid",
+        "schema_valid",
+        "target_genes_valid",
+        "statement_templates_valid",
+        "verbatim_evidence_valid",
+    )
+    return {
+        "source_run_status": run_manifest.get("status", "unknown"),
+        "selected_papers": selected,
+        "attempted_papers": len(run_rows),
+        "unattempted_selected_papers": max(selected - len(run_rows), 0),
+        "content_evaluable_papers": sum(bool(row["content_evaluable"]) for row in run_rows),
+        "strict_valid_papers": sum(bool(row["strict_valid"]) for row in run_rows),
+        "invalid_papers": sum(not bool(row["strict_valid"]) for row in run_rows),
+        "parse_error_papers": sum(bool(row["parse_error"]) for row in run_rows),
+        "output_limit_papers": sum(bool(row["hit_output_token_limit"]) for row in run_rows),
+        "prompt_truncated_papers": sum(bool(row["prompt_truncated"]) for row in run_rows),
+        "validation_check_pass_counts": {
+            check: sum(bool(row[check]) for row in run_rows) for check in checks
+        },
+    }
+
+
+def evaluate_tracked_run(
+    run_dir,
+    gt_file="prepared_data/papers.jsonl",
+    output_dir=None,
+    fuzzy_threshold=0.92,
+):
+    """Evaluate one provenance-tracked inference run.
+
+    Metadata files define attempted papers. A prompt-only paper left behind by
+    Ctrl+C is not scored. Parsed-but-contract-invalid responses remain eligible
+    for content scoring, while raw/truncated responses are never heuristically
+    repaired. Runtime validity and content accuracy are reported separately.
+    """
+    run_dir = Path(run_dir)
+    manifest_path = run_dir / "manifest.json"
+    if not manifest_path.is_file():
+        raise FileNotFoundError(f"Tracked run manifest not found: {manifest_path}")
+    run_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    run_id = str(run_manifest.get("run_id") or run_dir.name)
+    output_dir = Path(output_dir or Path("evaluation_outputs") / run_id)
+    gt_file = Path(gt_file)
+    papers = load_prepared_papers(gt_file)
+
+    fact_rows = []
+    evidence_rows = []
+    judge_requests = []
+    run_rows = []
+    metadata_paths = sorted(
+        (run_dir / "metadata").glob("*.json"),
+        key=lambda path: (
+            (0, int(path.stem)) if path.stem.isdigit() else (1, path.stem)
+        ),
+    )
+
+    for metadata_path in metadata_paths:
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        pmid = str(metadata.get("pmid") or metadata_path.stem)
+        model = str(
+            metadata.get("model")
+            or run_manifest.get("model", {}).get("id", "unknown-model")
+        )
+        test = str(metadata.get("test") or run_manifest.get("test", "A")).upper()
+        validation = metadata.get("validation", {})
+        checks = validation.get("checks", {}) if isinstance(validation, dict) else {}
+        paper_record = papers.get(pmid)
+        response, parsed_path, parse_state = _tracked_response(run_dir, metadata)
+        predictions = (
+            flatten_predictions(response, pmid, model, test)
+            if response is not None else []
+        )
+        content_evaluable = response is not None
+
+        ground_truth = (
+            flatten_prepared_ground_truth(paper_record, pmid)
+            if paper_record is not None else []
+        )
+        scored_predictions = [
+            row for row in predictions if row["category"] in SCORED_TASK1_CATEGORIES
+        ]
+        unscored_predictions = [
+            row for row in predictions if row["category"] in UNSCORED_TASK1_CATEGORIES
+        ]
+
+        if paper_record is not None:
+            matched, fact_judges = match_facts(
+                scored_predictions,
+                ground_truth,
+                fuzzy_threshold=fuzzy_threshold,
+                fallback_model=model,
+                fallback_test=test,
+                accept_high_similarity=False,
+            )
+            for row in matched:
+                row["scoring_eligible"] = True
+                row["scoring_note"] = "Included in deterministic Task 1 metrics."
+            unscored = [_unscored_fact_row(row) for row in unscored_predictions]
+            evidence, evidence_judges = evaluate_evidence(predictions, paper_record)
+            for row in evidence:
+                row["scoring_eligible_category"] = (
+                    row["category"] in SCORED_TASK1_CATEGORIES
+                )
+            fact_rows.extend(matched)
+            fact_rows.extend(unscored)
+            evidence_rows.extend(evidence)
+            judge_requests.extend(fact_judges)
+            judge_requests.extend(evidence_judges)
+        else:
+            matched, unscored, evidence = [], [], []
+
+        paper_fact_rows = matched + unscored
+        run_rows.append(
+            {
+                "run_id": run_id,
+                "pmid": pmid,
+                "model": model,
+                "test": test,
+                "source_status": metadata.get("status", "unknown"),
+                "evaluation_status": (
+                    "evaluated" if paper_record is not None else "missing_ground_truth"
+                ),
+                "content_evaluable": content_evaluable,
+                "parse_state": parse_state,
+                "parse_error": bool(metadata.get("parse_error", not content_evaluable)),
+                "strict_valid": bool(validation.get("valid", False)),
+                "json_valid": bool(checks.get("json_valid", False)),
+                "schema_valid": bool(checks.get("schema_valid", False)),
+                "target_genes_valid": bool(checks.get("target_genes_valid", False)),
+                "statement_templates_valid": bool(
+                    checks.get("statement_templates_valid", False)
+                ),
+                "verbatim_evidence_valid": bool(
+                    checks.get("verbatim_evidence_valid", False)
+                ),
+                "hit_output_token_limit": bool(
+                    metadata.get("hit_output_token_limit", False)
+                ),
+                "prompt_truncated": bool(metadata.get("prompt_truncated", False)),
+                "input_tokens": metadata.get("input_tokens", ""),
+                "output_tokens": metadata.get("output_tokens", ""),
+                "elapsed_seconds": metadata.get("elapsed_seconds", ""),
+                "prediction_fact_count": len(predictions),
+                "scored_prediction_count": len(scored_predictions),
+                "unscored_prediction_count": len(unscored_predictions),
+                "ground_truth_fact_count": len(ground_truth),
+                "TP": sum(row.get("status") == "TP" for row in paper_fact_rows),
+                "FP": sum(row.get("status") == "FP" for row in paper_fact_rows),
+                "FN": sum(row.get("status") == "FN" for row in paper_fact_rows),
+                "metadata_file": str(metadata_path),
+                "parsed_file": str(parsed_path),
+            }
+        )
+
+    model_summary = _tracked_model_summary(
+        fact_rows, evidence_rows, run_rows, run_id
+    )
+    quality_summary = _run_quality_summary(run_manifest, run_rows)
+    request_counts = defaultdict(int)
+    for request in judge_requests:
+        request_counts[request["task"]] += 1
+
+    summary = {
+        "schema_version": TRACKED_EVALUATION_SCHEMA_VERSION,
+        "run_id": run_id,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "scoring_policy": {
+            "scored_categories": list(SCORED_TASK1_CATEGORIES),
+            "unscored_categories": list(UNSCORED_TASK1_CATEGORIES),
+            "unscored_category_policy": "retain_predictions_but_do_not_count_as_FP",
+            "invalid_output_policy": (
+                "score normalized parsed content when available; otherwise count no "
+                "predictions and retain all ground-truth facts as FN"
+            ),
+            "matching": (
+                "one-to-one normalized exact term before LLM judge; non-exact "
+                "same-gene/category candidates are exported for semantic review"
+            ),
+            "fuzzy_threshold": fuzzy_threshold,
+            "reported_score_stage": "deterministic_pre_judge",
+        },
+        "run_quality": quality_summary,
+        "task1_model_summary": model_summary,
+        "judge": {
+            "executed": False,
+            "request_count": len(judge_requests),
+            "request_counts_by_task": dict(sorted(request_counts.items())),
+            "note": "Requests and prompts are exported; no external judge/API was called.",
+        },
+    }
+
+    output_files = {
+        "fact_level": "fact_level.csv",
+        "evidence_level": "evidence_level.csv",
+        "model_summary": "model_summary.csv",
+        "run_quality": "run_quality.csv",
+        "summary": "summary.json",
+        "evaluation_manifest": "evaluation_manifest.json",
+        "judge_requests": "judge_requests.jsonl",
+        "judge_prompt_bundle": "judge_prompt_bundle.jsonl",
+    }
+    evaluation_manifest = {
+        "schema_version": TRACKED_EVALUATION_SCHEMA_VERSION,
+        "generated_at": summary["generated_at"],
+        "evaluator": "curatebench_evaluation.evaluate_tracked_run",
+        "source": {
+            "run_dir": str(run_dir),
+            "run_id": run_id,
+            "run_manifest": str(manifest_path),
+            "run_manifest_sha256": _sha256_file(manifest_path),
+            "ground_truth": str(gt_file),
+            "ground_truth_sha256": _sha256_file(gt_file),
+        },
+        "counts": {
+            "fact_rows": len(fact_rows),
+            "evidence_rows": len(evidence_rows),
+            "run_rows": len(run_rows),
+            "judge_requests": len(judge_requests),
+        },
+        "outputs": output_files,
+        "external_judge_called": False,
+    }
+
+    _write_csv(output_dir / output_files["fact_level"], fact_rows)
+    _write_csv(output_dir / output_files["evidence_level"], evidence_rows)
+    _write_csv(output_dir / output_files["model_summary"], model_summary)
+    _write_csv(output_dir / output_files["run_quality"], run_rows)
+    _write_json(output_dir / output_files["summary"], summary)
+    _write_json(
+        output_dir / output_files["evaluation_manifest"], evaluation_manifest
+    )
+    _write_jsonl(output_dir / output_files["judge_requests"], judge_requests)
+    write_judge_prompt_bundle(
+        judge_requests, output_dir / output_files["judge_prompt_bundle"]
+    )
+    return {
+        "fact_rows": fact_rows,
+        "evidence_rows": evidence_rows,
+        "model_summary": model_summary,
+        "run_rows": run_rows,
+        "summary": summary,
+        "evaluation_manifest": evaluation_manifest,
+        "judge_requests": judge_requests,
+        "output_dir": str(output_dir),
+    }
+
+
+def _build_cli_parser():
+    parser = argparse.ArgumentParser(description="Evaluate CurateBench outputs")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    tracked = subparsers.add_parser(
+        "tracked", help="evaluate one provenance-tracked runs/<run-id> directory"
+    )
+    tracked.add_argument("--run-dir", required=True)
+    tracked.add_argument("--ground-truth", default="prepared_data/papers.jsonl")
+    tracked.add_argument("--output-dir")
+    tracked.add_argument("--fuzzy-threshold", type=float, default=0.92)
+    return parser
+
+
+def main(argv=None):
+    args = _build_cli_parser().parse_args(argv)
+    if args.command == "tracked":
+        result = evaluate_tracked_run(
+            args.run_dir,
+            gt_file=args.ground_truth,
+            output_dir=args.output_dir,
+            fuzzy_threshold=args.fuzzy_threshold,
+        )
+        print(f"evaluation_output={result['output_dir']}")
+        print(json.dumps(result["summary"], indent=2, ensure_ascii=False))
+        return 0
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

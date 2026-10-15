@@ -8,6 +8,14 @@ output directories because a complete benchmark run can be large.
 
 - `professor_baselines.csv`: exploratory GPT results transcribed from the
   project slides and labelled with their source.
+- `qwen35_2b_pilot_20260930.md`: meeting-ready report for the interrupted
+  67-paper Qwen3.5-2B Task 1 pilot, including failure analysis and proposed
+  controlled follow-up experiments.
+- `qwen35_2b_evaluation_prototype_20261015.md`: deterministic Task 1 metrics,
+  evidence diagnostics, slide-aligned judge schema, and outstanding evaluation
+  decisions for the same pilot.
+- `qwen35_2b_evaluation_summary_20261015.csv`: compact, versioned pre-judge
+  metrics generated from that evaluation prototype.
 
 ## Evaluation outputs
 

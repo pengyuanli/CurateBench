@@ -1,0 +1,218 @@
+===== call 1/2 target_gene=mei-1 =====
+[
+  {
+    "gene_name": "mei-1",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "mei-1 is involved in the meiotic spindle",
+          "evidence_sentences": [
+            "The mei-1 gene encodes an ATPase required for meiotic spindle formation"
+          ]
+        },
+        {
+          "statement": "mei-1 is involved in the meiotic spindle",
+          "evidence_sentences": [
+            "In mei-1 loss of function mutant embryos, meiotic spindles do not form or are disorganized"
+          ]
+        }
+      ],
+      "molecular_functions": [],
+      "interactions": [],
+      "pathways": [],
+      "modifiers": [],
+      "gene_expression": [],
+      "relevance_to_disease": []
+    }
+  }
+]
+
+===== call 2/2 target_gene=zyg-9 =====
+[
+  {
+    "gene_name": "zyg-9",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "zyg-9 is involved in the organization of the meiotic spindle and the formation of long microtubules",
+          "evidence_sentences": [
+            "We find that zyg-9 encodes a component of the meiotic and mitotic spindle poles."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The zyg-9 gene is required for meiotic spindle assembly and for the formation of the exceptionally long microtubules in the mitotic spindle apparatus of early embryos."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the meiotic spindle",
+          "evidence_sentences": [
+            "The meiotic defects associated with zyg-9 mutations indicate that ZYG-9 protein is also essential for meiotic spindle organization and function."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The zyg-9 mutant phenotypes of failure in both pronuclear migration and spindle rotation have been interpreted as direct consequences of the observed decrease in microtubule length."
+          ]
+        }
+      ],
+      "molecular_functions": [
+        {
+          "statement": "zyg-9 is predicted to be involved in the organization of the meiotic spindle and the formation of long microtubules",
+          "evidence_sentences": [
+            "We find that zyg-9 encodes a component of the meiotic and mitotic spindle poles."
+          ]
+        },
+        {
+          "statement": "zyg-9 is predicted to be involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The zyg-9 gene is required for meiotic spindle assembly and for the formation of the exceptionally long microtubules in the mitotic spindle apparatus of early embryos."
+          ]
+        },
+        {
+          "statement": "zyg-9 is predicted to be involved in the organization of the meiotic spindle",
+          "evidence_sentences": [
+            "The meiotic defects associated with zyg-9 mutations indicate that ZYG-9 protein is also essential for meiotic spindle organization and function."
+          ]
+        },
+        {
+          "statement": "zyg-9 is predicted to be involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The zyg-9 mutant phenotypes of failure in both pronuclear migration and spindle rotation have been interpreted as direct consequences of the observed decrease in microtubule length."
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "statement": "zyg-9 interacts with the meiotic spindle",
+          "evidence_sentences": [
+            "We find that zyg-9 encodes a component of the meiotic and mitotic spindle poles."
+          ]
+        },
+        {
+          "statement": "zyg-9 interacts with the mitotic spindle",
+          "evidence_sentences": [
+            "We find that zyg-9 encodes a component of the meiotic and mitotic spindle poles."
+          ]
+        },
+        {
+          "statement": "zyg-9 interacts with the meiotic spindle",
+          "evidence_sentences": [
+            "The meiotic defects associated with zyg-9 mutations indicate that ZYG-9 protein is also essential for meiotic spindle organization and function."
+          ]
+        },
+        {
+          "statement": "zyg-9 interacts with the mitotic spindle",
+          "evidence_sentences": [
+            "The zyg-9 mutant phenotypes of failure in both pronuclear migration and spindle rotation have been interpreted as direct consequences of the observed decrease in microtubule length."
+          ]
+        }
+      ],
+      "pathways": [
+        {
+          "statement": "zyg-9 is part of the meiotic spindle pathway",
+          "evidence_sentences": [
+            "We find that zyg-9 encodes a component of the meiotic and mitotic spindle poles."
+          ]
+        },
+        {
+          "statement": "zyg-9 is part of the mitotic spindle pathway",
+          "evidence_sentences": [
+            "The zyg-9 gene is required for meiotic spindle assembly and for the formation of the exceptionally long microtubules in the mitotic spindle apparatus of early embryos."
+          ]
+        },
+        {
+          "statement": "zyg-9 is part of the meiotic spindle pathway",
+          "evidence_sentences": [
+            "The meiotic defects associated with zyg-9 mutations indicate that ZYG-9 protein is also essential for meiotic spindle organization and function."
+          ]
+        },
+        {
+          "statement": "zyg-9 is part of the mitotic spindle pathway",
+          "evidence_sentences": [
+            "The zyg-9 mutant phenotypes of failure in both pronuclear migration and spindle rotation have been interpreted as direct consequences of the observed decrease in microtubule length."
+          ]
+        }
+      ],
+      "modifiers": [],
+      "gene_expression": [
+        {
+          "statement": "zyg-9 is expressed in the embryo",
+          "evidence_sentences": [
+            "We describe the molecular characterization of zyg-9, a maternally acting gene essential for microtubule organization and function in early Caenorhabditis elegans embryos."
+          ]
+        },
+        {
+          "statement": "zyg-9 is predicted to be expressed in the embryo",
+          "evidence_sentences": [
+            "We describe the molecular characterization of zyg-9, a maternally acting gene essential for microtubule organization and function in early Caenorhabditis elegans embryos."
+          ]
+        },
+        {
+          "statement": "zyg-9 is located in the embryo",
+          "evidence_sentences": [
+            "We find that zyg-9 encodes a component of the meiotic and mitotic spindle poles."
+          ]
+        },
+        {
+          "statement": "zyg-9 is predicted to be located in the embryo",
+          "evidence_sentences": [
+            "We find that zyg-9 encodes a component of the meiotic and mitotic spindle poles."
+          ]
+        },
+        {
+          "statement": "zyg-9 is expressed in the embryo",
+          "evidence_sentences": [
+            "We describe the molecular characterization of zyg-9, a maternally acting gene essential for microtubule organization and function in early Caenorhabditis elegans embryos."
+          ]
+        },
+        {
+          "statement": "zyg-9 is predicted to be expressed in the embryo",
+          "evidence_sentences": [
+            "We describe the molecular characterization of zyg-9, a maternally acting gene essential for microtubule organization and function in early Caenorhabditis elegans embryos."
+          ]
+        },
+        {
+          "statement": "zyg-9 is located in the embryo",
+          "evidence_sentences": [
+            "We find that zyg-9 encodes a component of the meiotic and mitotic spindle poles."
+          ]
+        },
+        {
+          "statement": "zyg-9 is predicted to be located in the embryo",
+          "evidence_sentences": [
+            "We find that zyg-9 encodes a component of the meiotic and mitotic spindle poles."
+          ]
+        },
+        {
+          "statement": "zyg-9 is expressed in the embryo",
+          "evidence_sentences": [
+            "We describe the molecular characterization of zyg-9, a maternally acting gene essential for microtubule organization and function in early Caenorhabditis elegans embryos."
+          ]
+        },
+        {
+          "statement": "zyg-9 is predicted to be expressed in the embryo",
+          "evidence_sentences": [
+            "We describe the molecular characterization of zyg-9, a maternally acting gene essential for microtubule organization and function in early Caenorhabditis elegans embryos."
+          ]
+        },
+        {
+          "statement": "zyg-9 is located in the embryo",
+          "evidence_sentences": [
+            "We find that zyg-9 encodes a component of the meiotic and mitotic spindle poles."
+          ]
+        },
+        {
+          "statement": "zyg-9 is predicted to be located in the embryo",
+          "evidence_sentences": [
+            "We find that zyg-9 encodes a component of the meiotic and mitotic spindle poles."
+          ]
+        },
+        {
+          "statement": "zyg-9 is expressed in the embryo",
+          "evidence_sentences": [
+            "We describe the molecular characterization of z

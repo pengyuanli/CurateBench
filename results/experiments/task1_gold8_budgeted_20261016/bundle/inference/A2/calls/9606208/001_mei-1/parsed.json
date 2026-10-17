@@ -1,0 +1,30 @@
+{
+  "Qwen/Qwen3.5-2B": [
+    {
+      "gene_name": "mei-1",
+      "species": "Caenorhabditis elegans",
+      "properties": {
+        "biological_processes": [
+          {
+            "statement": "mei-1 is involved in the meiotic spindle",
+            "evidence_sentences": [
+              "The mei-1 gene encodes an ATPase required for meiotic spindle formation"
+            ]
+          },
+          {
+            "statement": "mei-1 is involved in the meiotic spindle",
+            "evidence_sentences": [
+              "In mei-1 loss of function mutant embryos, meiotic spindles do not form or are disorganized"
+            ]
+          }
+        ],
+        "molecular_functions": [],
+        "interactions": [],
+        "pathways": [],
+        "modifiers": [],
+        "gene_expression": [],
+        "relevance_to_disease": []
+      }
+    }
+  ]
+}

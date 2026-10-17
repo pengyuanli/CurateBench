@@ -1,0 +1,28 @@
+[
+  {
+    "gene_name": "crn-7",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [],
+      "molecular_functions": [],
+      "interactions": [],
+      "pathways": [],
+      "modifiers": [],
+      "gene_expression": [
+        {
+          "statement": "crn-7 is predicted to be expressed in the head muscle and body wall muscle cells",
+          "evidence_sentences": [
+            "No GFP was detected in Pcrn-74xNLS::GFP transgenic embryos (Figure 2G–I), however, GFP signals were observed in the head muscle and body wall muscle cells in Pcrn-74xNLS::GFP larvae (Figure 2S–V)."
+          ]
+        },
+        {
+          "statement": "crn-7 is predicted to be expressed in the head and body wall muscle cells",
+          "evidence_sentences": [
+            "In larvae and adults, however, both nuc-1 and crn-6 are expressed in some intestinal cells and there is partial overlap of nuc-1 and crn-7 expression in the head and body wall muscle cells (Figure 2)."
+          ]
+        }
+      ],
+      "relevance_to_disease": []
+    }
+  }
+]

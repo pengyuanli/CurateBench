@@ -1,0 +1,164 @@
+[
+  {
+    "gene_name": "zyg-9",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "zyg-9 is involved in the organization of the meiotic spindle",
+          "evidence_sentences": [
+            "The distribution of ZYG-9 is similar in meiosis I and meiosis II spindles."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "ZYG-9 localizes to the meiotic spindle and spindle poles and to the mitotic centrosomes."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the formation of long microtubules",
+          "evidence_sentences": [
+            "The zyg-9 gene is required for meiotic spindle assembly and for the formation of the exceptionally long microtubules in the mitotic spindle apparatus of early embryos."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the meiotic spindle",
+          "evidence_sentences": [
+            "The meiotic defects associated with zyg-9 mutations indicate that ZYG-9 protein is also essential for meiotic spindle organization and function."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The progressive accumulation of ZYG-9 protein at the poles of the meiotic spindle is consistent with such a role."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The pattern of ZYG-9 localization during meiosis is consistent with this role, but it is paradoxical that a protein required to produce long astral microtubules would also be essential for the organization of the very short meiotic spindle."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The meiotic defects associated with zyg-9 mutations indicate that ZYG-9 protein is also essential for meiotic spindle organization and function."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The pattern of ZYG-9 localization during meiosis is consistent with this role, but it is paradoxical that a protein required to produce long astral microtubules would also be essential for the organization of the very short meiotic spindle."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The progressive accumulation of ZYG-9 protein at the poles of the meiotic spindle is consistent with such a role."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The pattern of ZYG-9 localization during meiosis is consistent with this role, but it is paradoxical that a protein required to produce long astral microtubules would also be essential for the organization of the very short meiotic spindle."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The progressive accumulation of ZYG-9 protein at the poles of the meiotic spindle is consistent with such a role."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The pattern of ZYG-9 localization during meiosis is consistent with this role, but it is paradoxical that a protein required to produce long astral microtubules would also be essential for the organization of the very short meiotic spindle."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The progressive accumulation of ZYG-9 protein at the poles of the meiotic spindle is consistent with such a role."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The pattern of ZYG-9 localization during meiosis is consistent with this role, but it is paradoxical that a protein required to produce long astral microtubules would also be essential for the organization of the very short meiotic spindle."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The progressive accumulation of ZYG-9 protein at the poles of the meiotic spindle is consistent with such a role."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The pattern of ZYG-9 localization during meiosis is consistent with this role, but it is paradoxical that a protein required to produce long astral microtubules would also be essential for the organization of the very short meiotic spindle."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The progressive accumulation of ZYG-9 protein at the poles of the meiotic spindle is consistent with such a role."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The pattern of ZYG-9 localization during meiosis is consistent with this role, but it is paradoxical that a protein required to produce long astral microtubules would also be essential for the organization of the very short meiotic spindle."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The progressive accumulation of ZYG-9 protein at the poles of the meiotic spindle is consistent with such a role."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The pattern of ZYG-9 localization during meiosis is consistent with this role, but it is paradoxical that a protein required to produce long astral microtubules would also be essential for the organization of the very short meiotic spindle."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The progressive accumulation of ZYG-9 protein at the poles of the meiotic spindle is consistent with such a role."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The pattern of ZYG-9 localization during meiosis is consistent with this role, but it is paradoxical that a protein required to produce long astral microtubules would also be essential for the organization of the very short meiotic spindle."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The progressive accumulation of ZYG-9 protein at the poles of the meiotic spindle is consistent with such a role."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The pattern of ZYG-9 localization during meiosis is consistent with this role, but it is paradoxical that a protein required to produce long astral microtubules would also be essential for the organization of the very short meiotic spindle."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The progressive accumulation of ZYG-9 protein at the poles of the meiotic spindle is consistent with such a role."
+          ]
+        },
+        {
+          "statement": "zyg-9 is involved in the organization of the mitotic spindle",
+          "evidence_sentences": [
+            "The pattern of ZYG-9 localization during meiosis is consistent with this role, but it is paradoxical that a protein required to produce long astral microtubules would also be essential for the organization of the very short meiotic spindle."
+          ]
+        },
+        {
+          "statement": "zyg

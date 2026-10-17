@@ -1,0 +1,391 @@
+===== call 1/3 target_gene=crn-6 =====
+[
+  {
+    "gene_name": "crn-6",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 can partially substitute for NUC-1 in mediating apoptotic DNA degradation",
+          "evidence_sentences": [
+            "CRN-6, but not CRN-7, can partially substitute for NUC-1 in mediating apoptotic DNA degradation"
+          ]
+        },
+        {
+          "statement": "CRN-6 can partially substitute for NUC-1 in mediating embryonic and post-embryonic apoptotic DNA degradation",
+          "evidence_sentences": [
+            "CRN-6, but not CRN-7, can partially substitute for NUC-1 in mediating embryonic and post-embryonic apoptotic DNA degradation"
+          ]
+        },
+        {
+          "statement": "CRN-6 can partially substitute for NUC-1 in resolving 3′ OH DNA breaks generated in apoptotic cells",
+          "evidence_sentences": [
+            "CRN-6 can partially substitute for NUC-1 in resolving 3′ OH DNA breaks generated in apoptotic cells"
+          ]
+        },
+        {
+          "statement": "CRN-6 can partially substitute for NUC-1 in mediating degradation of DNA in ventral cord apoptotic cells",
+          "evidence_sentences": [
+            "CRN-6 can partially substitute for NUC-1 in mediating degradation of DNA in ventral cord apoptotic cells"
+          ]
+        },
+        {
+          "statement": "CRN-6 can partially substitute for NUC-1 in digesting bacterial DNA in intestine",
+          "evidence_sentences": [
+            "CRN-6 can partially substitute for NUC-1 in digesting bacterial DNA in intestine"
+          ]
+        }
+      ],
+      "molecular_functions": [
+        {
+          "statement": "CRN-6 contributes to apoptotic DNA degradation",
+          "evidence_sentences": [
+            "CRN-6 contributes to apoptotic DNA degradation"
+          ]
+        },
+        {
+          "statement": "CRN-6 contributes to resolving 3′ OH DNA breaks",
+          "evidence_sentences": [
+            "CRN-6 contributes to resolving 3′ OH DNA breaks"
+          ]
+        },
+        {
+          "statement": "CRN-6 contributes to DNA degradation in ventral cord apoptotic cells",
+          "evidence_sentences": [
+            "CRN-6 contributes to DNA degradation in ventral cord apoptotic cells"
+          ]
+        },
+        {
+          "statement": "CRN-6 contributes to DNA degradation in intestinal lumen",
+          "evidence_sentences": [
+            "CRN-6 contributes to DNA degradation in intestinal lumen"
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC
+
+===== call 2/3 target_gene=crn-7 =====
+[
+  {
+    "gene_name": "crn-7",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [],
+      "molecular_functions": [],
+      "interactions": [],
+      "pathways": [],
+      "modifiers": [],
+      "gene_expression": [
+        {
+          "statement": "crn-7 is predicted to be expressed in the head muscle and body wall muscle cells",
+          "evidence_sentences": [
+            "No GFP was detected in Pcrn-74xNLS::GFP transgenic embryos (Figure 2G–I), however, GFP signals were observed in the head muscle and body wall muscle cells in Pcrn-74xNLS::GFP larvae (Figure 2S–V)."
+          ]
+        },
+        {
+          "statement": "crn-7 is predicted to be expressed in the head and body wall muscle cells",
+          "evidence_sentences": [
+            "In larvae and adults, however, both nuc-1 and crn-6 are expressed in some intestinal cells and there is partial overlap of nuc-1 and crn-7 expression in the head and body wall muscle cells (Figure 2)."
+          ]
+        }
+      ],
+      "relevance_to_disease": []
+    }
+  }
+]
+
+===== call 3/3 target_gene=nuc-1 =====
+[
+  {
+    "gene_name": "nuc-1",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "nuc-1 is involved in the apoptotic DNA degradation",
+          "evidence_sentences": [
+            "nuc-1(e1392), crn-6(tm890) and crn-7(ok866) mutant embryos all had more TUNEL-positive signals than N2 embryos"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of bacterial DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the resolution of 3′ OH DNA breaks",
+          "evidence_sentences": [
+            "NUC-1 is implicated to function in apoptotic cells to digest 3′OH DNA breaks"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in ventral cord apoptotic cells",
+          "evidence_sentences": [
+            "nuc-1(e1392) late L1 to early L3 larvae had an average 6.5 pycnotic nuclei and 89% of L3-L4 larvae had strong gut staining"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apopt

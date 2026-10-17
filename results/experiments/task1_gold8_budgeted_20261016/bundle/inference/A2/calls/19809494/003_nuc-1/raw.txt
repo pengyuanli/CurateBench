@@ -1,0 +1,154 @@
+[
+  {
+    "gene_name": "nuc-1",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "nuc-1 is involved in the apoptotic DNA degradation",
+          "evidence_sentences": [
+            "nuc-1(e1392), crn-6(tm890) and crn-7(ok866) mutant embryos all had more TUNEL-positive signals than N2 embryos"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of bacterial DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the resolution of 3′ OH DNA breaks",
+          "evidence_sentences": [
+            "NUC-1 is implicated to function in apoptotic cells to digest 3′OH DNA breaks"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in ventral cord apoptotic cells",
+          "evidence_sentences": [
+            "nuc-1(e1392) late L1 to early L3 larvae had an average 6.5 pycnotic nuclei and 89% of L3-L4 larvae had strong gut staining"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the ventral cord",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apoptotic cells in the ventral nerve cord"
+          ]
+        },
+        {
+          "statement": "nuc-1 is involved in the degradation of chromosomal DNA in the intestine",
+          "evidence_sentences": [
+            "nuc-1(e1392) L2 larvae treated with Syto 11 showed strong staining of intestine and multiple apopt

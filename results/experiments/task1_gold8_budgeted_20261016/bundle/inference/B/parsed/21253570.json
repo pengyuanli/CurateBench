@@ -1,0 +1,142 @@
+{
+  "Qwen/Qwen3.5-2B": [
+    {
+      "gene_name": "osm-8",
+      "species": "Caenorhabditis elegans",
+      "properties": {
+        "biological_processes": [
+          {
+            "statement": "osm-8 is involved in the osmoregulatory physiological process",
+            "evidence_sentences": [
+              "The molecular mechanisms of animal cell osmoregulation are poorly understood. Genetic studies of osmoregulation in yeast have identified mucin-like proteins as critical regulators of osmosensitive signaling and gene expression."
+            ]
+          },
+          {
+            "statement": "osm-8 is involved in the osmosensitive gene expression program",
+            "evidence_sentences": [
+              "In osm-8 mutants, normal physiological responses to hypertonic stress, such as the accumulation of organic osmolytes and activation of osmosensitive gene expression, are constitutively activated."
+            ]
+          },
+          {
+            "statement": "osm-8 is involved in the glycerol accumulation process",
+            "evidence_sentences": [
+              "In osm-8 mutants, normal physiological responses to hypertonic stress, such as the accumulation of organic osmolytes and activation of osmosensitive gene expression, are constitutively activated."
+            ]
+          },
+          {
+            "statement": "osm-8 is involved in the osmotic stress resistance process",
+            "evidence_sentences": [
+              "In osm-8 mutants, normal physiological responses to hypertonic stress, such as the accumulation of organic osmolytes and activation of osmosensitive gene expression, are constitutively activated."
+            ]
+          }
+        ],
+        "molecular_functions": [
+          {
+            "statement": "osm-8 is predicted to be involved in the osmoregulatory physiological process",
+            "evidence_sentences": [
+              "The molecular mechanisms of animal cell osmoregulation are poorly understood. Genetic studies of osmoregulation in yeast have identified mucin-like proteins as critical regulators of osmosensitive signaling and gene expression."
+            ]
+          },
+          {
+            "statement": "osm-8 is predicted to be involved in the osmosensitive gene expression program",
+            "evidence_sentences": [
+              "In osm-8 mutants, normal physiological responses to hypertonic stress, such as the accumulation of organic osmolytes and activation of osmosensitive gene expression, are constitutively activated."
+            ]
+          },
+          {
+            "statement": "osm-8 is predicted to be involved in the glycerol accumulation process",
+            "evidence_sentences": [
+              "In osm-8 mutants, normal physiological responses to hypertonic stress, such as the accumulation of organic osmolytes and activation of osmosensitive gene expression, are constitutively activated."
+            ]
+          },
+          {
+            "statement": "osm-8 is predicted to be involved in the osmotic stress resistance process",
+            "evidence_sentences": [
+              "In osm-8 mutants, normal physiological responses to hypertonic stress, such as the accumulation of organic osmolytes and activation of osmosensitive gene expression, are constitutively activated."
+            ]
+          }
+        ],
+        "interactions": [
+          {
+            "statement": "osm-8 interacts with ptr-23",
+            "evidence_sentences": [
+              "We found that one suppressor, the transmembrane protein PTR-23, is co-expressed with osm-8 in the hypodermis and strongly suppresses several Osm-8 phenotypes, including the transcriptional activation of many osmosensitive mRNAs, constitutive glycerol accumulation, and osmotic stress resistance."
+            ]
+          },
+          {
+            "statement": "osm-8 interacts with ptr-23",
+            "evidence_sentences": [
+              "We found that one suppressor, the transmembrane protein PTR-23, is co-expressed with osm-8 in the hypodermis and strongly suppresses several Osm-8 phenotypes, including the transcriptional activation of many osmosensitive mRNAs, constitutive glycerol accumulation, and osmotic stress resistance."
+            ]
+          },
+          {
+            "statement": "osm-8 interacts with ptr-23",
+            "evidence_sentences": [
+              "We found that one suppressor, the transmembrane protein PTR-23, is co-expressed with osm-8 in the hypodermis and strongly suppresses several Osm-8 phenotypes, including the transcriptional activation of many osmosensitive mRNAs, constitutive glycerol accumulation, and osmotic stress resistance."
+            ]
+          },
+          {
+            "statement": "osm-8 interacts with ptr-23",
+            "evidence_sentences": [
+              "We found that one suppressor, the transmembrane protein PTR-23, is co-expressed with osm-8 in the hypodermis and strongly suppresses several Osm-8 phenotypes, including the transcriptional activation of many osmosensitive mRNAs, constitutive glycerol accumulation, and osmotic stress resistance."
+            ]
+          }
+        ],
+        "pathways": [
+          {
+            "statement": "osm-8 is part of the osmoregulatory physiological process",
+            "evidence_sentences": [
+              "The molecular mechanisms of animal cell osmoregulation are poorly understood. Genetic studies of osmoregulation in yeast have identified mucin-like proteins as critical regulators of osmosensitive signaling and gene expression."
+            ]
+          },
+          {
+            "statement": "osm-8 is part of the osmosensitive gene expression pathway",
+            "evidence_sentences": [
+              "In osm-8 mutants, normal physiological responses to hypertonic stress, such as the accumulation of organic osmolytes and activation of osmosensitive gene expression, are constitutively activated."
+            ]
+          },
+          {
+            "statement": "osm-8 is part of the glycerol accumulation pathway",
+            "evidence_sentences": [
+              "In osm-8 mutants, normal physiological responses to hypertonic stress, such as the accumulation of organic osmolytes and activation of osmosensitive gene expression, are constitutively activated."
+            ]
+          },
+          {
+            "statement": "osm-8 is part of the osmotic stress resistance pathway",
+            "evidence_sentences": [
+              "In osm-8 mutants, normal physiological responses to hypertonic stress, such as the accumulation of organic osmolytes and activation of osmosensitive gene expression, are constitutively activated."
+            ]
+          }
+        ],
+        "modifiers": [],
+        "gene_expression": [
+          {
+            "statement": "osm-8 is expressed in the hypodermis",
+            "evidence_sentences": [
+              "To identify genes required for Osm-8 phenotypes, we performed a genome-wide RNAi osm-8 suppressor screen. After screening ∼18,000 gene knockdowns, we identified 27 suppressors that specifically affect the constitutive osmosensitive gene expression and Osr phenotypes of osm-8 mutants."
+            ]
+          },
+          {
+            "statement": "osm-8 is expressed in the hypodermis",
+            "evidence_sentences": [
+              "To identify genes required for Osm-8 phenotypes, we performed a genome-wide RNAi osm-8 suppressor screen. After screening ∼18,000 gene knockdowns, we identified 27 suppressors that specifically affect the constitutive osmosensitive gene expression and Osr phenotypes of osm-8 mutants."
+            ]
+          },
+          {
+            "statement": "osm-8 is expressed in the hypodermis",
+            "evidence_sentences": [
+              "To identify genes required for Osm-8 phenotypes, we performed a genome-wide RNAi osm-8 suppressor screen. After screening ∼18,000 gene knockdowns, we identified 27 suppressors that specifically affect the constitutive osmosensitive gene expression and Osr phenotypes of osm-8 mutants."
+            ]
+          },
+          {
+            "statement": "osm-8 is expressed in the hypodermis",
+            "evidence_sentences": [
+              "To identify genes required for Osm-8 phenotypes, we performed a genome-wide RNAi osm-8 suppressor screen. After screening ∼18,000 gene knockdowns, we identified 27 suppressors that specifically affect the constitutive osmosensitive gene expression and Osr phenotypes of osm-8 mutants."
+            ]
+          }
+        ],
+        "relevance_to_disease": []
+      }
+    }
+  ]
+}

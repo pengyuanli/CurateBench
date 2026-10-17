@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-10-17T01:02:40.797033+00:00",
+  "score_stage": "judge_adjusted_complete",
+  "request_count": 59,
+  "recognized_decision_count": 59,
+  "unknown_decision_count": 0,
+  "decision_counts_by_task": {
+    "task1_fact_equivalence": 16,
+    "task2_evidence_support": 43
+  },
+  "model_summary": [
+    {
+      "model": "Qwen/Qwen3.5-2B",
+      "test": "B",
+      "TP": 2,
+      "FP": 24,
+      "FN": 87,
+      "precision": 0.0769,
+      "recall": 0.0225,
+      "f1": 0.0348,
+      "evidence_count": 43,
+      "evidence_from_paper_rate": 0.7442,
+      "experimental_section_rate": 0.1628,
+      "background_only_rate": 0.1395,
+      "hallucinated_evidence_rate": 0.2558,
+      "missing_evidence_fact_count": 0,
+      "evidence_fact_count": 43,
+      "fact_with_any_supplied_evidence_rate": 1.0,
+      "fact_with_any_evidence_from_paper_rate": 0.7442,
+      "fact_with_any_experimental_section_evidence_rate": 0.1628,
+      "fact_with_any_background_evidence_rate": 0.1395,
+      "fact_with_any_hallucinated_evidence_rate": 0.2558,
+      "judge_evidence_count": 43,
+      "judge_fact_count": 43,
+      "avg_evidence_faithfulness": 3.2093,
+      "sentence_direct_experimental_rate": 0.2326,
+      "sentence_background_only_rate": 0.1628,
+      "sentence_interpretive_or_speculative_rate": 0.093,
+      "sentence_hallucinated_rate": 0.0,
+      "fact_with_any_direct_experimental_evidence_rate": 0.2326,
+      "judge_fact_with_any_hallucinated_evidence_rate": 0.0,
+      "avg_best_evidence_faithfulness_per_fact": 3.2093,
+      "avg_best_evidence_faithfulness": 3.2093,
+      "any_experimental_evidence_rate": 0.2326,
+      "any_hallucinated_evidence_rate": 0.0,
+      "score_stage": "judge_adjusted_complete"
+    }
+  ]
+}

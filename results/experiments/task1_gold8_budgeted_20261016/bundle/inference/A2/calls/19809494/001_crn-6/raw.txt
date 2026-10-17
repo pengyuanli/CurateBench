@@ -1,0 +1,204 @@
+[
+  {
+    "gene_name": "crn-6",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 can partially substitute for NUC-1 in mediating apoptotic DNA degradation",
+          "evidence_sentences": [
+            "CRN-6, but not CRN-7, can partially substitute for NUC-1 in mediating apoptotic DNA degradation"
+          ]
+        },
+        {
+          "statement": "CRN-6 can partially substitute for NUC-1 in mediating embryonic and post-embryonic apoptotic DNA degradation",
+          "evidence_sentences": [
+            "CRN-6, but not CRN-7, can partially substitute for NUC-1 in mediating embryonic and post-embryonic apoptotic DNA degradation"
+          ]
+        },
+        {
+          "statement": "CRN-6 can partially substitute for NUC-1 in resolving 3′ OH DNA breaks generated in apoptotic cells",
+          "evidence_sentences": [
+            "CRN-6 can partially substitute for NUC-1 in resolving 3′ OH DNA breaks generated in apoptotic cells"
+          ]
+        },
+        {
+          "statement": "CRN-6 can partially substitute for NUC-1 in mediating degradation of DNA in ventral cord apoptotic cells",
+          "evidence_sentences": [
+            "CRN-6 can partially substitute for NUC-1 in mediating degradation of DNA in ventral cord apoptotic cells"
+          ]
+        },
+        {
+          "statement": "CRN-6 can partially substitute for NUC-1 in digesting bacterial DNA in intestine",
+          "evidence_sentences": [
+            "CRN-6 can partially substitute for NUC-1 in digesting bacterial DNA in intestine"
+          ]
+        }
+      ],
+      "molecular_functions": [
+        {
+          "statement": "CRN-6 contributes to apoptotic DNA degradation",
+          "evidence_sentences": [
+            "CRN-6 contributes to apoptotic DNA degradation"
+          ]
+        },
+        {
+          "statement": "CRN-6 contributes to resolving 3′ OH DNA breaks",
+          "evidence_sentences": [
+            "CRN-6 contributes to resolving 3′ OH DNA breaks"
+          ]
+        },
+        {
+          "statement": "CRN-6 contributes to DNA degradation in ventral cord apoptotic cells",
+          "evidence_sentences": [
+            "CRN-6 contributes to DNA degradation in ventral cord apoptotic cells"
+          ]
+        },
+        {
+          "statement": "CRN-6 contributes to DNA degradation in intestinal lumen",
+          "evidence_sentences": [
+            "CRN-6 contributes to DNA degradation in intestinal lumen"
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC-1",
+          "evidence_sentences": [
+            "CRN-6 plays an auxiliary role to NUC-1 in degrading chromosomal DNA during apoptosis"
+          ]
+        },
+        {
+          "statement": "CRN-6 interacts with NUC

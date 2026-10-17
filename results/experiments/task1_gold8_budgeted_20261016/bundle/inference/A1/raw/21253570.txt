@@ -1,0 +1,170 @@
+[
+  {
+    "gene_name": "osm-8",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "osm-8 is predicted to be involved in the osmotic stress resistance",
+          "evidence_sentences": [
+            "osm-8 mutants were highly resistant to normally lethal levels of hypertonic stress and exhibited an age-dependent osmotic stress resistance (Osr) phenotype"
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be involved in the activation of osmosensitive gene expression",
+          "evidence_sentences": [
+            "osm-8 mutants constitutively activate osmosensitive gene expression and glycerol biosynthesis in the absence of hypertonic stress"
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be involved in the activation of glycerol accumulation",
+          "evidence_sentences": [
+            "osm-8 mutants exhibit resistance to normally lethal levels of hypertonic stress and have an osmotic stress resistance (Osr) phenotype"
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be involved in the regulation of osmoregulatory physiology",
+          "evidence_sentences": [
+            "Our studies are the first to show that an extracellular mucin-like protein plays an important role in animal osmoregulation in a manner that requires the activity of a novel transmembrane protein."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be involved in the regulation of osmosensitive gene expression",
+          "evidence_sentences": [
+            "We found that one suppressor, the transmembrane protein PTR-23, is co-expressed with osm-8 in the hypodermis and strongly suppresses several Osm-8 phenotypes, including the transcriptional activation of many osmosensitive mRNAs"
+          ]
+        }
+      ],
+      "molecular_functions": [],
+      "interactions": [
+        {
+          "statement": "osm-8 interacts with ptr-23",
+          "evidence_sentences": [
+            "ptr-23 is required for osm-8–induced gene expression"
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to interact with ptr-23",
+          "evidence_sentences": [
+            "Our data show that loss of ptr-23 suppresses multiple Osm-8 phenotypes, including the overexpression of osmotically induced genes, glycerol accumulation, and osmotic stress resistance. Furthermore, osm-8 and ptr-23 exhibit a synergistic genetic interaction"
+          ]
+        }
+      ],
+      "pathways": [
+        {
+          "statement": "osm-8 is part of the osmotic stress resistance pathway",
+          "evidence_sentences": [
+            "osm-8 mutants constitutively activate osmosensitive gene expression and glycerol accumulation and are specifically resistant to osmotic stress"
+          ]
+        },
+        {
+          "statement": "osm-8 is part of the osmosensitive gene expression pathway",
+          "evidence_sentences": [
+            "osm-8 mutants constitutively activate osmosensitive gene expression and glycerol biosynthesis in the absence of hypertonic stress"
+          ]
+        },
+        {
+          "statement": "osm-8 is part of the glycerol accumulation pathway",
+          "evidence_sentences": [
+            "osm-8 mutants exhibit resistance to normally lethal levels of hypertonic stress and have an osmotic stress resistance (Osr) phenotype"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "gene_expression": [
+        {
+          "statement": "osm-8 is expressed in the hypodermis",
+          "evidence_sentences": [
+            "ptr-23 is co-expressed with osm-8 in the hypodermis (Figure S7A, S7B, S7C, S7D)"
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis",
+          "evidence_sentences": [
+            "ptr-23 is co-expressed with osm-8 in the hypodermis (Figure S7A, S7B, S7C, S7D)"
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis and is developmentally regulated",
+          "evidence_sentences": [
+            "osm-8 is expressed in the hypodermis and expression oscillates through development"
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis and is developmentally regulated",
+          "evidence_sentences": [
+            "osm-8 is expressed in the hypodermis and expression oscillates through development"
+          ]
+        }
+      ],
+      "relevance_to_disease": []
+    }
+  },
+  {
+    "gene_name": "ptr-23",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "ptr-23 is predicted to be involved in the osmotic stress resistance",
+          "evidence_sentences": [
+            "ptr-23(tm3762) fully suppressed the steady-state elevation of whole animal glycerol levels in osm-8 mutants under isotonic conditions. Furthermore, ptr-23(tm3762) mutants fully suppressed the Osr phenotype of osm-8 mutants"
+          ]
+        },
+        {
+          "statement": "ptr-23 is predicted to be involved in the activation of osmosensitive gene expression",
+          "evidence_sentences": [
+            "ptr-23(RNAi) strongly suppressed osm-8-induced gpdh-1::GFP overexpression in both the intestine and hypodermis of adult animals"
+          ]
+        },
+        {
+          "statement": "ptr-23 is predicted to be involved in the regulation of osmoregulatory physiology",
+          "evidence_sentences": [
+            "Our data suggest that ptr-23 is required for signaling downstream of osm-8 and that ptr-23 signaling may be redundant with other osmosensitive signaling pathways that coordinate physiological responses to osmotic stress in C. elegans."
+          ]
+        },
+        {
+          "statement": "ptr-23 is predicted to be involved in the regulation of osmosensitive gene expression",
+          "evidence_sentences": [
+            "ptr-23(tm3762) also eliminated the transcriptional upregulation of numerous genes induced by both hyperosmotic stress and osm-8, including hmit-1.1, aqp-8, snf-3, and several predicted antimicrobial genes"
+          ]
+        },
+        {
+          "statement": "ptr-23 is predicted to be involved in the regulation of glycerol accumulation",
+          "evidence_sentences": [
+            "ptr-23(tm3762) mutants fully suppressed the steady-state elevation of whole animal glycerol levels in osm-8 mutants under isotonic conditions"
+          ]
+        }
+      ],
+      "molecular_functions": [],
+      "interactions": [
+        {
+          "statement": "ptr-23 interacts with osm-8",
+          "evidence_sentences": [
+            "ptr-23 is required for osm-8–induced gene expression"
+          ]
+        },
+        {
+          "statement": "ptr-23 is predicted to interact with osm-8",
+          "evidence_sentences": [
+            "ptr-23 is required for osm-8–induced gene expression"
+          ]
+        }
+      ],
+      "pathways": [
+        {
+          "statement": "ptr-23 is part of the osmotic stress resistance pathway",
+          "evidence_sentences": [
+            "ptr-23(tm3762) fully suppressed the steady-state elevation of whole animal glycerol levels in osm-8 mutants under isotonic conditions. Furthermore, ptr-23(tm3762) mutants fully suppressed the Osr phenotype of osm-8 mutants"
+          ]
+        },
+        {
+          "statement": "ptr-23 is part of the osmosensitive gene expression pathway",
+          "evidence_sentences": [
+            "ptr-23(RNAi) strongly suppressed osm-8-induced gpdh-1::GFP overexpression in both the intestine and hypodermis of adult animals"
+          ]
+        },
+        {
+          "statement": "ptr-23 is part of the glycerol accumulation pathway",
+          "evidence_sentences": [
+            "ptr-23(tm3762) mutants fully suppressed the steady-state elevation of whole animal gly

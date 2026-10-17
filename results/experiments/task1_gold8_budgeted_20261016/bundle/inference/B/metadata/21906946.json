@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261017_qwen35_gold8_b_v12",
+  "status": "valid",
+  "started_at": "2026-10-17T00:45:21.888381+00:00",
+  "completed_at": "2026-10-17T00:46:55.150861+00:00",
+  "pmid": "21906946",
+  "model": "Qwen/Qwen3.5-2B",
+  "model_key": "Qwen/Qwen3.5-2B",
+  "requested_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "resolved_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "task": "task1",
+  "test": "B",
+  "section_mode": "full",
+  "prompt_version": "task1-contract-v1.2",
+  "prompt_contract_sha256": "d7393532ca7e32414b1163b79d32321deb5144260e55029972e8c5242f962abb",
+  "prompt_sha256": "7b162562a3de4a64434f2ed90e6a0ec0199f18fb4f215da0f739008ec09ad9a3",
+  "prompt_file": "prompts/21906946.txt",
+  "raw_file": "raw/21906946.txt",
+  "parsed_file": "parsed/21906946.json",
+  "max_input_tokens": 50000,
+  "max_new_tokens": 2048,
+  "target_genes": null,
+  "parse_error": false,
+  "validation": {
+    "valid": true,
+    "checks": {
+      "json_valid": true,
+      "schema_valid": true,
+      "target_genes_valid": true,
+      "statement_templates_valid": true,
+      "verbatim_evidence_valid": true
+    },
+    "errors": [],
+    "warnings": [
+      "genes[2].properties.gene_expression[0].evidence_sentences[0]: found only in a background section"
+    ],
+    "error_count": 0,
+    "warning_count": 1,
+    "fact_count": 15,
+    "fact_counts_by_category": {
+      "biological_processes": 3,
+      "molecular_functions": 3,
+      "interactions": 3,
+      "pathways": 3,
+      "modifiers": 0,
+      "gene_expression": 3,
+      "relevance_to_disease": 0
+    },
+    "evidence_count": 15,
+    "exact_evidence_count": 15,
+    "exact_evidence_rate": 1.0,
+    "background_evidence_count": 1,
+    "evidence_sections": {
+      "genes[0].properties.biological_processes[0].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[0].properties.molecular_functions[0].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[0].properties.interactions[0].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[0].properties.pathways[0].evidence_sentences[0]": [
+        "ABSTRACT"
+      ],
+      "genes[0].properties.gene_expression[0].evidence_sentences[0]": [
+        "ABSTRACT"
+      ],
+      "genes[1].properties.biological_processes[0].evidence_sentences[0]": [
+        "ABSTRACT"
+      ],
+      "genes[1].properties.molecular_functions[0].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[1].properties.interactions[0].evidence_sentences[0]": [
+        "ABSTRACT"
+      ],
+      "genes[1].properties.pathways[0].evidence_sentences[0]": [
+        "ABSTRACT"
+      ],
+      "genes[1].properties.gene_expression[0].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[2].properties.biological_processes[0].evidence_sentences[0]": [
+        "ABSTRACT"
+      ],
+      "genes[2].properties.molecular_functions[0].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[2].properties.interactions[0].evidence_sentences[0]": [
+        "ABSTRACT"
+      ],
+      "genes[2].properties.pathways[0].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[2].properties.gene_expression[0].evidence_sentences[0]": [
+        "INTRO"
+      ]
+    }
+  },
+  "input_tokens": 10015,
+  "prompt_truncated": false,
+  "output_tokens": 1459,
+  "hit_output_token_limit": false,
+  "elapsed_seconds": 93.258,
+  "device": "mps",
+  "dtype": "torch.float16",
+  "temperature": 0.2,
+  "top_p": 0.8,
+  "top_k": 20,
+  "repetition_penalty": 1.0,
+  "no_repeat_ngram_size": 0,
+  "seed": 42,
+  "qwen_enable_thinking": false
+}

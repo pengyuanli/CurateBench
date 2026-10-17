@@ -1,0 +1,61 @@
+[
+  {
+    "gene_name": "ctns-1",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "ctns-1 is involved in the lysosomal degradation of phagocytic, endocytic and autophagic cargoes",
+          "evidence_sentences": [
+            "However, degradation of apoptotic cells in phagolysosomes (indicated by GFP::RAB-7 or NUC-1::mCHERRY) as measured by loss of HIS-24::GFP or H2B::GFP (which label chromatin in all somatic and germ nuclei, including cell corpses, respectively) was severely affected in qx42 mutants, with HIS-24::GFP persisting >4 times as long as in wild type (Fig. 2A and fig. S2, L to O)."
+          ]
+        },
+        {
+          "statement": "ctns-1 is involved in the lysosomal degradation of phagocytic, endocytic and autophagic cargoes",
+          "evidence_sentences": [
+            "Autophagy substrates SEPA-1 and T12G3.1 (the C. elegans homolog of mammalian p62) were cleared during embryogenesis in wild type, but persisted in late-stage qx42 mutant embryos and overlapped with NUC-1::mCHERRY, indicating defective autolysosomal degradation (Fig. 2, E to G and fig. S5)."
+          ]
+        }
+      ],
+      "molecular_functions": [],
+      "interactions": [
+        {
+          "statement": "ctns-1 interacts with NUC-1::mCHERRY",
+          "evidence_sentences": [
+            "However, degradation of apoptotic cells in phagolysosomes (indicated by GFP::RAB-7 or NUC-1::mCHERRY) as measured by loss of HIS-24::GFP or H2B::GFP (which label chromatin in all somatic and germ nuclei, including cell corpses, respectively) was severely affected in qx42 mutants, with HIS-24::GFP persisting >4 times as long as in wild type (Fig. 2A and fig. S2, L to O)."
+          ]
+        },
+        {
+          "statement": "ctns-1 interacts with NUC-1::mCHERRY",
+          "evidence_sentences": [
+            "Autophagy substrates SEPA-1 and T12G3.1 (the C. elegans homolog of mammalian p62) were cleared during embryogenesis in wild type, but persisted in late-stage qx42 mutant embryos and overlapped with NUC-1::mCHERRY, indicating defective autolysosomal degradation (Fig. 2, E to G and fig. S5)."
+          ]
+        }
+      ],
+      "pathways": [
+        {
+          "statement": "ctns-1 is part of the lysosomal degradation pathway",
+          "evidence_sentences": [
+            "However, degradation of apoptotic cells in phagolysosomes (indicated by GFP::RAB-7 or NUC-1::mCHERRY) as measured by loss of HIS-24::GFP or H2B::GFP (which label chromatin in all somatic and germ nuclei, including cell corpses, respectively) was severely affected in qx42 mutants, with HIS-24::GFP persisting >4 times as long as in wild type (Fig. 2A and fig. S2, L to O)."
+          ]
+        },
+        {
+          "statement": "ctns-1 is part of the lysosomal degradation pathway",
+          "evidence_sentences": [
+            "Autophagy substrates SEPA-1 and T12G3.1 (the C. elegans homolog of mammalian p62) were cleared during embryogenesis in wild type, but persisted in late-stage qx42 mutant embryos and overlapped with NUC-1::mCHERRY, indicating defective autolysosomal degradation (Fig. 2, E to G and fig. S5)."
+          ]
+        }
+      ],
+      "modifiers": [],
+      "gene_expression": [
+        {
+          "statement": "ctns-1 is expressed in various cell types in embryos, larvae and adults",
+          "evidence_sentences": [
+            "GFP or mCHERRY fusion of LAAT-1, which fully rescued qx42 defects (fig. S6, A to E), labeled membranes of NUC-1- or lysotracker-positive structures and overlapped with lysosomal membrane protein CTNS-1, the C. elegans homolog of human cystinosin, indicating that LAAT-1 localizes to lysosomal membranes (Fig. 1, G to H\" and fig. S7, A to C\")."
+          ]
+        }
+      ],
+      "relevance_to_disease": []
+    }
+  }
+]

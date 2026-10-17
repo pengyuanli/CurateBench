@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261017_qwen35_gold8_a2_v12",
+  "status": "invalid",
+  "started_at": "2026-10-17T01:06:29.712003+00:00",
+  "completed_at": "2026-10-17T01:07:27.820749+00:00",
+  "pmid": "21906946",
+  "call_index": 2,
+  "target_gene": "pha-4",
+  "target_gene_source": "title_abstract",
+  "model": "Qwen/Qwen3.5-2B",
+  "model_key": "Qwen/Qwen3.5-2B",
+  "requested_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "resolved_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "task": "task1",
+  "test": "A",
+  "experiment_track": "A2",
+  "extraction_unit": "single_gene",
+  "section_mode": "full",
+  "prompt_version": "task1-contract-v1.2",
+  "prompt_contract_sha256": "d7393532ca7e32414b1163b79d32321deb5144260e55029972e8c5242f962abb",
+  "prompt_sha256": "22611ef8ade1c04c30a5e3ab6fa93fee4b6aa604ebe1395d3f87bc144f7021bd",
+  "prompt_file": "calls/21906946/002_pha-4/prompt.txt",
+  "raw_file": "calls/21906946/002_pha-4/raw.txt",
+  "parsed_file": "calls/21906946/002_pha-4/parsed.json",
+  "max_input_tokens": 50000,
+  "max_new_tokens": 2048,
+  "parse_error": false,
+  "validation": {
+    "valid": false,
+    "checks": {
+      "json_valid": true,
+      "schema_valid": true,
+      "target_genes_valid": true,
+      "statement_templates_valid": false,
+      "verbatim_evidence_valid": false
+    },
+    "errors": [
+      "genes[0].properties.biological_processes[0].statement: does not follow an allowed template",
+      "genes[0].properties.biological_processes[0].evidence_sentences[0]: not found verbatim in the supplied paper",
+      "genes[0].properties.biological_processes[1].statement: does not follow an allowed template",
+      "genes[0].properties.biological_processes[2].statement: does not follow an allowed template",
+      "genes[0].properties.biological_processes[2].evidence_sentences[0]: not found verbatim in the supplied paper",
+      "genes[0].properties.gene_expression[0].statement: does not follow an allowed template",
+      "genes[0].properties.gene_expression[1].statement: does not follow an allowed template",
+      "genes[0].properties.relevance_to_disease[0].statement: does not follow an allowed template"
+    ],
+    "warnings": [],
+    "error_count": 8,
+    "warning_count": 0,
+    "fact_count": 6,
+    "fact_counts_by_category": {
+      "biological_processes": 3,
+      "molecular_functions": 0,
+      "interactions": 0,
+      "pathways": 0,
+      "modifiers": 0,
+      "gene_expression": 2,
+      "relevance_to_disease": 1
+    },
+    "evidence_count": 6,
+    "exact_evidence_count": 4,
+    "exact_evidence_rate": 0.6667,
+    "background_evidence_count": 0,
+    "evidence_sections": {
+      "genes[0].properties.biological_processes[0].evidence_sentences[0]": [],
+      "genes[0].properties.biological_processes[1].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[0].properties.biological_processes[2].evidence_sentences[0]": [],
+      "genes[0].properties.gene_expression[0].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[0].properties.gene_expression[1].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[0].properties.relevance_to_disease[0].evidence_sentences[0]": [
+        "RESULTS"
+      ]
+    }
+  },
+  "input_tokens": 10017,
+  "prompt_truncated": false,
+  "output_tokens": 779,
+  "hit_output_token_limit": false,
+  "elapsed_seconds": 58.106,
+  "device": "mps",
+  "dtype": "torch.float16",
+  "temperature": 0.2,
+  "top_p": 0.8,
+  "top_k": 20,
+  "repetition_penalty": 1.0,
+  "no_repeat_ngram_size": 0,
+  "seed": 42,
+  "qwen_enable_thinking": false
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "gene_name": "LIPL-4",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "LIPL-4 is predicted to be involved in the lipid metabolic process",
+          "evidence_sentences": [
+            "The predicted triglyceride lipase LIPL-4/K04A8.5 was recently shown to be upregulated in germline-less C. elegans in a daf-16-dependent mechanism, and we therefore asked if TOR could modulate lipl-4 gene expression in C. elegans."
+          ]
+        }
+      ],
+      "molecular_functions": [
+        {
+          "statement": "LIPL-4 contributes to the lipase activity",
+          "evidence_sentences": [
+            "Lipase activity was significantly increased in adult glp-1(e2141) mutants compared to wild-type animals (Fig. 4A), consistent with the increased expression of lipl-4 in glp-1 animals."
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "statement": "LIPL-4 interacts with autophagy",
+          "evidence_sentences": [
+            "Since inhibition of both lipl-4 and of autophagy genes reduced the lifespan of glp-1 animals, we next considered that autophagy and LIPL-4 might converge to modulate longevity."
+          ]
+        }
+      ],
+      "pathways": [
+        {
+          "statement": "LIPL-4 is part of the TOR signaling pathway",
+          "evidence_sentences": [
+            "TOR may therefore function as a common upstream regulator of both autophagy and of lipl-4 expression in germline-less animals."
+          ]
+        }
+      ],
+      "modifiers": [],
+      "gene_expression": [
+        {
+          "statement": "LIPL-4 is predicted to be expressed in the intestine",
+          "evidence_sentences": [
+            "lipl-4 is primarily expressed in autophagy-positive tissues and is required for autophagy induction."
+          ]
+        }
+      ],
+      "relevance_to_disease": []
+    }
+  },
+  {
+    "gene_name": "PHA-4",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "PHA-4 is involved in the autophagy process",
+          "evidence_sentences": [
+            "Here, we show that germline loss induces autophagy gene expression via the FOXA transcription factor PHA-4, and that autophagy is required to extend longevity."
+          ]
+        }
+      ],
+      "molecular_functions": [
+        {
+          "statement": "PHA-4 contributes to the transcriptional regulation of autophagy genes",
+          "evidence_sentences": [
+            "Notably, the same pattern of gene induction was observed in daf-16-deficient glp-1(e2141) animals (Fig. S2E), consistent with our results using the GFP::LGG-1 autophagy reporter (Fig. S2C). Thus, our data suggest that autophagy is transcriptionally upregulated in glp-1 animals in a daf-16-independent manner. However, we found that another FOXA transcription, PHA-4 was required for the induction of autophagy genes in glp-1 animals."
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "statement": "PHA-4 interacts with FOXA",
+          "evidence_sentences": [
+            "Here, we show that germline loss induces autophagy gene expression via the FOXA transcription factor PHA-4"
+          ]
+        }
+      ],
+      "pathways": [
+        {
+          "statement": "PHA-4 is part of the FOXA transcription factor pathway",
+          "evidence_sentences": [
+            "Here, we show that germline loss induces autophagy gene expression via the FOXA transcription factor PHA-4"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "gene_expression": [
+        {
+          "statement": "PHA-4 is predicted to be expressed in the intestine",
+          "evidence_sentences": [
+            "In wild-type animals, pha-4 RNAi similarly decreased pha-4 mRNA levels but only had a modest effect on autophagy gene expression (Fig. S2F)."
+          ]
+        }
+      ],
+      "relevance_to_disease": []
+    }
+  },
+  {
+    "gene_name": "TOR",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "TOR is involved in the autophagy process",
+          "evidence_sentences": [
+            "TOR may therefore function as a common upstream regulator of both autophagy and of lipl-4 expression in germline-less animals."
+          ]
+        }
+      ],
+      "molecular_functions": [
+        {
+          "statement": "TOR contributes to the regulation of autophagy",
+          "evidence_sentences": [
+            "TOR is a conserved negative regulator of autophagy and aging."
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "statement": "TOR interacts with DAF-16",
+          "evidence_sentences": [
+            "TOR may therefore function as a common upstream regulator of both autophagy and of lipl-4 expression in germline-less animals."
+          ]
+        }
+      ],
+      "pathways": [
+        {
+          "statement": "TOR is part of the TOR signaling pathway",
+          "evidence_sentences": [
+            "TOR is a conserved negative regulator of autophagy and aging."
+          ]
+        }
+      ],
+      "modifiers": [],
+      "gene_expression": [
+        {
+          "statement": "TOR is predicted to be expressed in the intestine",
+          "evidence_sentences": [
+            "Such signals are likely to be mediated by lipophilic hormone signaling, but the cellular mechanisms underlying the extended longevity in germline-less animals remain relatively unexplored."
+          ]
+        }
+      ],
+      "relevance_to_disease": []
+    }
+  }
+]

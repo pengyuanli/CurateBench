@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261017_qwen35_gold8_a2_v12",
+  "status": "invalid",
+  "completed_at": "2026-10-17T01:10:13.034127+00:00",
+  "pmid": "9606208",
+  "model": "Qwen/Qwen3.5-2B",
+  "model_key": "Qwen/Qwen3.5-2B",
+  "requested_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "resolved_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "task": "task1",
+  "test": "A",
+  "experiment_track": "A2",
+  "extraction_unit": "single_gene",
+  "merge_policy": "concatenate_normalized_calls_in_frozen_target_order_v1",
+  "section_mode": "full",
+  "prompt_version": "task1-contract-v1.2",
+  "prompt_contract_sha256": "d7393532ca7e32414b1163b79d32321deb5144260e55029972e8c5242f962abb",
+  "prompt_sha256": "38245da7e0fd4675491860ec15cdaba4c5dfaaa407a4806d0c4fc71d5c027cc9",
+  "prompt_file": "prompts/9606208.txt",
+  "raw_file": "raw/9606208.txt",
+  "parsed_file": "parsed/9606208.json",
+  "target_genes": [
+    "mei-1",
+    "zyg-9"
+  ],
+  "target_gene_source": "title_abstract",
+  "parse_error": true,
+  "validation": {
+    "valid": false,
+    "checks": {
+      "json_valid": false,
+      "schema_valid": false,
+      "target_genes_valid": false,
+      "statement_templates_valid": false,
+      "verbatim_evidence_valid": false
+    },
+    "errors": [
+      "missing target genes: ['zyg-9']",
+      "target_gene=zyg-9: raw_response_must_contain_only_valid_json_without_fences_or_commentary",
+      "target_gene=zyg-9: response_is_not_valid_json"
+    ],
+    "warnings": [
+      "genes[0].properties.biological_processes[0].evidence_sentences[0]: found only in a background section",
+      "genes[0].properties.biological_processes[1].statement: duplicate",
+      "target_gene=mei-1: genes[0].properties.biological_processes[0].evidence_sentences[0]: found only in a background section",
+      "target_gene=mei-1: genes[0].properties.biological_processes[1].statement: duplicate"
+    ],
+    "error_count": 3,
+    "warning_count": 4,
+    "fact_count": 2,
+    "fact_counts_by_category": {
+      "biological_processes": 2,
+      "molecular_functions": 0,
+      "interactions": 0,
+      "pathways": 0,
+      "modifiers": 0,
+      "gene_expression": 0,
+      "relevance_to_disease": 0
+    },
+    "evidence_count": 2,
+    "exact_evidence_count": 2,
+    "exact_evidence_rate": 1.0,
+    "background_evidence_count": 1,
+    "evidence_sections": {
+      "genes[0].properties.biological_processes[0].evidence_sentences[0]": [
+        "INTRO"
+      ],
+      "genes[0].properties.biological_processes[1].evidence_sentences[0]": [
+        "RESULTS"
+      ]
+    }
+  },
+  "call_counts": {
+    "expected": 2,
+    "completed": 2,
+    "valid": 1,
+    "invalid": 1,
+    "failed_or_missing": 0
+  },
+  "calls": [
+    {
+      "call_index": 1,
+      "target_gene": "mei-1",
+      "status": "valid",
+      "call_dir": "calls/9606208/001_mei-1",
+      "prompt_sha256": "07e948378a6fe737d15f52a1a78e3c2baeee8eca134cfc41f43bf62ebd5181bd",
+      "input_tokens": 12049,
+      "output_tokens": 219,
+      "elapsed_seconds": 33.388,
+      "hit_output_token_limit": false
+    },
+    {
+      "call_index": 2,
+      "target_gene": "zyg-9",
+      "status": "invalid",
+      "call_dir": "calls/9606208/002_zyg-9",
+      "prompt_sha256": "457a73c804bfcaa0f3a5f09718edad62541bad8486263cc7576a9a23a67d7077",
+      "input_tokens": 12051,
+      "output_tokens": 2048,
+      "elapsed_seconds": 131.804,
+      "hit_output_token_limit": true
+    }
+  ],
+  "input_tokens": 24100,
+  "output_tokens": 2267,
+  "elapsed_seconds": 165.192,
+  "hit_output_token_limit": true,
+  "prompt_truncated": false,
+  "max_input_tokens": 50000,
+  "max_new_tokens": 2048,
+  "temperature": 0.2,
+  "top_p": 0.8,
+  "top_k": 20,
+  "repetition_penalty": 1.0,
+  "no_repeat_ngram_size": 0,
+  "seed": 42,
+  "device": "mps",
+  "dtype": "torch.float16"
+}

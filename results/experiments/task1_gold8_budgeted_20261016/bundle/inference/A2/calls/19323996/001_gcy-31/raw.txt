@@ -1,0 +1,29 @@
+[
+  {
+    "gene_name": "gcy-31",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [],
+      "molecular_functions": [
+        {
+          "statement": "gcy-31 is predicted to contribute to O2 downshift",
+          "evidence_sentences": [
+            "BAG neurons had O2 responses reciprocal to those of URX (Figure 2G,H and Figure 3). In BAG, minimal changes in fluorescence were observed upon O2 upshifts (Figure 2G). However, a 21-4% O2 downshift resulted in large calcium signals, and smaller but significant calcium signals followed a 21-10% O2 downshift (Figure 2H and Figure 3; controls in Figure S3). These results suggest that BAG is activated by an O2 downshift."
+          ]
+        }
+      ],
+      "interactions": [],
+      "pathways": [],
+      "modifiers": [],
+      "gene_expression": [
+        {
+          "statement": "gcy-31 is predicted to be expressed in BAG",
+          "evidence_sentences": [
+            "The search for additional O2 –sensing neurons was guided by the observation that animals mutant in the tax-4 gene, which encodes a subunit of a cGMP-gated sensory channel, were defective in all behavioral responses to O2 (Figure S2; tax-4 also had a reduced basal locomotion speed). A survey of tax-4-expressing neurons revealed that the two BAG sensory neurons, previously implicated in CO2 sensation, were required for the response to O2 downshift."
+          ]
+        }
+      ],
+      "relevance_to_disease": []
+    }
+  }
+]

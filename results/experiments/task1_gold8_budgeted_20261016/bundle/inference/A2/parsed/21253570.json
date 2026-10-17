@@ -1,0 +1,6 @@
+{
+  "Qwen/Qwen3.5-2B": {
+    "_raw": "No single-gene call produced a parseable JSON list.",
+    "_parse_error": true
+  }
+}

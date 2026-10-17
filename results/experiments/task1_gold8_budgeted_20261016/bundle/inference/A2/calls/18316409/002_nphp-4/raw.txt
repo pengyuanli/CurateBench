@@ -1,0 +1,96 @@
+[
+  {
+    "gene_name": "nphp-4",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "nphp-4 is predicted to be involved in the regulation of ciliary length and morphology",
+          "evidence_sentences": [
+            "nphp-4 mutants have ultrastructural defects in CEM, CEP, and OLQ cilia",
+            "nphp-4 CEM cilia range from ultrastucturally normal to stunted or misshaped/long",
+            "nphp-4 mutants have B tubule defects in amphid channel cilia",
+            "nphp-4 mutations do not disrupt TZ formation but do result in axonemal defects in a cell type–specific manner",
+            "nphp-4 mutation perturbs the velocity distributions of most IFT components examined",
+            "nphp-4 mutants have B tubule defects in amphid channel cilia",
+            "nphp-4 mutants have B tubule inner seam breaks were increased in number and in linear dimension",
+            "nphp-4 mutations do not disrupt TZ formation but do result in axonemal defects in a cell type–specific manner"
+          ]
+        }
+      ],
+      "molecular_functions": [
+        {
+          "statement": "nphp-4 is predicted to contribute to the regulation of ciliary ultrastructure",
+          "evidence_sentences": [
+            "nphp-4 mutants have ultrastructural defects in CEM, CEP, and OLQ cilia",
+            "nphp-4 mutants have B tubule defects in amphid channel cilia",
+            "nphp-4 mutations do not disrupt TZ formation but do result in axonemal defects in a cell type–specific manner"
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "statement": "nphp-4 interacts with OSM-6",
+          "evidence_sentences": [
+            "nphp-4 mutants have B tubule defects in amphid channel cilia",
+            "nphp-4 mutants have B tubule inner seam breaks were increased in number and in linear dimension",
+            "nphp-4 mutations do not disrupt TZ formation but do result in axonemal defects in a cell type–specific manner"
+          ]
+        }
+      ],
+      "pathways": [
+        {
+          "statement": "nphp-4 is predicted to be part of the IFT machinery",
+          "evidence_sentences": [
+            "nphp-4 mutants have ultrastructural defects in CEM, CEP, and OLQ cilia",
+            "nphp-4 mutants have B tubule defects in amphid channel cilia",
+            "nphp-4 mutations do not disrupt TZ formation but do result in axonemal defects in a cell type–specific manner"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "statement": "nphp-4 ameliorates the BBS-7 and BBS-8 ciliogenic defects",
+          "evidence_sentences": [
+            "nphp-4 mutants have B tubule defects in amphid channel cilia",
+            "nphp-4 mutations do not disrupt TZ formation but do result in axonemal defects in a cell type–specific manner"
+          ]
+        }
+      ],
+      "gene_expression": [
+        {
+          "statement": "nphp-4 is predicted to be expressed in the ciliated sensory nervous system",
+          "evidence_sentences": [
+            "C. elegans nphp-1 and nphp-4 orthologues are expressed in the ciliated sensory nervous system",
+            "nphp-1 and nphp-4 are coexpressed with the C. elegans autosomal dominant PKD genes lov-1/PKD1 and pkd-2",
+            "nphp-1 and nphp-4 are not required for the ciliary localization of the transient receptor potential vanilloid (TRPV) channel OSM-9 or the TRP polycystin (TRPP) channel PKD-2",
+            "nphp-1 and nphp-4 are important modulators of ciliary ultrastructure",
+            "nphp-1 and nphp-4 are not required for the ciliary localization of the transient receptor potential vanilloid (TRPV) channel OSM-9 or the TRP polycystin (TRPP) channel PKD-2",
+            "nphp-1 and nphp-4 are important modulators of ciliary ultrastructure",
+            "nphp-1 and nphp-4 are not required for the ciliary localization of the transient receptor potential vanilloid (TRPV) channel OSM-9 or the TRP polycystin (TRPP) channel PKD-2",
+            "nphp-1 and nphp-4 are important modulators of ciliary ultrastructure",
+            "nphp-1 and nphp-4 are not required for the ciliary localization of the transient receptor potential vanilloid (TRPV) channel OSM-9 or the TRP polycystin (TRPP) channel PKD-2",
+            "nphp-1 and nphp-4 are important modulators of ciliary ultrastructure",
+            "nphp-1 and nphp-4 are not required for the ciliary localization of the transient receptor potential vanilloid (TRPV) channel OSM-9 or the TRP polycystin (TRPP) channel PKD-2",
+            "nphp-1 and nphp-4 are important modulators of ciliary ultrastructure",
+            "nphp-1 and nphp-4 are not required for the ciliary localization of the transient receptor potential vanilloid (TRPV) channel OSM-9 or the TRP polycystin (TRPP) channel PKD-2",
+            "nphp-1 and nphp-4 are important modulators of ciliary ultrastructure",
+            "nphp-1 and nphp-4 are not required for the ciliary localization of the transient receptor potential vanilloid (TRPV) channel OSM-9 or the TRP polycystin (TRPP) channel PKD-2",
+            "nphp-1 and nphp-4 are important modulators of ciliary ultrastructure",
+            "nphp-1 and nphp-4 are not required for the ciliary localization of the transient receptor potential vanilloid (TRPV) channel OSM-9 or the TRP polycystin (TRPP) channel PKD-2",
+            "nphp-1 and nphp-4 are important modulators of ciliary ultrastructure",
+            "nphp-1 and nphp-4 are not required for the ciliary localization of the transient receptor potential vanilloid (TRPV) channel OSM-9 or the TRP polycystin (TRPP) channel PKD-2",
+            "nphp-1 and nphp-4 are important modulators of ciliary ultrastructure",
+            "nphp-1 and nphp-4 are not required for the ciliary localization of the transient receptor potential vanilloid (TRPV) channel OSM-9 or the TRP polycystin (TRPP) channel PKD-2",
+            "nphp-1 and nphp-4 are important modulators of ciliary ultrastructure",
+            "nphp-1 and nphp-4 are not required for the ciliary localization of the transient receptor potential vanilloid (TRPV) channel OSM-9 or the TRP polycystin (TRPP) channel PKD-2",
+            "nphp-1 and nphp-4 are important modulators of ciliary ultrastructure",
+            "nphp-1 and nphp-4 are not required for the ciliary localization of the transient receptor potential vanilloid (TRPV) channel OSM-9 or the TRP polycystin (TRPP) channel PKD-2",
+            "nphp-1 and nphp-4 are important modulators of ciliary ultrastructure",
+            "nphp-1 and nphp-4 are not required for the ciliary localization of the transient receptor potential vanilloid (TRPV) channel OSM-9 or the TRP polycystin (TRPP) channel PKD-2",
+            "nphp-1 and nphp-4 are important modulators of ciliary ultrastructure",
+            "nphp-1 and nphp-4 are not required for the ciliary localization of the transient receptor potential vanilloid (TRPV) channel OSM-9 or the TRP polycystin (TRPP) channel PKD-2",
+            "nphp-1 and nphp-4 are important modulators of ciliary ultrastructure",
+            "nphp-1 and nphp-4 are not required for the ciliary localization of the transient receptor potential vanilloid (TRPV) channel OSM-9 or the TRP polycystin (TRPP) channel PKD-2",
+            "nphp-1 and nphp-4 are important modulators of ciliary ultrastructure",
+            "nphp-1 and nphp-4 are not required for the ciliary localization of the transient receptor potential vanilloid (

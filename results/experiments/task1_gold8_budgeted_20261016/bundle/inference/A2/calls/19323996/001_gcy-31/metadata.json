@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261017_qwen35_gold8_a2_v12",
+  "status": "valid",
+  "started_at": "2026-10-17T01:10:13.037267+00:00",
+  "completed_at": "2026-10-17T01:11:01.560735+00:00",
+  "pmid": "19323996",
+  "call_index": 1,
+  "target_gene": "gcy-31",
+  "target_gene_source": "title_abstract",
+  "model": "Qwen/Qwen3.5-2B",
+  "model_key": "Qwen/Qwen3.5-2B",
+  "requested_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "resolved_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "task": "task1",
+  "test": "A",
+  "experiment_track": "A2",
+  "extraction_unit": "single_gene",
+  "section_mode": "full",
+  "prompt_version": "task1-contract-v1.2",
+  "prompt_contract_sha256": "d7393532ca7e32414b1163b79d32321deb5144260e55029972e8c5242f962abb",
+  "prompt_sha256": "4deb2157c5d87b3002a9940beb2a7e9e8ef4a026c01f34a772e9e400e81e40bd",
+  "prompt_file": "calls/19323996/001_gcy-31/prompt.txt",
+  "raw_file": "calls/19323996/001_gcy-31/raw.txt",
+  "parsed_file": "calls/19323996/001_gcy-31/parsed.json",
+  "max_input_tokens": 50000,
+  "max_new_tokens": 2048,
+  "parse_error": false,
+  "validation": {
+    "valid": true,
+    "checks": {
+      "json_valid": true,
+      "schema_valid": true,
+      "target_genes_valid": true,
+      "statement_templates_valid": true,
+      "verbatim_evidence_valid": true
+    },
+    "errors": [],
+    "warnings": [],
+    "error_count": 0,
+    "warning_count": 0,
+    "fact_count": 2,
+    "fact_counts_by_category": {
+      "biological_processes": 0,
+      "molecular_functions": 1,
+      "interactions": 0,
+      "pathways": 0,
+      "modifiers": 0,
+      "gene_expression": 1,
+      "relevance_to_disease": 0
+    },
+    "evidence_count": 2,
+    "exact_evidence_count": 2,
+    "exact_evidence_rate": 1.0,
+    "background_evidence_count": 0,
+    "evidence_sections": {
+      "genes[0].properties.molecular_functions[0].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[0].properties.gene_expression[0].evidence_sentences[0]": [
+        "RESULTS"
+      ]
+    }
+  },
+  "input_tokens": 14244,
+  "prompt_truncated": false,
+  "output_tokens": 403,
+  "hit_output_token_limit": false,
+  "elapsed_seconds": 48.521,
+  "device": "mps",
+  "dtype": "torch.float16",
+  "temperature": 0.2,
+  "top_p": 0.8,
+  "top_k": 20,
+  "repetition_penalty": 1.0,
+  "no_repeat_ngram_size": 0,
+  "seed": 42,
+  "qwen_enable_thinking": false
+}

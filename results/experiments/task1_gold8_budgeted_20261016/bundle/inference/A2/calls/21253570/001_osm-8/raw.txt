@@ -1,0 +1,179 @@
+[
+  {
+    "gene_name": "osm-8",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "osm-8 is predicted to be involved in the osmotic stress resistance (Osr) phenotype",
+          "evidence_sentences": [
+            "osm-8 mutants exhibit resistance to normally lethal levels of hypertonic stress and have an osmotic stress resistance (Osr) phenotype."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be involved in the activation of osmosensitive gene expression",
+          "evidence_sentences": [
+            "In osm-8 mutants, normal physiological responses to hypertonic stress, such as the accumulation of organic osmolytes and activation of osmoresponsive gene expression, are constitutively activated."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be involved in the activation of glycerol accumulation",
+          "evidence_sentences": [
+            "In osm-8 mutants, normal physiological responses to hypertonic stress, such as the accumulation of organic osmolytes and activation of osmoresponsive gene expression, are constitutively activated."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be involved in the regulation of osmotic stress resistance",
+          "evidence_sentences": [
+            "osm-8 mutants exhibit resistance to normally lethal levels of hypertonic stress and have an osmotic stress resistance (Osr) phenotype."
+          ]
+        }
+      ],
+      "molecular_functions": [
+        {
+          "statement": "osm-8 is predicted to contribute to the osmotic stress resistance (Osr) phenotype",
+          "evidence_sentences": [
+            "osm-8 mutants exhibit resistance to normally lethal levels of hypertonic stress and have an osmotic stress resistance (Osr) phenotype."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to contribute to the activation of osmosensitive gene expression",
+          "evidence_sentences": [
+            "In osm-8 mutants, normal physiological responses to hypertonic stress, such as the accumulation of organic osmolytes and activation of osmoresponsive gene expression, are constitutively activated."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to contribute to the activation of glycerol accumulation",
+          "evidence_sentences": [
+            "In osm-8 mutants, normal physiological responses to hypertonic stress, such as the accumulation of organic osmolytes and activation of osmoresponsive gene expression, are constitutively activated."
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "statement": "osm-8 interacts with ptr-23",
+          "evidence_sentences": [
+            "ptr-23 is co-expressed with osm-8 in the hypodermis and strongly suppresses several Osm-8 phenotypes, including the transcriptional activation of many osmosensitive mRNAs, constitutive glycerol accumulation, and osmotic stress resistance."
+          ]
+        },
+        {
+          "statement": "osm-8 interacts with ptr-23",
+          "evidence_sentences": [
+            "ptr-23 is required for osm-8–induced glycerol accumulation and Osr phenotypes."
+          ]
+        },
+        {
+          "statement": "osm-8 interacts with ptr-23",
+          "evidence_sentences": [
+            "osm-8 and ptr-23 exhibit a synergistic genetic interaction, as defined by the enhanced sensitivity of osm-8; ptr-23 double mutants to hypo-osmotic stress."
+          ]
+        }
+      ],
+      "pathways": [
+        {
+          "statement": "osm-8 is part of the osmotic stress resistance (Osr) pathway",
+          "evidence_sentences": [
+            "osm-8 mutants exhibit resistance to normally lethal levels of hypertonic stress and have an osmotic stress resistance (Osr) phenotype."
+          ]
+        },
+        {
+          "statement": "osm-8 is part of the osmotic stress response pathway",
+          "evidence_sentences": [
+            "osm-8 mutants exhibit resistance to normally lethal levels of hypertonic stress and have an osmotic stress resistance (Osr) phenotype."
+          ]
+        }
+      ],
+      "modifiers": [],
+      "gene_expression": [
+        {
+          "statement": "osm-8 is expressed in the hypodermis",
+          "evidence_sentences": [
+            "GFP expression was observed in the hypodermal syncitium and was excluded from the hypodermal seam cells."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis",
+          "evidence_sentences": [
+            "GFP expression was observed in the hypodermal syncitium and was excluded from the hypodermal seam cells."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis",
+          "evidence_sentences": [
+            "GFP expression was observed in the hypodermal syncitium and was excluded from the hypodermal seam cells."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis",
+          "evidence_sentences": [
+            "GFP expression was observed in the hypodermal syncitium and was excluded from the hypodermal seam cells."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis",
+          "evidence_sentences": [
+            "GFP expression was observed in the hypodermal syncitium and was excluded from the hypodermal seam cells."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis",
+          "evidence_sentences": [
+            "GFP expression was observed in the hypodermal syncitium and was excluded from the hypodermal seam cells."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis",
+          "evidence_sentences": [
+            "GFP expression was observed in the hypodermal syncitium and was excluded from the hypodermal seam cells."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis",
+          "evidence_sentences": [
+            "GFP expression was observed in the hypodermal syncitium and was excluded from the hypodermal seam cells."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis",
+          "evidence_sentences": [
+            "GFP expression was observed in the hypodermal syncitium and was excluded from the hypodermal seam cells."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis",
+          "evidence_sentences": [
+            "GFP expression was observed in the hypodermal syncitium and was excluded from the hypodermal seam cells."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis",
+          "evidence_sentences": [
+            "GFP expression was observed in the hypodermal syncitium and was excluded from the hypodermal seam cells."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis",
+          "evidence_sentences": [
+            "GFP expression was observed in the hypodermal syncitium and was excluded from the hypodermal seam cells."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis",
+          "evidence_sentences": [
+            "GFP expression was observed in the hypodermal syncitium and was excluded from the hypodermal seam cells."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis",
+          "evidence_sentences": [
+            "GFP expression was observed in the hypodermal syncitium and was excluded from the hypodermal seam cells."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis",
+          "evidence_sentences": [
+            "GFP expression was observed in the hypodermal syncitium and was excluded from the hypodermal seam cells."
+          ]
+        },
+        {
+          "statement": "osm-8 is predicted to be expressed in the hypodermis

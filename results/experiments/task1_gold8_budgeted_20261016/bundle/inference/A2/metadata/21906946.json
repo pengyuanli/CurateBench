@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261017_qwen35_gold8_a2_v12",
+  "status": "invalid",
+  "completed_at": "2026-10-17T01:07:27.826934+00:00",
+  "pmid": "21906946",
+  "model": "Qwen/Qwen3.5-2B",
+  "model_key": "Qwen/Qwen3.5-2B",
+  "requested_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "resolved_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "task": "task1",
+  "test": "A",
+  "experiment_track": "A2",
+  "extraction_unit": "single_gene",
+  "merge_policy": "concatenate_normalized_calls_in_frozen_target_order_v1",
+  "section_mode": "full",
+  "prompt_version": "task1-contract-v1.2",
+  "prompt_contract_sha256": "d7393532ca7e32414b1163b79d32321deb5144260e55029972e8c5242f962abb",
+  "prompt_sha256": "1bf295406eb40446e7eb5b6a381d3fba20604953f05837bc8913fdcf95e3c545",
+  "prompt_file": "prompts/21906946.txt",
+  "raw_file": "raw/21906946.txt",
+  "parsed_file": "parsed/21906946.json",
+  "target_genes": [
+    "lipl-4",
+    "pha-4"
+  ],
+  "target_gene_source": "title_abstract",
+  "parse_error": false,
+  "validation": {
+    "valid": false,
+    "checks": {
+      "json_valid": true,
+      "schema_valid": true,
+      "target_genes_valid": true,
+      "statement_templates_valid": false,
+      "verbatim_evidence_valid": false
+    },
+    "errors": [
+      "genes[0].properties.pathways[0].statement: does not follow an allowed template",
+      "genes[1].properties.biological_processes[0].statement: does not follow an allowed template",
+      "genes[1].properties.biological_processes[0].evidence_sentences[0]: not found verbatim in the supplied paper",
+      "genes[1].properties.biological_processes[1].statement: does not follow an allowed template",
+      "genes[1].properties.biological_processes[2].statement: does not follow an allowed template",
+      "genes[1].properties.biological_processes[2].evidence_sentences[0]: not found verbatim in the supplied paper",
+      "genes[1].properties.gene_expression[0].statement: does not follow an allowed template",
+      "genes[1].properties.gene_expression[1].statement: does not follow an allowed template",
+      "genes[1].properties.relevance_to_disease[0].statement: does not follow an allowed template",
+      "target_gene=lipl-4: genes[0].properties.pathways[0].statement: does not follow an allowed template",
+      "target_gene=pha-4: genes[0].properties.biological_processes[0].statement: does not follow an allowed template",
+      "target_gene=pha-4: genes[0].properties.biological_processes[0].evidence_sentences[0]: not found verbatim in the supplied paper",
+      "target_gene=pha-4: genes[0].properties.biological_processes[1].statement: does not follow an allowed template",
+      "target_gene=pha-4: genes[0].properties.biological_processes[2].statement: does not follow an allowed template",
+      "target_gene=pha-4: genes[0].properties.biological_processes[2].evidence_sentences[0]: not found verbatim in the supplied paper",
+      "target_gene=pha-4: genes[0].properties.gene_expression[0].statement: does not follow an allowed template",
+      "target_gene=pha-4: genes[0].properties.gene_expression[1].statement: does not follow an allowed template",
+      "target_gene=pha-4: genes[0].properties.relevance_to_disease[0].statement: does not follow an allowed template"
+    ],
+    "warnings": [],
+    "error_count": 18,
+    "warning_count": 0,
+    "fact_count": 11,
+    "fact_counts_by_category": {
+      "biological_processes": 4,
+      "molecular_functions": 1,
+      "interactions": 1,
+      "pathways": 1,
+      "modifiers": 0,
+      "gene_expression": 3,
+      "relevance_to_disease": 1
+    },
+    "evidence_count": 11,
+    "exact_evidence_count": 9,
+    "exact_evidence_rate": 0.8182,
+    "background_evidence_count": 0,
+    "evidence_sections": {
+      "genes[0].properties.biological_processes[0].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[0].properties.molecular_functions[0].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[0].properties.interactions[0].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[0].properties.pathways[0].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[0].properties.gene_expression[0].evidence_sentences[0]": [
+        "ABSTRACT"
+      ],
+      "genes[1].properties.biological_processes[0].evidence_sentences[0]": [],
+      "genes[1].properties.biological_processes[1].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[1].properties.biological_processes[2].evidence_sentences[0]": [],
+      "genes[1].properties.gene_expression[0].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[1].properties.gene_expression[1].evidence_sentences[0]": [
+        "RESULTS"
+      ],
+      "genes[1].properties.relevance_to_disease[0].evidence_sentences[0]": [
+        "RESULTS"
+      ]
+    }
+  },
+  "call_counts": {
+    "expected": 2,
+    "completed": 2,
+    "valid": 0,
+    "invalid": 2,
+    "failed_or_missing": 0
+  },
+  "calls": [
+    {
+      "call_index": 1,
+      "target_gene": "lipl-4",
+      "status": "invalid",
+      "call_dir": "calls/21906946/001_lipl-4",
+      "prompt_sha256": "872bb6e50eabcff45f130c577fcb117aef3a60058b7c3e6f2fcab2fc620cb5ca",
+      "input_tokens": 10019,
+      "output_tokens": 534,
+      "elapsed_seconds": 45.204,
+      "hit_output_token_limit": false
+    },
+    {
+      "call_index": 2,
+      "target_gene": "pha-4",
+      "status": "invalid",
+      "call_dir": "calls/21906946/002_pha-4",
+      "prompt_sha256": "22611ef8ade1c04c30a5e3ab6fa93fee4b6aa604ebe1395d3f87bc144f7021bd",
+      "input_tokens": 10017,
+      "output_tokens": 779,
+      "elapsed_seconds": 58.106,
+      "hit_output_token_limit": false
+    }
+  ],
+  "input_tokens": 20036,
+  "output_tokens": 1313,
+  "elapsed_seconds": 103.31,
+  "hit_output_token_limit": false,
+  "prompt_truncated": false,
+  "max_input_tokens": 50000,
+  "max_new_tokens": 2048,
+  "temperature": 0.2,
+  "top_p": 0.8,
+  "top_k": 20,
+  "repetition_penalty": 1.0,
+  "no_repeat_ngram_size": 0,
+  "seed": 42,
+  "device": "mps",
+  "dtype": "torch.float16"
+}

@@ -1,0 +1,52 @@
+{
+  "Qwen/Qwen3.5-2B": [
+    {
+      "gene_name": "lipl-4",
+      "species": "Caenorhabditis elegans",
+      "properties": {
+        "biological_processes": [
+          {
+            "statement": "lipl-4 is predicted to be involved in the lipid metabolic process",
+            "evidence_sentences": [
+              "The predicted triglyceride lipase LIPL-4/K04A8.5 was recently shown to be upregulated in germline-less C. elegans in a daf-16-dependent mechanism, and we therefore asked if TOR could modulate lipl-4 gene expression in C. elegans."
+            ]
+          }
+        ],
+        "molecular_functions": [
+          {
+            "statement": "lipl-4 is predicted to enable the lipase activity",
+            "evidence_sentences": [
+              "Lipase activity was significantly increased in adult glp-1(e2141) mutants compared to wild-type animals (Fig. 4A), consistent with the increased expression of lipl-4 in glp-1 animals."
+            ]
+          }
+        ],
+        "interactions": [
+          {
+            "statement": "lipl-4 interacts with autophagy",
+            "evidence_sentences": [
+              "Since inhibition of both lipl-4 and of autophagy genes reduced the lifespan of glp-1 animals, we next considered that autophagy and LIPL-4 might converge to modulate longevity."
+            ]
+          }
+        ],
+        "pathways": [
+          {
+            "statement": "lipl-4 is predicted to be part of the autophagy pathway",
+            "evidence_sentences": [
+              "Since inhibition of both lipl-4 and of autophagy genes reduced the lifespan of glp-1 animals, we next considered that autophagy and LIPL-4 might converge to modulate longevity."
+            ]
+          }
+        ],
+        "modifiers": [],
+        "gene_expression": [
+          {
+            "statement": "lipl-4 is predicted to be expressed in the intestine",
+            "evidence_sentences": [
+              "lipl-4 is primarily expressed in autophagy-positive tissues and is required for autophagy induction."
+            ]
+          }
+        ],
+        "relevance_to_disease": []
+      }
+    }
+  ]
+}

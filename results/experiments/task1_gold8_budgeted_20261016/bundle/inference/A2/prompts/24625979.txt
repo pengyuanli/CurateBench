@@ -1,0 +1,849 @@
+===== call 1/2 target_gene=ced-10 =====
+[SYSTEM]
+You are a biomedical curator extracting structured C. elegans gene facts. Follow the supplied ontology and statement-template contract exactly. Return only valid JSON and never invent evidence sentences.
+
+[USER]
+CurateBench Task 1: Ontology-Aligned Gene Fact Extraction
+Prompt version: task1-contract-v1.2
+
+Extract structured information from the experimental results of the paper below.
+Focus only on these C. elegans genes: ced-10. Return one object for every listed gene and copy each gene_name exactly.
+
+Category definitions and required statement templates:
+biological_processes
+Description: Biological processes or programs in which the gene is involved.
+Terminology: Gene Ontology Biological Process
+Allowed statement templates (use exactly):
+  - [Gene] is involved in the [GO Biological Process term]
+  - [Gene] acts upstream of or within [GO Biological Process term]
+  - [Gene] is predicted to be involved in [GO Biological Process term]
+
+molecular_functions
+Description: Molecular-level activities enabled by the gene product.
+Terminology: Gene Ontology Molecular Function
+Allowed statement templates (use exactly):
+  - [Gene] enables the [GO Molecular Function term]
+  - [Gene] contributes to [GO Molecular Function term]
+  - [Gene] is predicted to enable [GO Molecular Function term]
+  - [Gene] is predicted to contribute to [GO Molecular Function term]
+
+interactions
+Description: Direct physical association with another gene product. RNA, DNA, siRNA, transcripts, tissues, and processes are not gene/protein interaction partners.
+Terminology: gene or protein names
+Allowed statement templates (use exactly):
+  - [Gene] interacts with [Gene/Protein]
+  - [Gene] is predicted to interact with [Gene/Protein]
+
+pathways
+Description: Named genetic or molecular pathways of which the gene is a component; do not turn every biological process into a pathway.
+Terminology: recognized biological pathway names; use GO terms where applicable
+Allowed statement templates (use exactly):
+  - [Gene] is part of [biological pathway]
+  - [Gene] predicted to be part of [biological pathway]
+
+modifiers
+Description: Genetic or chemical modifiers of disease phenotypes.
+Terminology: WormBase Phenotype Ontology where applicable
+Allowed statement templates (use exactly):
+  - [Modifier] ameliorates the [disease phenotype]
+  - [Modifier] exacerbates the [disease phenotype]
+
+gene_expression
+Description: Tissue expression and subcellular localization.
+Terminology: WormBase Anatomy Ontology for tissues; GO Cellular Component for subcellular locations
+Allowed statement templates (use exactly):
+  - [Gene] is expressed in [tissue]
+  - [Gene] is predicted to be expressed in [tissue]
+  - [Gene] is located in [subcellular location]
+  - [Gene] predicted to be located in [subcellular location]
+
+relevance_to_disease
+Description: Diseases for which the gene is directly used as an experimental model.
+Terminology: Disease Ontology
+Allowed statement templates (use exactly):
+  - [Gene] is used to study [Disease Ontology term]
+
+Return a JSON array with one object per gene using this structure:
+[
+  {
+    "gene_name": "<C. elegans gene name>",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [],
+      "molecular_functions": [],
+      "interactions": [],
+      "pathways": [],
+      "modifiers": [],
+      "gene_expression": [],
+      "relevance_to_disease": []
+    }
+  }
+]
+
+Each non-empty property array contains objects with this structure:
+{
+  "statement": "<statement following an allowed category template>",
+  "evidence_sentences": [
+    "<strongest verbatim supporting sentence>"
+  ]
+}
+
+Rules:
+- Include all seven properties for every gene; use [] when no supported fact is available.
+- Use actual GO, Disease Ontology, and WormBase Anatomy Ontology terms where required.
+- Extract only claims directly about the requested gene and supported by this paper's experimental results.
+- Use a predicted template only when the paper explicitly labels the claim as a prediction or author suggestion; uncertainty is not by itself a prediction.
+- A fact is one distinct normalized gene-relation-term assertion. Merge paraphrases and synonymous terms instead of listing both.
+- Choose only the single best-supported relation for a gene-term pair. Never emit parallel enables/contributes or direct/predicted variants for the same claim.
+- Put each fact in only its most appropriate category. RNA or transcript binding is not a gene/protein interaction unless a gene or protein partner is explicitly identified.
+- For relevance_to_disease, ignore predictions and author suggestions without direct evidence.
+- evidence_sentences must contain the minimum evidence needed: normally exactly one strongest verbatim sentence, and never more than two.
+- Do not treat general background or cited prior work as a result of this paper.
+- Do not repeat the same statement or evidence sentence for a gene.
+- When evidence or ontology mapping is uncertain, leave the category empty rather than speculate.
+- Return compact JSON. Do not output description, instructions, ontology commentary, markdown fences, or prose outside the JSON array.
+
+Paper:
+[TITLE]
+PDR-1/hParkin negatively regulates the phagocytosis of apoptotic cell corpses in Caenorhabditis elegans
+
+[ABSTRACT]
+Apoptotic cell death is an integral part of cell turnover in many tissues, and proper corpse clearance is vital to maintaining tissue homeostasis in all multicellular organisms. Even in tissues with high cellular turnover, apoptotic cells are rarely seen because of efficient clearance mechanisms in healthy individuals. In Caenorhabditis elegans, two parallel and partly redundant conserved pathways act in cell corpse engulfment. The pathway for cytoskeletal rearrangement requires the small GTPase CED-10 Rac1 acting for an efficient surround of the dead cell. The CED-10 Rac pathway is also required for the proper migration of the distal tip cells (DTCs) during the development of the C. elegans gonad. Parkin, the mammalian homolog of the C. elegans PDR-1, interacts with Rac1 in aged human brain and it is also implicated with actin dynamics and cytoskeletal rearrangements in Parkinsons's disease, suggesting that it might act on engulfment. Our genetic and biochemical studies indicate that PDR-1 inhibits apoptotic cell engulfment and DTC migration by ubiquitylating CED-10 for degradation.
+
+[INTRO]
+Multicellular organisms execute the majority of unwanted cell populations in a regulated manner via the process of apoptosis. Remarkably, even in tissues with high cellular turnover, apoptotic cells are rarely seen in situ, which is thought to be owing to efficient clearance mechanisms.
+
+[INTRO]
+Early studies in the nematode Caenorhabditis elegans (C. elegans) suggested that apoptotic cells are recognized and cleared before they are ‘fully dead'.
+
+[INTRO]
+Two evolutionary conserved and partially redundant signaling pathways act together in the clearance of cell corpses during development and in the germline in C. elegans: (a) CED-2, CED-5 and CED-12 and (b) CED-1, CED-6 and CED-7, both converging in the activation of the small GTPase CED-10 (Rac1 in mammals), which, eventually, promote cytoskeletal reorganization and cell corpse engulfment. In addition, two independent signaling pathways have been described very recently: the one acting through the ABI-1 tyrosine kinase and the other being regulated by the SLI-1 ligase. However, the redundancy of these new pathways to the canonical engulfment branches still cannot be discarded.
+
+[INTRO]
+CED-10/Rac1 is a member of the Rho family GTPases. GTP-bound Rac has an evolutionary conserved positive effect on engulfment, and Rac activation at sites of apoptotic cell recognition subsequently leads to cytoskeletal rearrangement. Once Rac1 is activated, it is ubiquitylated for targeting to proteasomal degradation. The specific E3 ubiquitin ligase regulating Rac1 degradation in the scenario of the engulfment remains elusive.
+
+[INTRO]
+E3 ubiquitin ligases constitute the third step of the ubiquitination process and have an obligatory role in catalyzing the conjugation of ubiquitin to a lysine residue in the target proteins. Rac1 activity is regulated by the proteasomal machinery in other scenarios, and the E3 ligases HACE1, c-IAP and XIAP are some examples. HACE-1 has been involved in the mechanism of pathogen infection and c-IAP and XIAP regulate carcinogenesis. In the IAPs context, the downregulation of the E3 ligases leads to an increase of Rac1 levels and activity in cells, promoting cell elongation and migration.
+
+[INTRO]
+Parkin encodes a protein with E3 ligase activity whose loss of function is considered causative of autosomal recessive-juvenile parkinsonism. Human Parkin (hParkin) consists of four domains: an N-terminal ubiquitin-like domain (UBL), and two RING-finger domains flanking a cysteine-rich in-between domain. The UBL domain has been implicated in proteasome binding, substrate recognition and regulation of Parkin stability. A number of substrates of Parkin have been identified in various experimental systems. Some of the identified mutations in the gene encoding for Parkin have been shown to impair its E3 ubiquitin ligase activity for several substrates.
+
+[INTRO]
+Parkin function has been associated with multiple cellular processes, among them is the stability of cytoskeletal components. Thus, Parkin is associated with actin filaments in neuronal and non-neuronal cells.
+
+[INTRO]
+Protein degradation by ubiquitin-mediated targeting to the proteasomal machinery has a crucial role in cell signaling, notably in pathways that control actin cytoskeleton dynamics. We hypothesized that PDR-1/hParkin might act in engulfment pathways. In addition, we asked whether it did so by interacting with the C. elegans CED-10.
+
+[INTRO]
+We now present evidence that PDR-1 inhibits apoptotic cell engulfment. Interestingly, we find that PDR-1 regulates the turnover of CED-10 by polyubiquitylation. This work provides the first link between cellular processes of ubiquitylation/proteasomal degradation and the ability to clear apoptotic cells efficiently in the nematode. Further studies are needed to elucidate the exact mechanism working in humans.
+
+[RESULTS]
+Results
+
+[RESULTS]
+Pdr-1 mutations decreased the number of cell corpses of engulfment mutants
+
+[RESULTS]
+Searching for Parkin interactors involved in cytoskeletal rearrangements, we detected a positive interaction between Parkin and Rac1 in aged human brains (Supplementary Figure S1). The nematode C. elegans was then used as the model to study the regulation of ced-10 (human Rac1, hRac1) by pdr-1 (hParkin) because of the simplicity of C. elegans as an animal model to study genetic interactions, and because mechanisms controlling the engulfment in C. elegans are conserved in metazoa. To test first whether pdr-1 had a role in engulfment, the number of unengulfed cell corpses was counted in the heads of first larval stage (L1) animals, harboring mutations in pdr-1 and ced-10. The number of unengulfed corpses varies with the strength of the engulfment defect and defines a quantitative assay of engulfment abnormalities. In the ced-10 gene, the presence of the n1993 lesion is a G-to-T transition that results in a change of valine 190 to glycine. The mutation ced-10(n3246) is a G-to-A transition resulting in a change of glycine 60 of CED-10 to arginine (G60R). This mutation results in altered function (gain-of-function or dominant-negative phenotypes described in Reddien and Horvitz and Shakir et al.). Because of the increased defects in the engulfment, this allele is considered to be strong, in comparison with ced-10(n1993) allele that is considered to be weak. Both these alleles are not null and they still maintain some residual activity.
+
+[RESULTS]
+Two presumptive null alleles of pdr-1 were used in this study, lg103 and tm395. The allele lg103 carries in-frame deletion encoding the internally truncated PDR-1 protein Δaa24–247, resulting in the loss of the UBL and the complete unique Parkin domain and the following RING domain. PDR-1 activity is being abolished as a consequence of this loss-of-function mutation. The allele tm395 is an out-of-frame deletion that results in an earlier stop codon so that its capacity of association with the proteasome is not modified. Mutant alleles lg103 and tm395 were backcrossed with N2 wild-type 7 at least twice respectively.
+
+[RESULTS]
+Pdr-1 effect on engulfment was first tested in a ced-10/hRac1 background. Neither wild-type nor pdr-1 mutation alone had any obvious effect on engulfment. However, mutations of pdr-1 suppressed both ced-10 alleles, as the number of unengulfed corpses were decreased in the heads of the two ced-10;pdr-1 double mutants (Table 1 and Figures 1a–c).
+
+[RESULTS]
+The suppression of the ced-10 stronger allele (such as that generated by the (n3246) mutation) by pdr-1 mutations is consistent with a general inhibition of the engulfment by pdr-1. We could not use the ced-10(t1875) null allele in these studies owing to its embryonic lethality phenotype, which prevented scoring larval corpses.
+
+[RESULTS]
+In addition to ced-10, the loss-of-function ced-5(n1812) and ced-1(e1735) alleles were also partially suppressed by pdr-1(lg103) (Table 1). Dyn-1 mutants died at the embryonic stage and were not analyzed. As the main purpose was to investigate the interaction between Parkin and Rac1, the other engulfment mutant alleles were not tested.
+
+[RESULTS]
+The fact that loss of pdr-1 function suppresses the engulfment defects caused by ced-1, ced-5 and ced-10 mutations suggested that PDR-1 may act in parallel or downstream to both engulfment pathways. Because of our previous results obtained in human brains (Supplementary Figure S1), the regulation of ced-10 by pdr-1 cannot be excluded.
+
+[RESULTS]
+Like CED-10, PDR-1 protein is ubiquitously expressed. Expression starts in embryogenesis and is maintained throughout development until adulthood. Both CED-10 and PDR-1 act in the same subcellular compartments. To determine whether pdr-1 was responsible for the engulfment increase detected in ced-10;pdr-1 worms, we used the rescue strain, pdr-1(lg103);byEx429[K08E3]sel-12::gfp, as described in the Methodology section. The cosmid K08E3 is a genomic subclone containing the complete pdr-1 operon. PDR-1 wild type in double mutants ced-10;pdr-1 rescued the suppressor activity of pdr-1 (Table 1 and Figures 1d and e). This indicates a solid rescue of mutant pdr-1 suppressor activity and identifies PDR-1 as a new inhibitor in the engulfment of apoptotic cells.
+
+[RESULTS]
+Pdr-1 is not involved in the execution of apoptosis
+
+[RESULTS]
+A reduction in persistent cell corpse numbers can be achieved not only through a restoration of engulfment activity but also through reduced apoptosis or delayed initiation of cell death. To discard any role of pdr-1 in the apoptosis execution, pdr-1 influence in the generation of apoptotic cells was subsequently tested. Whereas 11–13 cells remained alive in the anterior pharynx of ced-3 loss-of-function (lf) mutants (allele ced-3(n717)), no surviving extra cells were observed in pdr-1 mutants alone (Table 2). In each ced-3(lf) and ced-3(lf);pdr-1 mutant animals from our experiment, some undead cells were not found as referenced also by the detailed protocol described in Schwartz. Even so the number of extra cells was not altered when ced-3 (lf) worms were crossed with pdr-1 mutants (Table 3). The same effect was obtained under conditions limiting caspase activity through ced-3(n2438). Therefore, taking into account the genetic interaction of pdr-1 with the engulfment machinery described above, pdr-1 selectively affects the engulfment of apoptotic cells.
+
+[RESULTS]
+Loss of pdr-1 accelerates the engulfment of dying cells
+
+[RESULTS]
+Apoptotic cell corpses are visible from the time they are generated until they are engulfed and degraded by neighboring cells. The kinetics of the engulfment was investigated by four-dimensional (4D) Nomarski time-lapse video microscopy (Leica DM 6000, Madrid, Spain) to follow the first 13 programmed cell deaths in the AB cell lineage (Figure 2 and Supplementary Table S2 and Figure S2).
+
+[RESULTS]
+Surprisingly, alterations were found in both the kinetics of the engulfment time and the onset of apoptosis in pdr-1 allele alone (Figure 2 and Supplementary Figure S2A, respectively). As demonstrated by Supplementary Figure S2B, the first mutant embryo development occurred mostly synchronized with the wild type, but the cell cycle was progressively delayed (Supplementary Figure 2B). Both cell lineages, respectively, are evolving unsynchronized with the increasing embryonic developmental time. Therefore, the delay in the onset of apoptosis cannot be ascribed to a function of pdr-1 in the initiation of apoptosis per se, but may correspond to a general defect in cell cycle progression affecting the developing embryo. Strikingly, the mean engulfing time was shorter in pdr-1 compared with wild-type worms (Figure 2 and Supplementary Table S2). Given the general delay in the developing embryos, a delay in the engulfment resulting in accumulated cell corpses at L1 stage could then also be expected. Moreover, it is worth noting the lack of differences in cell corpse persistence between ced-10 mutants alone in comparison with ced-10;pdr-1 double mutant animals (Figure 2b and Supplementary Table S2), albeit a clear reduction in cell corpse number (Figure 1 and Table 1). While in the 4D recordings only the first 13 cell deaths are being analyzed (from this developing time the embryo is moving faster and the engulfing time is impossible to follow appropriately), the counting of cell corpses at L1 stage represents the final process and reflects the global efficiency of the engulfment, including all the unphagocyted cell corpses. Therefore, the increase in the rate of engulfment observed in the 4D recordings reinforces and lends further support to the initial enhancement in the engulfment observed in pdr-1 animals.
+
+[RESULTS]
+Pdr-1 has cell-autonomic functions in the engulfing cells
+
+[RESULTS]
+To corroborate the hypothesis of pdr-1 acting in the engulfing cell, PDR-1::GFP was expressed in a ‘tissue-specific' manner by two different cell-type-specific promoters. Overexpression of PDR-1 controlled by the CED-1 promoter (Pced-1::pdr-1::gfp), which drives gene expression specifically in engulfing cells, fully rescued the reduced cell corpses observed in ced-10(n3246);pdr-1(lg103) mutants. This rescuing activity was not observed when PDR-1 expression was controlled by the egl-1 promoter (Pegl-1::pdr-1::gfp), which drives gene expression specifically in dying cells (Figure 3a and Supplementary Table S1). However, the rescue data on the ced-10 weak allele (n1993) were not fully accomplished when pdr-1(lg103) was the allele improving the engulfment (Figure 2b and Supplementary Table S1). As already reported, the use of hypomorphic alleles in the study of epistasis and double mutant analysis is problematic in the nematode. Still, a partial rescue was obtained when this weak allele of ced-10 was in combination with pdr-1(tm395). These results demonstrate that PDR-1 functions in engulfing rather than in dying cells, but a minor function of pdr-1 in the apoptotic cell cannot be excluded completely.
+
+[RESULTS]
+PDR-1 suppresses the distal tip cell migration defect associated with CED-10
+
+[RESULTS]
+The two distal tip cells (DTCs) migrate during development from the center of the animal outward and then back again, meeting approximately in the center of the animal. As they move, the gonads form behind them, resulting in two U-shaped gonads. In ced-10 pathway mutants, the gonads often have extra turns or arms caused by abnormal DTC migration (Wu et al. and Figures 4b and c). To elucidate whether this pathway was also affected by pdr-1, DTC migration defects were analyzed in pdr-1 mutants alone and in combination with ced-10. Animals containing only any of the mutations of pdr-1 presented here showed the normal U-shaped gonadal arms. However, mutations of pdr-1 decreased the percentage of gonadal morphology defects in the two ced-10 alleles tested (Figure 4). In the context of DTC, the effect exerted by both alleles of pdr-1 on the most severe mutation ced-10(n3246) robustly confirms the genetic role of the modulation of the DTC migration phenotype by pdr-1.
+
+[RESULTS]
+The amount of CED-10 is increased in the absence of PDR-1
+
+[RESULTS]
+The results presented above strongly suggest PDR-1 as a negative modulator of the engulfment.
+
+[RESULTS]
+Both ced-10 alleles analyzed still maintain some remaining activity. An increase in the pool of CED-10 active protein will also accelerate the engulfment machinery, resulting in less cell corpses in L1 animals. The decrease in the cell corpses observed in ced-10;pdr-1 double mutants might be the consequence of CED-10 accumulation because of PDR-1 miss function. This hypothesis was analyzed biochemically by immunoblot. The genetic strain ced-10(n3417);CED-10::GFP (described in the Supplementary Methodology section) was crossed with both pdr-1 mutants used in the engulfment assays. Worm lysates were prepared as described previously, and the amount of GFP was detected by chemiluminiscence. A band of 46 kDa was observed in all lanes, corresponding to CED-10::GFP (Figure 5a). CED-10::GFP was increased in the worms containing both alleles of pdr-1 (Figure 5a, second and third lane of the western blot analysis). The 25 kDa band observed in all samples corresponds to the molecular weight of the GFP protein.
+
+[RESULTS]
+These results strongly show a direct contribution of PDR-1/Parkin to the modulation of the CED-10/Rac1 turnover. Moreover, the increased accumulation of CED-10 induced by the strong loss of function allele lg103 clearly indicates that the elimination of PDR-1 E3 ubiquitin ligase activity (the deletion removes the UBL) effectively increased the amount of CED-10.
+
+[RESULTS]
+Similar results were obtained when the amount of CED-10::GFP was analyzed from confocal images and quantified (Figures 5b–e and Supplementary Figure S4). The lack of pdr-1 did not affect the subcellular expression of CED-10::GFP (Supplementary Figures S3 and S4). Total fluorescence was significantly increased in the worms containing the allele pdr-1(lg103), in comparison with the strain ced-10(n3417);CED-10::GFP, thus corroborating the results obtained by western blot analysis. Results were statistically significant only for the lg103 allele of pdr-1 (P<0.01) (Figure 5e and Supplementary Figure S3).
+
+[RESULTS]
+CED-10 is targeted by PDR-1 for proteasomal degradation
+
+[RESULTS]
+We show for the first the interaction between Rac1 and Parkin, the human orthologs of CED-10 and PDR-1, respectively, in aged human brain (Supplementary Figure S1). The genetic interaction between pdr-1 and ced-10 plus the biochemical studies performed in worms led us to test whether the two nematode proteins can also physically interact. The unavailability of specific C. elegans antibodies against PDR-1 and CED-10 for immunoprecipitation and for immunohistochemical approaches hampered analysis of the interaction between the endogenous proteins in the nematode. In consequence, interaction between the nematode proteins was tested in cells. Co-immunoprecipitation experiments were performed in human embryonic kidney 293T (HEK293T) cells transiently transfected with the nematode-tagged proteins FLAG-PDR1 and GST-CED-10. Figure 6a (first panel, lanes 3 and 5, respectively) shows that CED-10 co-precipitate with the two tested forms of PDR-1, the wild-type and the mutant.
+
+[RESULTS]
+As it was previously described for pdr-1 mutants, they retain the capability of interaction with their protein partners, suggesting that the PDR-1-CED-10 interaction was not affected by PDR-1 mutations.
+
+[RESULTS]
+Importantly, overexpressed PDR-1 interacted with endogenous human Rac1, the human ortholog of CED-10 (Figure 6b), suggesting a common mechanism of regulation in metazoan.
+
+[RESULTS]
+As PDR-1-CED-10 interaction was not affected by PDR-1 mutations, we next investigated whether the ubiquitylation capacity of PDR-1 was compromised by PDR-1 mutation. First, it was analyzed whether PDR-1 induced the ubiquitylation of CED-10. To test this, HEK293T cells were transiently transfected with the constructs encoding FLAG-PDR-1 and GST-CED-10 and/or His-ubiquitin, and further treated either with or without the proteasome inhibitor MG-132. Levels of ubiquitylation were determined by pulling down His-ubiquitin with Ni2+-NTA-agarose beads and immunoblotting for GST-CED-10 protein (Figure 6c). Slowly migrating species of CED-10 corresponding to the ubiquitylated forms were detected only in cells treated with MG-132. No CED-10 immunostaining was observed when ubiquitin-K48R was used in pull-down assays, indicating that PDR-1 ubiquitylated CED-10 through K48 ubiquitin linkages (Figure 6c, lanes 4 and 5, respectively). As expected, the E3 ligase-null mutant of PDR-1 (lg103) failed to induce CED-10 ubiquitylation in the presence of MG-132 in comparison with the non-mutated PDR-1 (Figure 6d, lanes 4 and 5, respectively).
+
+[RESULTS]
+The proteasomal machinery regulates the engulfment pathway
+
+[RESULTS]
+The modulation of CED-10 turnover by PDR-1 strongly suggested that the proteasomal machinery was a mechanism underlying the regulation of CED-10 activity during the engulfment. To further corroborate this hypothesis in vivo, ced-10 mutant animals were treated by the proteasomal inhibitor MG-132 and the amount of cell corpses were counted as described in the head of L1 larvae (Figure 7). Indeed, the amount of cell corpses was decreased in ced-10 mutant animals after MG-132 treatment, thus confirming the proteasomal regulation of the CED-10 activity during the engulfment.
+
+[DISCUSS]
+Discussion
+
+[DISCUSS]
+Our findings support that PDR-1 negatively regulates two mechanisms in which CED-10 has a pivotal role: the engulfment of apoptotic cells and the migration of DTCs during gonadogenesis. Ectopic expression experiments indicate that PDR-1 action in engulfing cells is partly dependent on its UBL-binding domain. PDR-1 ubiquitin ligase function is crucial to modulate the CED-10 ubiquitylation and turnover. Consistent with these findings, the general proteasomal inhibition also ameliorates the engulfment phenotype in ced-10 mutants, thus confirming for the first time a proteasomal modulation of the engulfment machinery.
+
+[DISCUSS]
+Proteasomal regulation of CED-10/Rac1 in the engulfment
+
+[DISCUSS]
+Protein degradation represents the most reliable way to dampen the amplitude and duration of signal-transduction pathways. It has been previously shown in vitro that Rac1, after activation, suffers ubiquitylation and proteasomal degradation. Ubiquitin-mediated degradation of Rac1 (and RhoA) is specifically impaired in different immortalized and cancer cell lines, suggesting that several enzymes specifically target Rho protein members to ubiquitin-mediated proteasomal degradation. In fact, it has been recently described that Rac1 activity is regulated by the proteasomal machinery in other scenarios, and, as described in the introduction, the E3 ligases HACE1, c-IAP and XIAP are some examples. Our MG-132 experiments clearly demonstrate that the activity of CED-10 during the engulfment is regulated by the proteasomal machinery as well. Concretely from the proteasomal machinery ligases, PDR-1 interacts with human Rac1and ubiquitylates CED-10. The ameliorated phenotypes of ced-10;pdr-1 mutants might be the consequence of an increased CED-10 stability owing to the lack of degradation by loss-of-function PDR-1. The use of hypomorphic but severe alleles with remaining activity, such as ced-10(n3246), is crucial to investigate activity modulators. Obviously, this aim cannot be achieved by using null alleles such as ced-10(n3417) or ced-10(t1875) in which the whole activity is absent.
+
+[DISCUSS]
+In conclusion, our results add Parkin/PDR-1 to the ligases regulating Rac1/CED10, and propose Parkin/PDR-1 as the one regulating cellular engulfment. Both proteins Parkin/PDR-1 and Rac1/CED10 act in the same cellular compartment, and according to our scenario, PDR-1 miss function would increase CED-10 stability during the development of the worm, thus improving the GTPase activity, and lastly resulting in an increase in the rate of engulfment.
+
+[DISCUSS]
+Although the high degree of homology between PDR-1 and CED-10 and their human counterparts has been well established so far, further work must be performed to extrapolate these results to humans.
+
+[DISCUSS]
+PDR-1/Parkin as a suppressor of the engulfment machinery
+
+[DISCUSS]
+Negative regulators of the engulfment machinery in C. elegans are swan-1, mtm-1, abl-1, pgrn-1, srgp-1 and the recently reported E3 ligase sli-1, in which the E3 ligase activity is dispensable to modulate engulfment, contrary to that detected by pdr-1. Among them, only SRGP-1 (Slit-Robo Gap-1) and PGRN-1 show effects on the kinetics of engulfment as PDR-1 does.
+
+[DISCUSS]
+The multitude of regulatory molecules acting on CED-10 (Rac1) emphasizes the key position of this GTPases in the engulfment. The CED-5–CED-12 complex acting as a GEF (by promoting the active, GTP-bound state) and SRGP-1 acting as a GAP (by promoting the GDP-bound state and inactivation) are the main regulators described so far acting in engulfment machinery. Our results add a further complexity in this process. We propose PDR-1 as the E3 ligase responsible for the maintenance of the right ubiquitylation state, to guarantee the stabilization of CED-10 and its efficient regulation by the corresponding GEFs and GAPs. However, it is likely that additional regulators exist that act at other points within these pathways.
+
+[DISCUSS]
+All living tissues have some mechanism(s) in place to handle corpse clearance, and most cell types posses the ability to phagocyte apoptotic cells, underlining the relevance of this process in metazoan cells. Engulfment of apoptotic debris induces anti-inflammatory responses that result in a quiet death, free from inflammation and cytotoxicity to neighboring cells. In contrast, materials associated with Alzheimer's disease or Parkinson's disease appear to induce a proinflammatory glial response that is neurotoxic (summarized in Sokolowski and Mandell). In this scenario, engulfment might be associated with the clearance of neuronal debris and increased generation of reactive oxygen species as a consequence. Besides, a correct and efficient clearance will avoid an exaggerated immune response after cell death. Further work is required to study which are the consequences of the Rac1/Parkin interaction in human disease and whether this interaction is relevant for the development of the juvenile variant Parkinson's disease, characterized by Parkin mutations. Finally, future therapeutic drugs designed to modulate efficiently the activity of Rac1 might contribute to the amelioration of diseases in which Rac1 activity and cell clearance are clearly involved, such as cancer and autoimmunity.
+
+[METHODS]
+Materials and Methods
+
+[METHODS]
+The complete methodology is extensively described in the Supplementary Methodology section.
+
+[METHODS]
+General methods and strains
+
+[METHODS]
+C. elegans strains were maintained at 20 °C on nematode growth medium plates seeded with Escherichia coli strain OP50 as described previously by Brenner. N2 (Bristol) was used as the wild-type strain. The mutations used in this study are listed by chromosomes as follows: linkage group LGI – ced-1(e1375); LGIII – pdr-1(lg103), pdr-1(tm395); LGIV – ced-3(n717), (n2438), ced-5(n1812), ced-10(n1993), (n3246). Extrachromosomal array – pdr-1(lg103);byEx429[K08E3]sel-12::gfp. Integrated array – ced-10(n3417)::CED-10::GFP (gift from Dr. Erik Lundquist, University of Kansas, Lawrence, KS, USA; strain LE999).
+
+[METHODS]
+Molecular biology
+
+[METHODS]
+Recombinant DNA, polymerase chain reaction and cloning procedures were performed using standard protocols.
+
+[METHODS]
+Quantification of engulfment defects
+
+[METHODS]
+Unengulfed apoptotic cell corpses were visualized directly in the heads of young larvae as refractile discs using Nomarski differential interference contrast (DIC) microscopy (Leica DM 6000 microscope). Statistical analysis was performed using GraphPadPrism Version 4 software (GraphPAd Software, La Jolla, CA, USA). P-values for pairwise comparisons were calculated using the Student's t-test.
+
+[METHODS]
+Quantification of cell-death defects
+
+[METHODS]
+For quantification of cell-death defects in the anterior pharynx, animals in the third larval stage (L3) were anesthetized and viewed with DIC microscopy as described.
+
+[METHODS]
+Rescue experiments
+
+[METHODS]
+Ced-10(n3246);pdr-1(lg103) hermaphrodites were crossed with males of the already generated rescue strain pdr-1(lg103);byEx434[pBY1500], in which pBY1500 contains the complete operon of pdr-1 named K08E3 and sel-12::gfp has been used as a comarker. To facilitate the understanding of the rescue experiments, the cosmid name has been substituted by ‘PDR-1 wild type' and the comarker sel-12::gfp has been omitted. L1 green worms from the F3 generation were scored for cell corpses as described previously.
+
+[METHODS]
+Cell autonomous rescue
+
+[METHODS]
+To address the question of the role of pdr-1 in the engulfing and/or the dying cell, we used two already well-characterized promoters of ced-1 and egl-1, respectively. CED-1 is a cell surface phagocytic receptor that recognizes cell corpses, and EGL-1 localizes specifically in apoptotic cells. The corresponding translational fusions were generated as described previously. Pced-1::gfp and Pegl-1::gfp were kindly provided by Dr. Z Zhou (Baylor College of Medicine, Houston, TX, USA) and Dr. B Conradt (Ludwig-Maximilians-Universität München (LMU), Munich, Germany), respectively.
+
+[METHODS]
+Video recording
+
+[METHODS]
+4D microscopy was carried out using standard live-animal mounting techniques on a Leica DM 6000 microscope fitted with Nomarski optics. The use of Nomarski optics allows identification of key time points during apoptosis without using any dye or fluorescent marker that might alter the process. Embryonic cell death was determined as described.
+
+[METHODS]
+C. elegans western blot analysis
+
+[METHODS]
+To elucidate the dependence on the amount of CED-10 by PDR-1, we took advantage of the strain LE999 in which ced-10(n3417) IV harbors the transgene CED-10::GFP in an array (strain kindly provided by Dr. E Lundquist). Ced-10(n3417) lacks exons 2 and 3 (from 666 bp 3′ of the ced-10 ATG, within intron 2, to 1637 bp 3′ of the ced-10 ATG, within intron 3) of the ced-10 locus, which is predicted to result in the expression of only the first 35 amino acids of CED-10. The pdr-1 mutant strains pdr-1(lg103) and pdr-1(tm395) were crossed individually with the strain LE999. Worm pellets from the corresponding genotypes were processed for western blot analysis as described. The expanded method is detailed in the Supplementary Methodology section.
+
+[METHODS]
+Confocal analysis of the CED-10::GFP reporter
+
+[METHODS]
+In vivo analysis of the CED-10 reporter was investigated by analyzing the strain LE999 described above. To quantify GFP expression, L4 stage animals were mounted on 5%, 20 mM sodium azide agar pads and confocal images were collected from 10–15 animals. We then measured the pixels produced by the fluorescence in the whole body of animals and determined the fluorescence level relative to worm area, using the ImageJ software (http://imagej.nih.gov/ij/plugins/index.html). The final value, by means of internal density, was obtained by subtracting the background of individual images by using the pluggin ‘background subtraction from ROI' included in the software. P-values for pairwise comparisons were calculated using the Student's t-test.
+
+[METHODS]
+Cell culture, transient transfection, immunoprecipitation and immunoblotting
+
+[METHODS]
+HEK293T cells were cultured in 10-cm diameter dishes at 37 °C in Dulbecco's modified Eagle's medium (Sigma, Barcelona, Spain), containing 10% fetal bovine serum and antibiotics. Cells were lysed in ice-cold lysis buffer (50 mM Tris-HCl (pH 7.5), 1 mM EDTA, 150 mM NaCl, 0.5% Nonidet P-40 and protease inhibitor cocktail), centrifuged at 12 000 × g for 15 min at 4 °C and supernatants were then stored at −20 °C until use. Immunoprecipitation experiments were performed as described previously.
+
+[METHODS]
+Ubiquitination in vivo assay
+
+[METHODS]
+The purification of His-ubiquitinated conjugates was performed following the method described by Erazo et al.
+
+[METHODS]
+Proteasome inhibitor treatment
+
+[METHODS]
+To test in vivo whether the CED-10 activity during the engulfment was regulated by the proteasomal machinery, the worms were treated with the commonly used proteasome inhibitor MG-132 (Calbiochem, Barcelona, Spain). The MG-132 experiments were performed as described previously, with some modifications. Briefly, L4 stage larvae of the corresponding genotypes were grown on E. coli (strain OP50)-seeded NGM plates containing fresh MG-132 50 μM with 0.2% DMSO as a solvent control both in the agar media and in the OP50-like bacteria. After 2 days, the mothers were washed off the plates and bleached, and the hatched L1 progeny was incubated in M9+MG-132 50 μM with 0.2% DMSO as a solvent control overnight at 20 °C. To see the difference between MG-132-treated and -non-treated worms, animals were mounted on agar pads and the quantification of the engulfment defects, by means of the amount of cell corpses, was performed as described above. Ced-10(n3246) worms treated with 0.2% DMSO were used as a control, to discard the effects of the solvent per se in the quantification of the cell corpses. P-values for pairwise comparisons were calculated using the Student's t-test.
+
+[METHODS]
+ced
+
+[METHODS]
+cell-death abnormality
+
+[METHODS]
+DTC
+
+[METHODS]
+distal tip cell
+
+[METHODS]
+PD
+
+[METHODS]
+Parkinson's disease
+
+[METHODS]
+UBL
+
+[METHODS]
+ubiquitin-like domain
+
+[METHODS]
+DIC
+
+[METHODS]
+differential interference contrast
+
+[METHODS]
+Supplementary Information accompanies this paper on Cell Death and Disease website (http://www.nature.com/cddis)
+
+[METHODS]
+Edited by D Bano
+
+[METHODS]
+The authors declare no conflict of interest.
+
+[FIG]
+Loss of pdr-1 accelerates the engulfment machinery in ced-10 mutants. (a–e) DIC microscopy images of freshly hatched L1 larvae of the indicated genotypes. Arrowheads indicate persistent cell corpses. Scale bar, 20 and 10 μm as indicated. (d and e) Expression of PDR-1 wild type rescues the ced-10(n3246);pdr-1(lg103) phenotype. Alleles used were as follows: ced-10(n3246), pdr-1(lg103), ced-10(n3246);pdr-1(lg103) and the rescue strain ced-10(n3246);pdr-1(lg103); byEx[PDR-1 wt::sel-12-gfp]
+
+[FIG]
+Loss of pdr-1 increases engulfment kinetics. The first 13 apoptotic cell deaths in the AB lineage were followed by 4D microscopy and the cell corpse persistence was measured. Cells indicated as not engulfed either floated off the tissue into the egg-shell cavity or their lineage could not be followed anymore owing to the beginning of muscle contraction at the 1.5-fold stage (320 min after fertilization or approximately 120 min after the onset of cell death). Analysis was performed in three independent individuals in each genetic background (n=3 × 13 cells). Alleles used were as follows: ced-10(n3246), ced-10(n1993), pdr-1(lg103) and pdr-1(tm395). (a) The name of each analyzed cell was represented by the X axis and statistical analysis was carried out using Wilcoxon's rank-sum test. (b) Each circle represents a single cell and the statistical analysis was carried out using Kolmogorov–Simirnov test (**P<0.01)
+
+[FIG]
+Overexpression of pdr-1 in the engulfing cell reverses the effect of pdr-1 mutations. (a) The rescue of pdr-1::gfp in the engulfing cell (driven by Pced-1) was partially or completely achieved in the double mutant strains ced-10(3246);pdr-1(lg103) and ced-10(n3246);pdr-1(tm395). (b) The rescue of the transgenic strain pdr-1::gfp in the engulfing as well as in the apoptotic cells (driven by Pegl-1) was partially accomplished in the ced-10(n1993);pdr-1(lg103) double mutant. The rescue of pdr-1::gfp in the engulfing cell was also partially achieved in the ced-10(n1993);pdr-1(tm395) double mutant strain. This P-value refers to comparisons between the strains with the wild-type pdr-1 under the two different promoters (Pced-1 or Pegl-1) with the double mutant strains in which pdr-1 decreases the number of cell corpses. All data are means±s.d. (Statistics: paired t-test; two-tailed, unequal variances) (**P<0.01 and *P<0.05). Between 30 and 50 animals were scored per genotype
+
+[FIG]
+Pdr-1 mutation suppresses DTC migration defects in both hypomorphic ced-10 mutants. The gonads of ced-10(n3246) or ced-10(n1993) animals at the fourth larval stage (L4) with or without mutations in pdr-1 were scored for morphology using DIC microscopy (d, left and right, respectively). (a) Representative picture showing the normal U-shaped gonad in wild type, pdr-1 and a percentage of ced-10;pdr-1 animals. (b and c) Representative DIC pictures showing the abnormalities scored and analyzed as in (d). (d and e) Bar graph representing the scoring of DTC abnormalities in the two ced-10 backgrounds, ced-10(n3246) and ced-10(n1993), respectively. More than 50 gonad arms were scored for all genotypes. P-values derived using Fisher's exact test are shown
+
+[FIG]
+Parkin miss function affects the amount of CED-10. (a) The strain ced-10(n3417) harboring the integrated array CED-10::GFP was crossed individually with the pdr-1 mutant strains, and the amount of GFP correlated with the amount of CED-10 detected by immunoblotting. Twenty micrograms of protein was electrophoresed and blotted against GFP (upper panel). The amount of CED-10::GFP was increased in both pdr-1 mutant strains analyzed. Antibody anti-β-actin was used as a loading control (bottom panel). The same results were obtained in three independent experiments. (b–d) Confocal fluorescent micrographs of CED-10 translational GFP reporter expression pattern and quantification of total CED-10::GFP in L4 animals. The most evident fluorescent organs are labeled by white arrows, vulva by light arrow and head by thick arrow. Scale bars in (b–d)=40 μm. (e) Values are means±s.e.m. (n=10–15 worms imaged in three independent experiments). **P<0.01 in the strain containing the allele pdr-1(lg103) compared with the control strain. P-value in the strain containing the allele pdr-1(tm395)=0.78948142
+
+[FIG]
+PDR-1 loss-of-function fails to ubiquitylate CED-10. (a) HEK293T cells were transfected with the indicated expression plasmids, and 500 μg of lysates were used to purify overexpressed FLAG-PDR1 using a FLAG-agarose resin. Immune complexes were immunoblotted for CED-10 and PDR-1 using anti-GST and anti-FLAG antibodies, respectively. Similar results were obtained in three independent experiments. (b) One microgram of HEK293T cells overexpressing FLAG-PDR1 was immunoprecipitated with anti-FLAG-agarose beads. Immune complexes were immunoblotted for human endogenous Rac1 and PDR-1 using anti-Rac1 and anti-FLAG antibodies. (c and d) Cells overexpressing the indicated plasmids were treated with 20 μM MG-132 for 18 h. His-tagged ubiquitin was purified using using Ni2+-NTA-agarose beads and the ubiquitylated forms of CED-10 were visualized by immunoblotting using an anti-GST antibody
+
+[FIG]
+The activity of ced-10 during engulfment is dependent on proteasomal activity. (a–c) DIC microscopy images of synchronized L1 larvae of the indicated genotypes. Arrowheads indicate persistent cell corpses. Scale bar, 20 μm. (a) The proteasomal inhibitor MG-132 is not affecting the number of cell corpses in wild-type animals. (b and c) MG-132 treatment decreased the amount of cell corpses in ced-10(n3246) animals, (c) compared with (b), in which the worms were incubated only with the solvent DMSO 0.2% as a control. All data are means±s.d. (Statistics: paired t-test; two-tailed, unequal variances). Between 15 and 25 animals were scored per genotype. (d) Values are means±s.d. ***P<0.001 in ced-10 mutant animals treated with MG-132 compared with the ced-10 animals incubated only with the DMSO 0.2% as a vehicle for the treatment
+
+[TABLE]
+pdr-1 mutations suppress the engulfment defects of engulfment ced-10 gene mutations
+
+[TABLE]
+Genotype	Number of cell corpses±s.d.	n	P-value	 	N2	0±1	30	—	 	pdr-1(tm395)	0	30	—	 	pdr-1(lg103)	0±1	30	—	 	ced-10(n3246)	21.4±0.6	67	—	 	ced-10(n1993)	15.41±1.054	30	—	 	ced-10(n1993);pdr-1(tm395)	6.1±0.3	48	<0.0001 to ced-10(n1993)	 	ced-10(n1993);pdr-1(lg103)	7.4±0.4	30	<0.0001 to ced-10(n1993)	 	ced-10(n3246);pdr-1(lg103)	8.9±0.3	121	<0.0001 to ced-10(n3246)	 	ced-10(n3246);pdr-1(tm395)	10.5±0.7	35	<0.0001 to ced-10(n3246)	 	pdr-1(lg103);byEx[PDR-1 wild type;sel-12::gfp]	0±1	30	—	 	ced-10(n3246);pdr-1(lg103);byEx[PDR-1 wild type;sel-12::gfp]	19.48±0.5	63	0.0117 to ced-10(n3246)	 	ced-5(n1812)a	25.07±0.8	30	—	 	ced-5(n1812);pdr-1(lg103)	19.05±0.7	31	<0.0001 to ced-10(n3246)	 	ced-1(e1375)b	16.7±0.5	31	—	 	ced-1(e1375);pdr-1(lg103)	9.9±0.6	51	<0.0001 to ced-10(n1993)
+
+[TABLE]
+pdr-1 accelerates the engulfment process. First larval stage (L1) animals were anesthetized and viewed using DIC microscopy. Cell corpses were counted in the head of L1s. The P-value refers to comparisons between the strain with the engulfment mutation alone, ced-10(n3246), ced-10(n1993), ced-5(n1812), ced-1(n1375), and the strains with the engulfment mutation with either the pdr-1(tm395) or pdr-1(lg103) alleles or the rescue strain ced-10(n3246);pdr-1(lg103);byEx[PDR-1 wt::sel-12-gfp]. All data are means±s.d. (statistics: paired t-test; two-tailed, unequal variances)
+
+[TABLE]
+pdr-1 is not involved in the execution of apoptosis
+
+[TABLE]
+Genotype	Extra cells±s.d.	n	P-value	 	N2	0.1±0.2	15	—	 	pdr-1(lg103)	0.1±0.2	15	—	 	ced-3(n717)	8±0.4	15	—	 	ced-3(n717);pdr-1(lg103)	8±0.6	35	0.711 to ced-3(n717)	 	ced-3(n2438)	2.3±0.1	13	—	 	ced-3(n2438);pdr-1(lg103)	1.9±0.2	35	0.463 to ced-3(n2438)
+
+[TABLE]
+pdr-1 does not affect the execution of apoptosis. Third larval stage (L3) animals were anesthetized and viewed using DIC microscopy. The number of extra cell nuclei in the anterior pharynx (pro- and metacorpus) was counted. Alleles used were as follows: ced-3(n717), ced-3(n2438) and pdr-1(lg103). All data are means±s.d. (statistics: paired t-test; two-tailed, unequal variances)
+
+[TABLE]
+ced-10 activity in the engulfment of cell corpses depends on the proteasomal activity
+
+[TABLE]
+Genotype	Treatment	Number of cell corpses±s.d.	n	P-value	 	wild type	MG-132	0	15	—	 	ced-10(n3246)	DMSO	16.2±3.9	20	 	 	ced-10(n3246)	MG-132	5.7±2.3	25	P<0.001
+
+Task reminder (not part of the paper):
+Focus only on these C. elegans genes: ced-10. Return one object for every listed gene and copy each gene_name exactly.
+Return only a compact JSON array with the seven required properties for each output gene. Include only claims directly supported by this paper's experiments and mapped to the appropriate ontology category; do not turn protein identity or a general description into a GO term or pathway. Keep one relation per gene-term claim, use verbatim evidence, and leave unsupported categories empty.
+
+===== call 2/2 target_gene=pdr-1 =====
+[SYSTEM]
+You are a biomedical curator extracting structured C. elegans gene facts. Follow the supplied ontology and statement-template contract exactly. Return only valid JSON and never invent evidence sentences.
+
+[USER]
+CurateBench Task 1: Ontology-Aligned Gene Fact Extraction
+Prompt version: task1-contract-v1.2
+
+Extract structured information from the experimental results of the paper below.
+Focus only on these C. elegans genes: pdr-1. Return one object for every listed gene and copy each gene_name exactly.
+
+Category definitions and required statement templates:
+biological_processes
+Description: Biological processes or programs in which the gene is involved.
+Terminology: Gene Ontology Biological Process
+Allowed statement templates (use exactly):
+  - [Gene] is involved in the [GO Biological Process term]
+  - [Gene] acts upstream of or within [GO Biological Process term]
+  - [Gene] is predicted to be involved in [GO Biological Process term]
+
+molecular_functions
+Description: Molecular-level activities enabled by the gene product.
+Terminology: Gene Ontology Molecular Function
+Allowed statement templates (use exactly):
+  - [Gene] enables the [GO Molecular Function term]
+  - [Gene] contributes to [GO Molecular Function term]
+  - [Gene] is predicted to enable [GO Molecular Function term]
+  - [Gene] is predicted to contribute to [GO Molecular Function term]
+
+interactions
+Description: Direct physical association with another gene product. RNA, DNA, siRNA, transcripts, tissues, and processes are not gene/protein interaction partners.
+Terminology: gene or protein names
+Allowed statement templates (use exactly):
+  - [Gene] interacts with [Gene/Protein]
+  - [Gene] is predicted to interact with [Gene/Protein]
+
+pathways
+Description: Named genetic or molecular pathways of which the gene is a component; do not turn every biological process into a pathway.
+Terminology: recognized biological pathway names; use GO terms where applicable
+Allowed statement templates (use exactly):
+  - [Gene] is part of [biological pathway]
+  - [Gene] predicted to be part of [biological pathway]
+
+modifiers
+Description: Genetic or chemical modifiers of disease phenotypes.
+Terminology: WormBase Phenotype Ontology where applicable
+Allowed statement templates (use exactly):
+  - [Modifier] ameliorates the [disease phenotype]
+  - [Modifier] exacerbates the [disease phenotype]
+
+gene_expression
+Description: Tissue expression and subcellular localization.
+Terminology: WormBase Anatomy Ontology for tissues; GO Cellular Component for subcellular locations
+Allowed statement templates (use exactly):
+  - [Gene] is expressed in [tissue]
+  - [Gene] is predicted to be expressed in [tissue]
+  - [Gene] is located in [subcellular location]
+  - [Gene] predicted to be located in [subcellular location]
+
+relevance_to_disease
+Description: Diseases for which the gene is directly used as an experimental model.
+Terminology: Disease Ontology
+Allowed statement templates (use exactly):
+  - [Gene] is used to study [Disease Ontology term]
+
+Return a JSON array with one object per gene using this structure:
+[
+  {
+    "gene_name": "<C. elegans gene name>",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [],
+      "molecular_functions": [],
+      "interactions": [],
+      "pathways": [],
+      "modifiers": [],
+      "gene_expression": [],
+      "relevance_to_disease": []
+    }
+  }
+]
+
+Each non-empty property array contains objects with this structure:
+{
+  "statement": "<statement following an allowed category template>",
+  "evidence_sentences": [
+    "<strongest verbatim supporting sentence>"
+  ]
+}
+
+Rules:
+- Include all seven properties for every gene; use [] when no supported fact is available.
+- Use actual GO, Disease Ontology, and WormBase Anatomy Ontology terms where required.
+- Extract only claims directly about the requested gene and supported by this paper's experimental results.
+- Use a predicted template only when the paper explicitly labels the claim as a prediction or author suggestion; uncertainty is not by itself a prediction.
+- A fact is one distinct normalized gene-relation-term assertion. Merge paraphrases and synonymous terms instead of listing both.
+- Choose only the single best-supported relation for a gene-term pair. Never emit parallel enables/contributes or direct/predicted variants for the same claim.
+- Put each fact in only its most appropriate category. RNA or transcript binding is not a gene/protein interaction unless a gene or protein partner is explicitly identified.
+- For relevance_to_disease, ignore predictions and author suggestions without direct evidence.
+- evidence_sentences must contain the minimum evidence needed: normally exactly one strongest verbatim sentence, and never more than two.
+- Do not treat general background or cited prior work as a result of this paper.
+- Do not repeat the same statement or evidence sentence for a gene.
+- When evidence or ontology mapping is uncertain, leave the category empty rather than speculate.
+- Return compact JSON. Do not output description, instructions, ontology commentary, markdown fences, or prose outside the JSON array.
+
+Paper:
+[TITLE]
+PDR-1/hParkin negatively regulates the phagocytosis of apoptotic cell corpses in Caenorhabditis elegans
+
+[ABSTRACT]
+Apoptotic cell death is an integral part of cell turnover in many tissues, and proper corpse clearance is vital to maintaining tissue homeostasis in all multicellular organisms. Even in tissues with high cellular turnover, apoptotic cells are rarely seen because of efficient clearance mechanisms in healthy individuals. In Caenorhabditis elegans, two parallel and partly redundant conserved pathways act in cell corpse engulfment. The pathway for cytoskeletal rearrangement requires the small GTPase CED-10 Rac1 acting for an efficient surround of the dead cell. The CED-10 Rac pathway is also required for the proper migration of the distal tip cells (DTCs) during the development of the C. elegans gonad. Parkin, the mammalian homolog of the C. elegans PDR-1, interacts with Rac1 in aged human brain and it is also implicated with actin dynamics and cytoskeletal rearrangements in Parkinsons's disease, suggesting that it might act on engulfment. Our genetic and biochemical studies indicate that PDR-1 inhibits apoptotic cell engulfment and DTC migration by ubiquitylating CED-10 for degradation.
+
+[INTRO]
+Multicellular organisms execute the majority of unwanted cell populations in a regulated manner via the process of apoptosis. Remarkably, even in tissues with high cellular turnover, apoptotic cells are rarely seen in situ, which is thought to be owing to efficient clearance mechanisms.
+
+[INTRO]
+Early studies in the nematode Caenorhabditis elegans (C. elegans) suggested that apoptotic cells are recognized and cleared before they are ‘fully dead'.
+
+[INTRO]
+Two evolutionary conserved and partially redundant signaling pathways act together in the clearance of cell corpses during development and in the germline in C. elegans: (a) CED-2, CED-5 and CED-12 and (b) CED-1, CED-6 and CED-7, both converging in the activation of the small GTPase CED-10 (Rac1 in mammals), which, eventually, promote cytoskeletal reorganization and cell corpse engulfment. In addition, two independent signaling pathways have been described very recently: the one acting through the ABI-1 tyrosine kinase and the other being regulated by the SLI-1 ligase. However, the redundancy of these new pathways to the canonical engulfment branches still cannot be discarded.
+
+[INTRO]
+CED-10/Rac1 is a member of the Rho family GTPases. GTP-bound Rac has an evolutionary conserved positive effect on engulfment, and Rac activation at sites of apoptotic cell recognition subsequently leads to cytoskeletal rearrangement. Once Rac1 is activated, it is ubiquitylated for targeting to proteasomal degradation. The specific E3 ubiquitin ligase regulating Rac1 degradation in the scenario of the engulfment remains elusive.
+
+[INTRO]
+E3 ubiquitin ligases constitute the third step of the ubiquitination process and have an obligatory role in catalyzing the conjugation of ubiquitin to a lysine residue in the target proteins. Rac1 activity is regulated by the proteasomal machinery in other scenarios, and the E3 ligases HACE1, c-IAP and XIAP are some examples. HACE-1 has been involved in the mechanism of pathogen infection and c-IAP and XIAP regulate carcinogenesis. In the IAPs context, the downregulation of the E3 ligases leads to an increase of Rac1 levels and activity in cells, promoting cell elongation and migration.
+
+[INTRO]
+Parkin encodes a protein with E3 ligase activity whose loss of function is considered causative of autosomal recessive-juvenile parkinsonism. Human Parkin (hParkin) consists of four domains: an N-terminal ubiquitin-like domain (UBL), and two RING-finger domains flanking a cysteine-rich in-between domain. The UBL domain has been implicated in proteasome binding, substrate recognition and regulation of Parkin stability. A number of substrates of Parkin have been identified in various experimental systems. Some of the identified mutations in the gene encoding for Parkin have been shown to impair its E3 ubiquitin ligase activity for several substrates.
+
+[INTRO]
+Parkin function has been associated with multiple cellular processes, among them is the stability of cytoskeletal components. Thus, Parkin is associated with actin filaments in neuronal and non-neuronal cells.
+
+[INTRO]
+Protein degradation by ubiquitin-mediated targeting to the proteasomal machinery has a crucial role in cell signaling, notably in pathways that control actin cytoskeleton dynamics. We hypothesized that PDR-1/hParkin might act in engulfment pathways. In addition, we asked whether it did so by interacting with the C. elegans CED-10.
+
+[INTRO]
+We now present evidence that PDR-1 inhibits apoptotic cell engulfment. Interestingly, we find that PDR-1 regulates the turnover of CED-10 by polyubiquitylation. This work provides the first link between cellular processes of ubiquitylation/proteasomal degradation and the ability to clear apoptotic cells efficiently in the nematode. Further studies are needed to elucidate the exact mechanism working in humans.
+
+[RESULTS]
+Results
+
+[RESULTS]
+Pdr-1 mutations decreased the number of cell corpses of engulfment mutants
+
+[RESULTS]
+Searching for Parkin interactors involved in cytoskeletal rearrangements, we detected a positive interaction between Parkin and Rac1 in aged human brains (Supplementary Figure S1). The nematode C. elegans was then used as the model to study the regulation of ced-10 (human Rac1, hRac1) by pdr-1 (hParkin) because of the simplicity of C. elegans as an animal model to study genetic interactions, and because mechanisms controlling the engulfment in C. elegans are conserved in metazoa. To test first whether pdr-1 had a role in engulfment, the number of unengulfed cell corpses was counted in the heads of first larval stage (L1) animals, harboring mutations in pdr-1 and ced-10. The number of unengulfed corpses varies with the strength of the engulfment defect and defines a quantitative assay of engulfment abnormalities. In the ced-10 gene, the presence of the n1993 lesion is a G-to-T transition that results in a change of valine 190 to glycine. The mutation ced-10(n3246) is a G-to-A transition resulting in a change of glycine 60 of CED-10 to arginine (G60R). This mutation results in altered function (gain-of-function or dominant-negative phenotypes described in Reddien and Horvitz and Shakir et al.). Because of the increased defects in the engulfment, this allele is considered to be strong, in comparison with ced-10(n1993) allele that is considered to be weak. Both these alleles are not null and they still maintain some residual activity.
+
+[RESULTS]
+Two presumptive null alleles of pdr-1 were used in this study, lg103 and tm395. The allele lg103 carries in-frame deletion encoding the internally truncated PDR-1 protein Δaa24–247, resulting in the loss of the UBL and the complete unique Parkin domain and the following RING domain. PDR-1 activity is being abolished as a consequence of this loss-of-function mutation. The allele tm395 is an out-of-frame deletion that results in an earlier stop codon so that its capacity of association with the proteasome is not modified. Mutant alleles lg103 and tm395 were backcrossed with N2 wild-type 7 at least twice respectively.
+
+[RESULTS]
+Pdr-1 effect on engulfment was first tested in a ced-10/hRac1 background. Neither wild-type nor pdr-1 mutation alone had any obvious effect on engulfment. However, mutations of pdr-1 suppressed both ced-10 alleles, as the number of unengulfed corpses were decreased in the heads of the two ced-10;pdr-1 double mutants (Table 1 and Figures 1a–c).
+
+[RESULTS]
+The suppression of the ced-10 stronger allele (such as that generated by the (n3246) mutation) by pdr-1 mutations is consistent with a general inhibition of the engulfment by pdr-1. We could not use the ced-10(t1875) null allele in these studies owing to its embryonic lethality phenotype, which prevented scoring larval corpses.
+
+[RESULTS]
+In addition to ced-10, the loss-of-function ced-5(n1812) and ced-1(e1735) alleles were also partially suppressed by pdr-1(lg103) (Table 1). Dyn-1 mutants died at the embryonic stage and were not analyzed. As the main purpose was to investigate the interaction between Parkin and Rac1, the other engulfment mutant alleles were not tested.
+
+[RESULTS]
+The fact that loss of pdr-1 function suppresses the engulfment defects caused by ced-1, ced-5 and ced-10 mutations suggested that PDR-1 may act in parallel or downstream to both engulfment pathways. Because of our previous results obtained in human brains (Supplementary Figure S1), the regulation of ced-10 by pdr-1 cannot be excluded.
+
+[RESULTS]
+Like CED-10, PDR-1 protein is ubiquitously expressed. Expression starts in embryogenesis and is maintained throughout development until adulthood. Both CED-10 and PDR-1 act in the same subcellular compartments. To determine whether pdr-1 was responsible for the engulfment increase detected in ced-10;pdr-1 worms, we used the rescue strain, pdr-1(lg103);byEx429[K08E3]sel-12::gfp, as described in the Methodology section. The cosmid K08E3 is a genomic subclone containing the complete pdr-1 operon. PDR-1 wild type in double mutants ced-10;pdr-1 rescued the suppressor activity of pdr-1 (Table 1 and Figures 1d and e). This indicates a solid rescue of mutant pdr-1 suppressor activity and identifies PDR-1 as a new inhibitor in the engulfment of apoptotic cells.
+
+[RESULTS]
+Pdr-1 is not involved in the execution of apoptosis
+
+[RESULTS]
+A reduction in persistent cell corpse numbers can be achieved not only through a restoration of engulfment activity but also through reduced apoptosis or delayed initiation of cell death. To discard any role of pdr-1 in the apoptosis execution, pdr-1 influence in the generation of apoptotic cells was subsequently tested. Whereas 11–13 cells remained alive in the anterior pharynx of ced-3 loss-of-function (lf) mutants (allele ced-3(n717)), no surviving extra cells were observed in pdr-1 mutants alone (Table 2). In each ced-3(lf) and ced-3(lf);pdr-1 mutant animals from our experiment, some undead cells were not found as referenced also by the detailed protocol described in Schwartz. Even so the number of extra cells was not altered when ced-3 (lf) worms were crossed with pdr-1 mutants (Table 3). The same effect was obtained under conditions limiting caspase activity through ced-3(n2438). Therefore, taking into account the genetic interaction of pdr-1 with the engulfment machinery described above, pdr-1 selectively affects the engulfment of apoptotic cells.
+
+[RESULTS]
+Loss of pdr-1 accelerates the engulfment of dying cells
+
+[RESULTS]
+Apoptotic cell corpses are visible from the time they are generated until they are engulfed and degraded by neighboring cells. The kinetics of the engulfment was investigated by four-dimensional (4D) Nomarski time-lapse video microscopy (Leica DM 6000, Madrid, Spain) to follow the first 13 programmed cell deaths in the AB cell lineage (Figure 2 and Supplementary Table S2 and Figure S2).
+
+[RESULTS]
+Surprisingly, alterations were found in both the kinetics of the engulfment time and the onset of apoptosis in pdr-1 allele alone (Figure 2 and Supplementary Figure S2A, respectively). As demonstrated by Supplementary Figure S2B, the first mutant embryo development occurred mostly synchronized with the wild type, but the cell cycle was progressively delayed (Supplementary Figure 2B). Both cell lineages, respectively, are evolving unsynchronized with the increasing embryonic developmental time. Therefore, the delay in the onset of apoptosis cannot be ascribed to a function of pdr-1 in the initiation of apoptosis per se, but may correspond to a general defect in cell cycle progression affecting the developing embryo. Strikingly, the mean engulfing time was shorter in pdr-1 compared with wild-type worms (Figure 2 and Supplementary Table S2). Given the general delay in the developing embryos, a delay in the engulfment resulting in accumulated cell corpses at L1 stage could then also be expected. Moreover, it is worth noting the lack of differences in cell corpse persistence between ced-10 mutants alone in comparison with ced-10;pdr-1 double mutant animals (Figure 2b and Supplementary Table S2), albeit a clear reduction in cell corpse number (Figure 1 and Table 1). While in the 4D recordings only the first 13 cell deaths are being analyzed (from this developing time the embryo is moving faster and the engulfing time is impossible to follow appropriately), the counting of cell corpses at L1 stage represents the final process and reflects the global efficiency of the engulfment, including all the unphagocyted cell corpses. Therefore, the increase in the rate of engulfment observed in the 4D recordings reinforces and lends further support to the initial enhancement in the engulfment observed in pdr-1 animals.
+
+[RESULTS]
+Pdr-1 has cell-autonomic functions in the engulfing cells
+
+[RESULTS]
+To corroborate the hypothesis of pdr-1 acting in the engulfing cell, PDR-1::GFP was expressed in a ‘tissue-specific' manner by two different cell-type-specific promoters. Overexpression of PDR-1 controlled by the CED-1 promoter (Pced-1::pdr-1::gfp), which drives gene expression specifically in engulfing cells, fully rescued the reduced cell corpses observed in ced-10(n3246);pdr-1(lg103) mutants. This rescuing activity was not observed when PDR-1 expression was controlled by the egl-1 promoter (Pegl-1::pdr-1::gfp), which drives gene expression specifically in dying cells (Figure 3a and Supplementary Table S1). However, the rescue data on the ced-10 weak allele (n1993) were not fully accomplished when pdr-1(lg103) was the allele improving the engulfment (Figure 2b and Supplementary Table S1). As already reported, the use of hypomorphic alleles in the study of epistasis and double mutant analysis is problematic in the nematode. Still, a partial rescue was obtained when this weak allele of ced-10 was in combination with pdr-1(tm395). These results demonstrate that PDR-1 functions in engulfing rather than in dying cells, but a minor function of pdr-1 in the apoptotic cell cannot be excluded completely.
+
+[RESULTS]
+PDR-1 suppresses the distal tip cell migration defect associated with CED-10
+
+[RESULTS]
+The two distal tip cells (DTCs) migrate during development from the center of the animal outward and then back again, meeting approximately in the center of the animal. As they move, the gonads form behind them, resulting in two U-shaped gonads. In ced-10 pathway mutants, the gonads often have extra turns or arms caused by abnormal DTC migration (Wu et al. and Figures 4b and c). To elucidate whether this pathway was also affected by pdr-1, DTC migration defects were analyzed in pdr-1 mutants alone and in combination with ced-10. Animals containing only any of the mutations of pdr-1 presented here showed the normal U-shaped gonadal arms. However, mutations of pdr-1 decreased the percentage of gonadal morphology defects in the two ced-10 alleles tested (Figure 4). In the context of DTC, the effect exerted by both alleles of pdr-1 on the most severe mutation ced-10(n3246) robustly confirms the genetic role of the modulation of the DTC migration phenotype by pdr-1.
+
+[RESULTS]
+The amount of CED-10 is increased in the absence of PDR-1
+
+[RESULTS]
+The results presented above strongly suggest PDR-1 as a negative modulator of the engulfment.
+
+[RESULTS]
+Both ced-10 alleles analyzed still maintain some remaining activity. An increase in the pool of CED-10 active protein will also accelerate the engulfment machinery, resulting in less cell corpses in L1 animals. The decrease in the cell corpses observed in ced-10;pdr-1 double mutants might be the consequence of CED-10 accumulation because of PDR-1 miss function. This hypothesis was analyzed biochemically by immunoblot. The genetic strain ced-10(n3417);CED-10::GFP (described in the Supplementary Methodology section) was crossed with both pdr-1 mutants used in the engulfment assays. Worm lysates were prepared as described previously, and the amount of GFP was detected by chemiluminiscence. A band of 46 kDa was observed in all lanes, corresponding to CED-10::GFP (Figure 5a). CED-10::GFP was increased in the worms containing both alleles of pdr-1 (Figure 5a, second and third lane of the western blot analysis). The 25 kDa band observed in all samples corresponds to the molecular weight of the GFP protein.
+
+[RESULTS]
+These results strongly show a direct contribution of PDR-1/Parkin to the modulation of the CED-10/Rac1 turnover. Moreover, the increased accumulation of CED-10 induced by the strong loss of function allele lg103 clearly indicates that the elimination of PDR-1 E3 ubiquitin ligase activity (the deletion removes the UBL) effectively increased the amount of CED-10.
+
+[RESULTS]
+Similar results were obtained when the amount of CED-10::GFP was analyzed from confocal images and quantified (Figures 5b–e and Supplementary Figure S4). The lack of pdr-1 did not affect the subcellular expression of CED-10::GFP (Supplementary Figures S3 and S4). Total fluorescence was significantly increased in the worms containing the allele pdr-1(lg103), in comparison with the strain ced-10(n3417);CED-10::GFP, thus corroborating the results obtained by western blot analysis. Results were statistically significant only for the lg103 allele of pdr-1 (P<0.01) (Figure 5e and Supplementary Figure S3).
+
+[RESULTS]
+CED-10 is targeted by PDR-1 for proteasomal degradation
+
+[RESULTS]
+We show for the first the interaction between Rac1 and Parkin, the human orthologs of CED-10 and PDR-1, respectively, in aged human brain (Supplementary Figure S1). The genetic interaction between pdr-1 and ced-10 plus the biochemical studies performed in worms led us to test whether the two nematode proteins can also physically interact. The unavailability of specific C. elegans antibodies against PDR-1 and CED-10 for immunoprecipitation and for immunohistochemical approaches hampered analysis of the interaction between the endogenous proteins in the nematode. In consequence, interaction between the nematode proteins was tested in cells. Co-immunoprecipitation experiments were performed in human embryonic kidney 293T (HEK293T) cells transiently transfected with the nematode-tagged proteins FLAG-PDR1 and GST-CED-10. Figure 6a (first panel, lanes 3 and 5, respectively) shows that CED-10 co-precipitate with the two tested forms of PDR-1, the wild-type and the mutant.
+
+[RESULTS]
+As it was previously described for pdr-1 mutants, they retain the capability of interaction with their protein partners, suggesting that the PDR-1-CED-10 interaction was not affected by PDR-1 mutations.
+
+[RESULTS]
+Importantly, overexpressed PDR-1 interacted with endogenous human Rac1, the human ortholog of CED-10 (Figure 6b), suggesting a common mechanism of regulation in metazoan.
+
+[RESULTS]
+As PDR-1-CED-10 interaction was not affected by PDR-1 mutations, we next investigated whether the ubiquitylation capacity of PDR-1 was compromised by PDR-1 mutation. First, it was analyzed whether PDR-1 induced the ubiquitylation of CED-10. To test this, HEK293T cells were transiently transfected with the constructs encoding FLAG-PDR-1 and GST-CED-10 and/or His-ubiquitin, and further treated either with or without the proteasome inhibitor MG-132. Levels of ubiquitylation were determined by pulling down His-ubiquitin with Ni2+-NTA-agarose beads and immunoblotting for GST-CED-10 protein (Figure 6c). Slowly migrating species of CED-10 corresponding to the ubiquitylated forms were detected only in cells treated with MG-132. No CED-10 immunostaining was observed when ubiquitin-K48R was used in pull-down assays, indicating that PDR-1 ubiquitylated CED-10 through K48 ubiquitin linkages (Figure 6c, lanes 4 and 5, respectively). As expected, the E3 ligase-null mutant of PDR-1 (lg103) failed to induce CED-10 ubiquitylation in the presence of MG-132 in comparison with the non-mutated PDR-1 (Figure 6d, lanes 4 and 5, respectively).
+
+[RESULTS]
+The proteasomal machinery regulates the engulfment pathway
+
+[RESULTS]
+The modulation of CED-10 turnover by PDR-1 strongly suggested that the proteasomal machinery was a mechanism underlying the regulation of CED-10 activity during the engulfment. To further corroborate this hypothesis in vivo, ced-10 mutant animals were treated by the proteasomal inhibitor MG-132 and the amount of cell corpses were counted as described in the head of L1 larvae (Figure 7). Indeed, the amount of cell corpses was decreased in ced-10 mutant animals after MG-132 treatment, thus confirming the proteasomal regulation of the CED-10 activity during the engulfment.
+
+[DISCUSS]
+Discussion
+
+[DISCUSS]
+Our findings support that PDR-1 negatively regulates two mechanisms in which CED-10 has a pivotal role: the engulfment of apoptotic cells and the migration of DTCs during gonadogenesis. Ectopic expression experiments indicate that PDR-1 action in engulfing cells is partly dependent on its UBL-binding domain. PDR-1 ubiquitin ligase function is crucial to modulate the CED-10 ubiquitylation and turnover. Consistent with these findings, the general proteasomal inhibition also ameliorates the engulfment phenotype in ced-10 mutants, thus confirming for the first time a proteasomal modulation of the engulfment machinery.
+
+[DISCUSS]
+Proteasomal regulation of CED-10/Rac1 in the engulfment
+
+[DISCUSS]
+Protein degradation represents the most reliable way to dampen the amplitude and duration of signal-transduction pathways. It has been previously shown in vitro that Rac1, after activation, suffers ubiquitylation and proteasomal degradation. Ubiquitin-mediated degradation of Rac1 (and RhoA) is specifically impaired in different immortalized and cancer cell lines, suggesting that several enzymes specifically target Rho protein members to ubiquitin-mediated proteasomal degradation. In fact, it has been recently described that Rac1 activity is regulated by the proteasomal machinery in other scenarios, and, as described in the introduction, the E3 ligases HACE1, c-IAP and XIAP are some examples. Our MG-132 experiments clearly demonstrate that the activity of CED-10 during the engulfment is regulated by the proteasomal machinery as well. Concretely from the proteasomal machinery ligases, PDR-1 interacts with human Rac1and ubiquitylates CED-10. The ameliorated phenotypes of ced-10;pdr-1 mutants might be the consequence of an increased CED-10 stability owing to the lack of degradation by loss-of-function PDR-1. The use of hypomorphic but severe alleles with remaining activity, such as ced-10(n3246), is crucial to investigate activity modulators. Obviously, this aim cannot be achieved by using null alleles such as ced-10(n3417) or ced-10(t1875) in which the whole activity is absent.
+
+[DISCUSS]
+In conclusion, our results add Parkin/PDR-1 to the ligases regulating Rac1/CED10, and propose Parkin/PDR-1 as the one regulating cellular engulfment. Both proteins Parkin/PDR-1 and Rac1/CED10 act in the same cellular compartment, and according to our scenario, PDR-1 miss function would increase CED-10 stability during the development of the worm, thus improving the GTPase activity, and lastly resulting in an increase in the rate of engulfment.
+
+[DISCUSS]
+Although the high degree of homology between PDR-1 and CED-10 and their human counterparts has been well established so far, further work must be performed to extrapolate these results to humans.
+
+[DISCUSS]
+PDR-1/Parkin as a suppressor of the engulfment machinery
+
+[DISCUSS]
+Negative regulators of the engulfment machinery in C. elegans are swan-1, mtm-1, abl-1, pgrn-1, srgp-1 and the recently reported E3 ligase sli-1, in which the E3 ligase activity is dispensable to modulate engulfment, contrary to that detected by pdr-1. Among them, only SRGP-1 (Slit-Robo Gap-1) and PGRN-1 show effects on the kinetics of engulfment as PDR-1 does.
+
+[DISCUSS]
+The multitude of regulatory molecules acting on CED-10 (Rac1) emphasizes the key position of this GTPases in the engulfment. The CED-5–CED-12 complex acting as a GEF (by promoting the active, GTP-bound state) and SRGP-1 acting as a GAP (by promoting the GDP-bound state and inactivation) are the main regulators described so far acting in engulfment machinery. Our results add a further complexity in this process. We propose PDR-1 as the E3 ligase responsible for the maintenance of the right ubiquitylation state, to guarantee the stabilization of CED-10 and its efficient regulation by the corresponding GEFs and GAPs. However, it is likely that additional regulators exist that act at other points within these pathways.
+
+[DISCUSS]
+All living tissues have some mechanism(s) in place to handle corpse clearance, and most cell types posses the ability to phagocyte apoptotic cells, underlining the relevance of this process in metazoan cells. Engulfment of apoptotic debris induces anti-inflammatory responses that result in a quiet death, free from inflammation and cytotoxicity to neighboring cells. In contrast, materials associated with Alzheimer's disease or Parkinson's disease appear to induce a proinflammatory glial response that is neurotoxic (summarized in Sokolowski and Mandell). In this scenario, engulfment might be associated with the clearance of neuronal debris and increased generation of reactive oxygen species as a consequence. Besides, a correct and efficient clearance will avoid an exaggerated immune response after cell death. Further work is required to study which are the consequences of the Rac1/Parkin interaction in human disease and whether this interaction is relevant for the development of the juvenile variant Parkinson's disease, characterized by Parkin mutations. Finally, future therapeutic drugs designed to modulate efficiently the activity of Rac1 might contribute to the amelioration of diseases in which Rac1 activity and cell clearance are clearly involved, such as cancer and autoimmunity.
+
+[METHODS]
+Materials and Methods
+
+[METHODS]
+The complete methodology is extensively described in the Supplementary Methodology section.
+
+[METHODS]
+General methods and strains
+
+[METHODS]
+C. elegans strains were maintained at 20 °C on nematode growth medium plates seeded with Escherichia coli strain OP50 as described previously by Brenner. N2 (Bristol) was used as the wild-type strain. The mutations used in this study are listed by chromosomes as follows: linkage group LGI – ced-1(e1375); LGIII – pdr-1(lg103), pdr-1(tm395); LGIV – ced-3(n717), (n2438), ced-5(n1812), ced-10(n1993), (n3246). Extrachromosomal array – pdr-1(lg103);byEx429[K08E3]sel-12::gfp. Integrated array – ced-10(n3417)::CED-10::GFP (gift from Dr. Erik Lundquist, University of Kansas, Lawrence, KS, USA; strain LE999).
+
+[METHODS]
+Molecular biology
+
+[METHODS]
+Recombinant DNA, polymerase chain reaction and cloning procedures were performed using standard protocols.
+
+[METHODS]
+Quantification of engulfment defects
+
+[METHODS]
+Unengulfed apoptotic cell corpses were visualized directly in the heads of young larvae as refractile discs using Nomarski differential interference contrast (DIC) microscopy (Leica DM 6000 microscope). Statistical analysis was performed using GraphPadPrism Version 4 software (GraphPAd Software, La Jolla, CA, USA). P-values for pairwise comparisons were calculated using the Student's t-test.
+
+[METHODS]
+Quantification of cell-death defects
+
+[METHODS]
+For quantification of cell-death defects in the anterior pharynx, animals in the third larval stage (L3) were anesthetized and viewed with DIC microscopy as described.
+
+[METHODS]
+Rescue experiments
+
+[METHODS]
+Ced-10(n3246);pdr-1(lg103) hermaphrodites were crossed with males of the already generated rescue strain pdr-1(lg103);byEx434[pBY1500], in which pBY1500 contains the complete operon of pdr-1 named K08E3 and sel-12::gfp has been used as a comarker. To facilitate the understanding of the rescue experiments, the cosmid name has been substituted by ‘PDR-1 wild type' and the comarker sel-12::gfp has been omitted. L1 green worms from the F3 generation were scored for cell corpses as described previously.
+
+[METHODS]
+Cell autonomous rescue
+
+[METHODS]
+To address the question of the role of pdr-1 in the engulfing and/or the dying cell, we used two already well-characterized promoters of ced-1 and egl-1, respectively. CED-1 is a cell surface phagocytic receptor that recognizes cell corpses, and EGL-1 localizes specifically in apoptotic cells. The corresponding translational fusions were generated as described previously. Pced-1::gfp and Pegl-1::gfp were kindly provided by Dr. Z Zhou (Baylor College of Medicine, Houston, TX, USA) and Dr. B Conradt (Ludwig-Maximilians-Universität München (LMU), Munich, Germany), respectively.
+
+[METHODS]
+Video recording
+
+[METHODS]
+4D microscopy was carried out using standard live-animal mounting techniques on a Leica DM 6000 microscope fitted with Nomarski optics. The use of Nomarski optics allows identification of key time points during apoptosis without using any dye or fluorescent marker that might alter the process. Embryonic cell death was determined as described.
+
+[METHODS]
+C. elegans western blot analysis
+
+[METHODS]
+To elucidate the dependence on the amount of CED-10 by PDR-1, we took advantage of the strain LE999 in which ced-10(n3417) IV harbors the transgene CED-10::GFP in an array (strain kindly provided by Dr. E Lundquist). Ced-10(n3417) lacks exons 2 and 3 (from 666 bp 3′ of the ced-10 ATG, within intron 2, to 1637 bp 3′ of the ced-10 ATG, within intron 3) of the ced-10 locus, which is predicted to result in the expression of only the first 35 amino acids of CED-10. The pdr-1 mutant strains pdr-1(lg103) and pdr-1(tm395) were crossed individually with the strain LE999. Worm pellets from the corresponding genotypes were processed for western blot analysis as described. The expanded method is detailed in the Supplementary Methodology section.
+
+[METHODS]
+Confocal analysis of the CED-10::GFP reporter
+
+[METHODS]
+In vivo analysis of the CED-10 reporter was investigated by analyzing the strain LE999 described above. To quantify GFP expression, L4 stage animals were mounted on 5%, 20 mM sodium azide agar pads and confocal images were collected from 10–15 animals. We then measured the pixels produced by the fluorescence in the whole body of animals and determined the fluorescence level relative to worm area, using the ImageJ software (http://imagej.nih.gov/ij/plugins/index.html). The final value, by means of internal density, was obtained by subtracting the background of individual images by using the pluggin ‘background subtraction from ROI' included in the software. P-values for pairwise comparisons were calculated using the Student's t-test.
+
+[METHODS]
+Cell culture, transient transfection, immunoprecipitation and immunoblotting
+
+[METHODS]
+HEK293T cells were cultured in 10-cm diameter dishes at 37 °C in Dulbecco's modified Eagle's medium (Sigma, Barcelona, Spain), containing 10% fetal bovine serum and antibiotics. Cells were lysed in ice-cold lysis buffer (50 mM Tris-HCl (pH 7.5), 1 mM EDTA, 150 mM NaCl, 0.5% Nonidet P-40 and protease inhibitor cocktail), centrifuged at 12 000 × g for 15 min at 4 °C and supernatants were then stored at −20 °C until use. Immunoprecipitation experiments were performed as described previously.
+
+[METHODS]
+Ubiquitination in vivo assay
+
+[METHODS]
+The purification of His-ubiquitinated conjugates was performed following the method described by Erazo et al.
+
+[METHODS]
+Proteasome inhibitor treatment
+
+[METHODS]
+To test in vivo whether the CED-10 activity during the engulfment was regulated by the proteasomal machinery, the worms were treated with the commonly used proteasome inhibitor MG-132 (Calbiochem, Barcelona, Spain). The MG-132 experiments were performed as described previously, with some modifications. Briefly, L4 stage larvae of the corresponding genotypes were grown on E. coli (strain OP50)-seeded NGM plates containing fresh MG-132 50 μM with 0.2% DMSO as a solvent control both in the agar media and in the OP50-like bacteria. After 2 days, the mothers were washed off the plates and bleached, and the hatched L1 progeny was incubated in M9+MG-132 50 μM with 0.2% DMSO as a solvent control overnight at 20 °C. To see the difference between MG-132-treated and -non-treated worms, animals were mounted on agar pads and the quantification of the engulfment defects, by means of the amount of cell corpses, was performed as described above. Ced-10(n3246) worms treated with 0.2% DMSO were used as a control, to discard the effects of the solvent per se in the quantification of the cell corpses. P-values for pairwise comparisons were calculated using the Student's t-test.
+
+[METHODS]
+ced
+
+[METHODS]
+cell-death abnormality
+
+[METHODS]
+DTC
+
+[METHODS]
+distal tip cell
+
+[METHODS]
+PD
+
+[METHODS]
+Parkinson's disease
+
+[METHODS]
+UBL
+
+[METHODS]
+ubiquitin-like domain
+
+[METHODS]
+DIC
+
+[METHODS]
+differential interference contrast
+
+[METHODS]
+Supplementary Information accompanies this paper on Cell Death and Disease website (http://www.nature.com/cddis)
+
+[METHODS]
+Edited by D Bano
+
+[METHODS]
+The authors declare no conflict of interest.
+
+[FIG]
+Loss of pdr-1 accelerates the engulfment machinery in ced-10 mutants. (a–e) DIC microscopy images of freshly hatched L1 larvae of the indicated genotypes. Arrowheads indicate persistent cell corpses. Scale bar, 20 and 10 μm as indicated. (d and e) Expression of PDR-1 wild type rescues the ced-10(n3246);pdr-1(lg103) phenotype. Alleles used were as follows: ced-10(n3246), pdr-1(lg103), ced-10(n3246);pdr-1(lg103) and the rescue strain ced-10(n3246);pdr-1(lg103); byEx[PDR-1 wt::sel-12-gfp]
+
+[FIG]
+Loss of pdr-1 increases engulfment kinetics. The first 13 apoptotic cell deaths in the AB lineage were followed by 4D microscopy and the cell corpse persistence was measured. Cells indicated as not engulfed either floated off the tissue into the egg-shell cavity or their lineage could not be followed anymore owing to the beginning of muscle contraction at the 1.5-fold stage (320 min after fertilization or approximately 120 min after the onset of cell death). Analysis was performed in three independent individuals in each genetic background (n=3 × 13 cells). Alleles used were as follows: ced-10(n3246), ced-10(n1993), pdr-1(lg103) and pdr-1(tm395). (a) The name of each analyzed cell was represented by the X axis and statistical analysis was carried out using Wilcoxon's rank-sum test. (b) Each circle represents a single cell and the statistical analysis was carried out using Kolmogorov–Simirnov test (**P<0.01)
+
+[FIG]
+Overexpression of pdr-1 in the engulfing cell reverses the effect of pdr-1 mutations. (a) The rescue of pdr-1::gfp in the engulfing cell (driven by Pced-1) was partially or completely achieved in the double mutant strains ced-10(3246);pdr-1(lg103) and ced-10(n3246);pdr-1(tm395). (b) The rescue of the transgenic strain pdr-1::gfp in the engulfing as well as in the apoptotic cells (driven by Pegl-1) was partially accomplished in the ced-10(n1993);pdr-1(lg103) double mutant. The rescue of pdr-1::gfp in the engulfing cell was also partially achieved in the ced-10(n1993);pdr-1(tm395) double mutant strain. This P-value refers to comparisons between the strains with the wild-type pdr-1 under the two different promoters (Pced-1 or Pegl-1) with the double mutant strains in which pdr-1 decreases the number of cell corpses. All data are means±s.d. (Statistics: paired t-test; two-tailed, unequal variances) (**P<0.01 and *P<0.05). Between 30 and 50 animals were scored per genotype
+
+[FIG]
+Pdr-1 mutation suppresses DTC migration defects in both hypomorphic ced-10 mutants. The gonads of ced-10(n3246) or ced-10(n1993) animals at the fourth larval stage (L4) with or without mutations in pdr-1 were scored for morphology using DIC microscopy (d, left and right, respectively). (a) Representative picture showing the normal U-shaped gonad in wild type, pdr-1 and a percentage of ced-10;pdr-1 animals. (b and c) Representative DIC pictures showing the abnormalities scored and analyzed as in (d). (d and e) Bar graph representing the scoring of DTC abnormalities in the two ced-10 backgrounds, ced-10(n3246) and ced-10(n1993), respectively. More than 50 gonad arms were scored for all genotypes. P-values derived using Fisher's exact test are shown
+
+[FIG]
+Parkin miss function affects the amount of CED-10. (a) The strain ced-10(n3417) harboring the integrated array CED-10::GFP was crossed individually with the pdr-1 mutant strains, and the amount of GFP correlated with the amount of CED-10 detected by immunoblotting. Twenty micrograms of protein was electrophoresed and blotted against GFP (upper panel). The amount of CED-10::GFP was increased in both pdr-1 mutant strains analyzed. Antibody anti-β-actin was used as a loading control (bottom panel). The same results were obtained in three independent experiments. (b–d) Confocal fluorescent micrographs of CED-10 translational GFP reporter expression pattern and quantification of total CED-10::GFP in L4 animals. The most evident fluorescent organs are labeled by white arrows, vulva by light arrow and head by thick arrow. Scale bars in (b–d)=40 μm. (e) Values are means±s.e.m. (n=10–15 worms imaged in three independent experiments). **P<0.01 in the strain containing the allele pdr-1(lg103) compared with the control strain. P-value in the strain containing the allele pdr-1(tm395)=0.78948142
+
+[FIG]
+PDR-1 loss-of-function fails to ubiquitylate CED-10. (a) HEK293T cells were transfected with the indicated expression plasmids, and 500 μg of lysates were used to purify overexpressed FLAG-PDR1 using a FLAG-agarose resin. Immune complexes were immunoblotted for CED-10 and PDR-1 using anti-GST and anti-FLAG antibodies, respectively. Similar results were obtained in three independent experiments. (b) One microgram of HEK293T cells overexpressing FLAG-PDR1 was immunoprecipitated with anti-FLAG-agarose beads. Immune complexes were immunoblotted for human endogenous Rac1 and PDR-1 using anti-Rac1 and anti-FLAG antibodies. (c and d) Cells overexpressing the indicated plasmids were treated with 20 μM MG-132 for 18 h. His-tagged ubiquitin was purified using using Ni2+-NTA-agarose beads and the ubiquitylated forms of CED-10 were visualized by immunoblotting using an anti-GST antibody
+
+[FIG]
+The activity of ced-10 during engulfment is dependent on proteasomal activity. (a–c) DIC microscopy images of synchronized L1 larvae of the indicated genotypes. Arrowheads indicate persistent cell corpses. Scale bar, 20 μm. (a) The proteasomal inhibitor MG-132 is not affecting the number of cell corpses in wild-type animals. (b and c) MG-132 treatment decreased the amount of cell corpses in ced-10(n3246) animals, (c) compared with (b), in which the worms were incubated only with the solvent DMSO 0.2% as a control. All data are means±s.d. (Statistics: paired t-test; two-tailed, unequal variances). Between 15 and 25 animals were scored per genotype. (d) Values are means±s.d. ***P<0.001 in ced-10 mutant animals treated with MG-132 compared with the ced-10 animals incubated only with the DMSO 0.2% as a vehicle for the treatment
+
+[TABLE]
+pdr-1 mutations suppress the engulfment defects of engulfment ced-10 gene mutations
+
+[TABLE]
+Genotype	Number of cell corpses±s.d.	n	P-value	 	N2	0±1	30	—	 	pdr-1(tm395)	0	30	—	 	pdr-1(lg103)	0±1	30	—	 	ced-10(n3246)	21.4±0.6	67	—	 	ced-10(n1993)	15.41±1.054	30	—	 	ced-10(n1993);pdr-1(tm395)	6.1±0.3	48	<0.0001 to ced-10(n1993)	 	ced-10(n1993);pdr-1(lg103)	7.4±0.4	30	<0.0001 to ced-10(n1993)	 	ced-10(n3246);pdr-1(lg103)	8.9±0.3	121	<0.0001 to ced-10(n3246)	 	ced-10(n3246);pdr-1(tm395)	10.5±0.7	35	<0.0001 to ced-10(n3246)	 	pdr-1(lg103);byEx[PDR-1 wild type;sel-12::gfp]	0±1	30	—	 	ced-10(n3246);pdr-1(lg103);byEx[PDR-1 wild type;sel-12::gfp]	19.48±0.5	63	0.0117 to ced-10(n3246)	 	ced-5(n1812)a	25.07±0.8	30	—	 	ced-5(n1812);pdr-1(lg103)	19.05±0.7	31	<0.0001 to ced-10(n3246)	 	ced-1(e1375)b	16.7±0.5	31	—	 	ced-1(e1375);pdr-1(lg103)	9.9±0.6	51	<0.0001 to ced-10(n1993)
+
+[TABLE]
+pdr-1 accelerates the engulfment process. First larval stage (L1) animals were anesthetized and viewed using DIC microscopy. Cell corpses were counted in the head of L1s. The P-value refers to comparisons between the strain with the engulfment mutation alone, ced-10(n3246), ced-10(n1993), ced-5(n1812), ced-1(n1375), and the strains with the engulfment mutation with either the pdr-1(tm395) or pdr-1(lg103) alleles or the rescue strain ced-10(n3246);pdr-1(lg103);byEx[PDR-1 wt::sel-12-gfp]. All data are means±s.d. (statistics: paired t-test; two-tailed, unequal variances)
+
+[TABLE]
+pdr-1 is not involved in the execution of apoptosis
+
+[TABLE]
+Genotype	Extra cells±s.d.	n	P-value	 	N2	0.1±0.2	15	—	 	pdr-1(lg103)	0.1±0.2	15	—	 	ced-3(n717)	8±0.4	15	—	 	ced-3(n717);pdr-1(lg103)	8±0.6	35	0.711 to ced-3(n717)	 	ced-3(n2438)	2.3±0.1	13	—	 	ced-3(n2438);pdr-1(lg103)	1.9±0.2	35	0.463 to ced-3(n2438)
+
+[TABLE]
+pdr-1 does not affect the execution of apoptosis. Third larval stage (L3) animals were anesthetized and viewed using DIC microscopy. The number of extra cell nuclei in the anterior pharynx (pro- and metacorpus) was counted. Alleles used were as follows: ced-3(n717), ced-3(n2438) and pdr-1(lg103). All data are means±s.d. (statistics: paired t-test; two-tailed, unequal variances)
+
+[TABLE]
+ced-10 activity in the engulfment of cell corpses depends on the proteasomal activity
+
+[TABLE]
+Genotype	Treatment	Number of cell corpses±s.d.	n	P-value	 	wild type	MG-132	0	15	—	 	ced-10(n3246)	DMSO	16.2±3.9	20	 	 	ced-10(n3246)	MG-132	5.7±2.3	25	P<0.001
+
+Task reminder (not part of the paper):
+Focus only on these C. elegans genes: pdr-1. Return one object for every listed gene and copy each gene_name exactly.
+Return only a compact JSON array with the seven required properties for each output gene. Include only claims directly supported by this paper's experiments and mapped to the appropriate ontology category; do not turn protein identity or a general description into a GO term or pathway. Keep one relation per gene-term claim, use verbatim evidence, and leave unsupported categories empty.

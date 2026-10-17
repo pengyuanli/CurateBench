@@ -1,0 +1,143 @@
+[
+  {
+    "gene_name": "pdr-1",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "PDR-1 is predicted to be involved in the phagocytosis of apoptotic cell corpses",
+          "evidence_sentences": [
+            "PDR-1 inhibits apoptotic cell engulfment and DTC migration by ubiquitylating CED-10 for degradation."
+          ]
+        },
+        {
+          "statement": "PDR-1 is predicted to be involved in the migration of distal tip cells",
+          "evidence_sentences": [
+            "PDR-1 suppresses the distal tip cell migration defect associated with CED-10."
+          ]
+        },
+        {
+          "statement": "PDR-1 is predicted to be involved in the regulation of the engulfment machinery",
+          "evidence_sentences": [
+            "Our findings support that PDR-1 negatively regulates two mechanisms in which CED-10 has a pivotal role: the engulfment of apoptotic cells and the migration of DTCs during gonadogenesis."
+          ]
+        }
+      ],
+      "molecular_functions": [
+        {
+          "statement": "PDR-1 is predicted to contribute to the modulation of the CED-10/Rac1 turnover",
+          "evidence_sentences": [
+            "The genetic interaction between pdr-1 and ced-10 plus the biochemical studies performed in worms led us to test whether the two nematode proteins can also physically interact."
+          ]
+        },
+        {
+          "statement": "PDR-1 is predicted to contribute to the regulation of the proteasomal machinery",
+          "evidence_sentences": [
+            "The modulation of CED-10 turnover by PDR-1 strongly suggested that the proteasomal machinery was a mechanism underlying the regulation of CED-10 activity during the engulfment."
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "statement": "PDR-1 interacts with Rac1",
+          "evidence_sentences": [
+            "The nematode C. elegans was then used as the model to study the regulation of ced-10 (human Rac1, hRac1) by pdr-1 (hParkin) because of the simplicity of C. elegans as an animal model to study genetic interactions, and because mechanisms controlling the engulfment in C. elegans are conserved in metazoa."
+          ]
+        },
+        {
+          "statement": "PDR-1 interacts with CED-10",
+          "evidence_sentences": [
+            "The genetic interaction between pdr-1 and ced-10 plus the biochemical studies performed in worms led us to test whether the two nematode proteins can also physically interact."
+          ]
+        },
+        {
+          "statement": "PDR-1 interacts with CED-10 in HEK293T cells",
+          "evidence_sentences": [
+            "Co-immunoprecipitation experiments were performed in human embryonic kidney 293T (HEK293T) cells transiently transfected with the nematode-tagged proteins FLAG-PDR1 and GST-CED-10."
+          ]
+        },
+        {
+          "statement": "PDR-1 interacts with human Rac1",
+          "evidence_sentences": [
+            "Overexpressed PDR-1 interacted with endogenous human Rac1, the human ortholog of CED-10 (Figure 6b), suggesting a common mechanism of regulation in metazoan."
+          ]
+        }
+      ],
+      "pathways": [
+        {
+          "statement": "PDR-1 is part of the ubiquitin-proteasome pathway",
+          "evidence_sentences": [
+            "PDR-1, the mammalian homolog of the C. elegans PDR-1, interacts with Rac1 in aged human brain and it is also implicated with actin dynamics and cytoskeletal rearrangements in Parkinsons's disease, suggesting that it might act on engulfment."
+          ]
+        },
+        {
+          "statement": "PDR-1 is part of the CED-10/Rac1 signaling pathway",
+          "evidence_sentences": [
+            "The genetic interaction between pdr-1 and ced-10 plus the biochemical studies performed in worms led us to test whether the two nematode proteins can also physically interact."
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "statement": "PDR-1 ameliorates the engulfment of apoptotic cell corpses",
+          "evidence_sentences": [
+            "Pdr-1 mutations decreased the number of cell corpses of engulfment mutants."
+          ]
+        },
+        {
+          "statement": "PDR-1 ameliorates the distal tip cell migration defect associated with CED-10",
+          "evidence_sentences": [
+            "PDR-1 suppresses the distal tip cell migration defect associated with CED-10."
+          ]
+        },
+        {
+          "statement": "PDR-1 ameliorates the cell corpse persistence in ced-10 mutants",
+          "evidence_sentences": [
+            "The decrease in the cell corpses observed in ced-10;pdr-1 double mutants might be the consequence of CED-10 accumulation because of PDR-1 miss function."
+          ]
+        },
+        {
+          "statement": "PDR-1 ameliorates the cell corpse persistence in ced-10 mutants treated with MG-132",
+          "evidence_sentences": [
+            "Indeed, the amount of cell corpses was decreased in ced-10 mutant animals after MG-132 treatment, thus confirming the proteasomal regulation of the CED-10 activity during the engulfment."
+          ]
+        }
+      ],
+      "gene_expression": [
+        {
+          "statement": "PDR-1 is expressed in the head of L1 larvae",
+          "evidence_sentences": [
+            "The nematode C. elegans was then used as the model to study the regulation of ced-10 (human Rac1, hRac1) by pdr-1 (hParkin) because of the simplicity of C. elegans as an animal model to study genetic interactions, and because mechanisms controlling the engulfment in C. elegans are conserved in metazoa."
+          ]
+        },
+        {
+          "statement": "PDR-1 is expressed in the engulfing cells",
+          "evidence_sentences": [
+            "Overexpression of PDR-1 controlled by the CED-1 promoter (Pced-1::pdr-1::gfp), which drives gene expression specifically in engulfing cells, fully rescued the reduced cell corpses observed in ced-10(n3246);pdr-1(lg103) mutants."
+          ]
+        },
+        {
+          "statement": "PDR-1 is expressed in the dying cells",
+          "evidence_sentences": [
+            "However, the rescue data on the ced-10 weak allele (n1993) were not fully accomplished when pdr-1(lg103) was the allele improving the engulfment (Figure 2b and Supplementary Table S1). As already reported, the use of hypomorphic alleles in the study of epistasis and double mutant analysis is problematic in the nematode. Still, a partial rescue was obtained when this weak allele of ced-10 was in combination with pdr-1(tm395)."
+          ]
+        },
+        {
+          "statement": "PDR-1 is expressed in the gonads",
+          "evidence_sentences": [
+            "The two distal tip cells (DTCs) migrate during development from the center of the animal outward and then back again, meeting approximately in the center of the animal. As they move, the gonads form behind them, resulting in two U-shaped gonads."
+          ]
+        },
+        {
+          "statement": "PDR-1 is expressed in the apoptotic cells",
+          "evidence_sentences": [
+            "However, the rescue data on the ced-10 weak allele (n1993) were not fully accomplished when pdr-1(lg103) was the allele improving the engulfment (Figure 2b and Supplementary Table S1). As already reported, the use of hypomorphic alleles in the study of epistasis and double mutant analysis is problematic in the nematode. Still, a partial rescue was obtained when this weak allele of ced-10 was in combination with pdr-1(tm395)."
+          ]
+        },
+        {
+          "statement": "PDR-1 is expressed in the head",
+          "evidence_sentences": [
+            "The rescue of the transgenic strain pdr-1::gfp in the engulfing as well as in the apoptotic cells (driven by Pegl-1) was partially accomplished in the ced-10(n1993);pdr-1(lg103) double mutant."
+          ]
+        }
+      ],

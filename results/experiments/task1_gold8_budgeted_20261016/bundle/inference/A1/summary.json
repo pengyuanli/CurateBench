@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261017_qwen35_gold8_a1_v12",
+  "timestamp": "2026-10-17T00:40:40.126776+00:00",
+  "model": "Qwen/Qwen3.5-2B",
+  "model_key": "Qwen/Qwen3.5-2B",
+  "requested_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "resolved_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "model_kind": "multimodal",
+  "device": "mps",
+  "dtype": "torch.float16",
+  "prompt_version": "task1-contract-v1.2",
+  "prompt_contract_sha256": "d7393532ca7e32414b1163b79d32321deb5144260e55029972e8c5242f962abb",
+  "dataset": "data/samples/task1_gold8_budgeted_20261016.jsonl",
+  "selection": "data/selection/task1_gold8_budgeted_20261016.json",
+  "test": "A",
+  "section_mode": "full",
+  "requested": 8,
+  "generated": 8,
+  "valid": 1,
+  "invalid": 7,
+  "skipped": 0,
+  "failed": 0,
+  "unrecorded": 0,
+  "status_counts": {
+    "invalid": 7,
+    "valid": 1
+  },
+  "validation_aggregate": {
+    "records": 8,
+    "check_pass_counts": {
+      "json_valid": 3,
+      "schema_valid": 3,
+      "statement_templates_valid": 1,
+      "target_genes_valid": 3,
+      "verbatim_evidence_valid": 2
+    },
+    "fact_count": 13,
+    "evidence_count": 13,
+    "exact_evidence_count": 10,
+    "exact_evidence_rate": 0.7692
+  },
+  "this_invocation": {
+    "generated": 8,
+    "valid": 1,
+    "invalid": 7,
+    "skipped": 0,
+    "failed": 0
+  },
+  "run_dir": "outputs/inference/Qwen_Qwen3.5-2B/runs/20261017_qwen35_gold8_a1_v12"
+}

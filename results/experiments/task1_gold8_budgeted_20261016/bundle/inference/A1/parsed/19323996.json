@@ -1,0 +1,30 @@
+{
+  "Qwen/Qwen3.5-2B": [
+    {
+      "gene_name": "gcy-31",
+      "species": "Caenorhabditis elegans",
+      "properties": {
+        "biological_processes": [],
+        "molecular_functions": [],
+        "interactions": [],
+        "pathways": [],
+        "modifiers": [],
+        "gene_expression": [],
+        "relevance_to_disease": []
+      }
+    },
+    {
+      "gene_name": "gcy-35",
+      "species": "Caenorhabditis elegans",
+      "properties": {
+        "biological_processes": [],
+        "molecular_functions": [],
+        "interactions": [],
+        "pathways": [],
+        "modifiers": [],
+        "gene_expression": [],
+        "relevance_to_disease": []
+      }
+    }
+  ]
+}

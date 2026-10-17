@@ -1,0 +1,104 @@
+{
+  "Qwen/Qwen3.5-2B": [
+    {
+      "gene_name": "lipl-4",
+      "species": "Caenorhabditis elegans",
+      "properties": {
+        "biological_processes": [
+          {
+            "statement": "lipl-4 is predicted to be involved in the lipid metabolic process",
+            "evidence_sentences": [
+              "The predicted triglyceride lipase LIPL-4/K04A8.5 was recently shown to be upregulated in germline-less C. elegans in a daf-16-dependent mechanism, and we therefore asked if TOR could modulate lipl-4 gene expression in C. elegans."
+            ]
+          }
+        ],
+        "molecular_functions": [
+          {
+            "statement": "lipl-4 is predicted to enable the lipase activity",
+            "evidence_sentences": [
+              "Lipase activity was significantly increased in adult glp-1(e2141) mutants compared to wild-type animals (Fig. 4A), consistent with the increased expression of lipl-4 in glp-1 animals."
+            ]
+          }
+        ],
+        "interactions": [
+          {
+            "statement": "lipl-4 interacts with autophagy",
+            "evidence_sentences": [
+              "Since inhibition of both lipl-4 and of autophagy genes reduced the lifespan of glp-1 animals, we next considered that autophagy and LIPL-4 might converge to modulate longevity."
+            ]
+          }
+        ],
+        "pathways": [
+          {
+            "statement": "lipl-4 is predicted to be part of the autophagy pathway",
+            "evidence_sentences": [
+              "Since inhibition of both lipl-4 and of autophagy genes reduced the lifespan of glp-1 animals, we next considered that autophagy and LIPL-4 might converge to modulate longevity."
+            ]
+          }
+        ],
+        "modifiers": [],
+        "gene_expression": [
+          {
+            "statement": "lipl-4 is predicted to be expressed in the intestine",
+            "evidence_sentences": [
+              "lipl-4 is primarily expressed in autophagy-positive tissues and is required for autophagy induction."
+            ]
+          }
+        ],
+        "relevance_to_disease": []
+      }
+    },
+    {
+      "gene_name": "pha-4",
+      "species": "Caenorhabditis elegans",
+      "properties": {
+        "biological_processes": [
+          {
+            "statement": "PHA-4 is required for the induction of autophagy genes in germline-deficient animals.",
+            "evidence_sentences": [
+              "Importantly, pha-4 RNAi significantly decreased the number of LGG-1-positive foci in seam cells of glp-1 animals expressing GFP::LGG-1."
+            ]
+          },
+          {
+            "statement": "PHA-4 is required for the induction of autophagy in germline-less animals.",
+            "evidence_sentences": [
+              "Notably, a similar induction in GFP::LGG-1 positive foci was observed in glp-1 animals lacking the FOXO transcription factor DAF-16 (Fig. S2C). Collectively, these observations indicate that autophagy is induced in germline-less mutants, in a daf-16 independent fashion."
+            ]
+          },
+          {
+            "statement": "PHA-4 is required for the increase in autophagy observed in long-lived, dietary-restricted eat-2 mutants.",
+            "evidence_sentences": [
+              "Moreover, PHA-4 was recently shown to bind to the promoters of multiple autophagy genes, including unc-51, bec-1, and lgg-1 during development (see also Supplemental Information). Moreover, PHA-4 is required for the increase in autophagy observed in long-lived, dietary-restricted eat-2 mutants."
+            ]
+          }
+        ],
+        "molecular_functions": [],
+        "interactions": [],
+        "pathways": [],
+        "modifiers": [],
+        "gene_expression": [
+          {
+            "statement": "pha-4 mRNA levels were significantly increased in glp-1(e2141) mutants compared to wild-type animals.",
+            "evidence_sentences": [
+              "As observed for autophagy genes, we found that pha-4 mRNA levels were significantly increased in glp-1(e2141) mutants compared to wild-type animals (Fig. 1E), and this was countered by feeding adult glp-1(e2141) animals with bacteria expressing double-stranded RNA (dsRNA) for pha-4 (Fig. 1E)."
+            ]
+          },
+          {
+            "statement": "pha-4 RNAi similarly decreased pha-4 mRNA levels but only had a modest effect on autophagy gene expression.",
+            "evidence_sentences": [
+              "In wild-type animals, pha-4 RNAi similarly decreased pha-4 mRNA levels but only had a modest effect on autophagy gene expression (Fig. S2F)."
+            ]
+          }
+        ],
+        "relevance_to_disease": [
+          {
+            "statement": "pha-4 is required for glp-1 mutants to live long.",
+            "evidence_sentences": [
+              "To explore further the role of PHA-4 in germline-less animals, we next determined its contribution to lifespan extension in glp-1 animals. Knockdown of pha-4 in adult glp-1(e2141) mutants significantly decreased their mean lifespan, but only modestly affected the mean lifespan of wild-type animals (Fig. 2A and Table S1), as reported previously."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

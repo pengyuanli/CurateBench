@@ -1,5 +1,10 @@
 # Qwen3.5-2B Evaluation Prototype
 
+This report preserves the evaluation performed on 2026-10-15. Its compact
+metrics are versioned in [the accompanying CSV](2026-10-15_qwen35-2b_evaluation.csv).
+Detailed inference and evaluation artifacts are local-only under `outputs/`
+and are excluded from Git.
+
 **Date:** 2026-10-15  
 **Source run:** `20260930T155658830111Z_qwen35-v1.1-gold468-mps`  
 **Evaluation stage:** deterministic pre-judge prototype  
@@ -114,9 +119,9 @@ for an independent stronger judge and a manually audited calibration sample.
 
 ```bash
 .venv/bin/python curatebench_evaluation.py tracked \
-  --run-dir local_outputs/Qwen_Qwen3.5-2B/runs/20260930T155658830111Z_qwen35-v1.1-gold468-mps \
-  --ground-truth prepared_data/papers.jsonl \
-  --output-dir evaluation_outputs/qwen35_2b_pilot_20260930
+  --run-dir outputs/inference/Qwen_Qwen3.5-2B/runs/20260930T155658830111Z_qwen35-v1.1-gold468-mps \
+  --ground-truth data/prepared/papers.jsonl \
+  --output-dir outputs/evaluation/qwen35_2b_pilot_20260930
 ```
 
 The local output directory contains:
@@ -133,7 +138,7 @@ judge_prompt_bundle.jsonl
 evaluation_state.json
 ```
 
-## Questions for the next meeting
+## Evaluation policy questions recorded at this stage
 
 1. Which model and version should serve as the LLM judge?
 2. Should judge equivalence accept ontology ancestors/descendants, or only true

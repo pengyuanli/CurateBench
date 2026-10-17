@@ -1,46 +1,68 @@
 # Results
 
-This directory contains small, versioned summaries and reference values. Raw
-per-paper model responses and generated evaluation tables remain in the ignored
-output directories because a complete benchmark run can be large.
+This directory versions experiment reports, score tables, and selected
+audit-ready artifacts. Full generated runs remain local under ignored
+`outputs/`, but the [eight-paper pilot bundle](experiments/task1_gold8_budgeted_20261016/bundle/bundle_manifest.json)
+and [two-paper pilot bundle](experiments/task1_two_paper_pilot_20261016/bundle/bundle_manifest.json)
+include exact prompts, raw and parsed responses, per-paper scores, and
+review decisions for their fixed samples. Historical links marked “local only”
+still require the corresponding local artifacts.
 
-## Current files
+## Reference values
 
-- `meeting_brief_20261015.md`: the single-page meeting entry point, with the
-  current result, judge readiness, experiment tracks, and demo order.
-- `professor_baselines.csv`: exploratory GPT results transcribed from the
-  project slides and labelled with their source.
-- `qwen35_2b_pilot_20260930.md`: meeting-ready report for the interrupted
-  67-paper Qwen3.5-2B Task 1 pilot, including failure analysis and proposed
-  controlled follow-up experiments.
-- `qwen35_2b_evaluation_prototype_20261015.md`: deterministic Task 1 metrics,
-  evidence diagnostics, slide-aligned judge schema, and outstanding evaluation
-  decisions for the same pilot.
-- `qwen35_2b_evaluation_summary_20261015.csv`: compact, versioned pre-judge
-  metrics generated from that evaluation prototype.
+[`baselines/slide-reference.csv`](baselines/slide-reference.csv) preserves
+exploratory GPT examples transcribed from the project slides. These are
+reference examples, not scores on the same Qwen pilot subset.
 
-## Evaluation outputs
+## Recorded experiments
 
-The current tracked CLI (`python curatebench_evaluation.py tracked ...`)
-produces:
+The [budgeted eight-paper Gold A1/A2/B pilot](experiments/task1_gold8_budgeted_20261016/README.md)
+has a frozen sample, all 33 model calls, exact scoring, complete recorded
+Codex-assisted semantic review, and a shareable artifact bundle. It is **not**
+a 468-paper benchmark result.
+
+| Experiment | Report | Compact metrics |
+|---|---|---|
+| 2026-10-16 eight-paper Gold A1/A2/B Task 1 pilot with Codex-assisted semantic review | [Report and reproducibility guide](experiments/task1_gold8_budgeted_20261016/README.md) | [Exact](experiments/task1_gold8_budgeted_20261016/bundle/comparison/exact/report.md) · [Reviewed](experiments/task1_gold8_budgeted_20261016/bundle/comparison/report.md) |
+| 2026-10-16 two-paper A1/A2/B Task 1 pilot with Codex-assisted semantic review | [Report and reproducibility guide](experiments/task1_two_paper_pilot_20261016/README.md) | [Exact](experiments/task1_two_paper_pilot_20261016/bundle/comparison/exact/report.md) · [Reviewed](experiments/task1_two_paper_pilot_20261016/bundle/comparison/report.md) |
+| 2026-09-30 Qwen3.5-2B targeted pilot, 67 attempted papers | [Inference and failure analysis](experiments/2026-09-30_qwen35-2b_pilot.md) | See evaluation below |
+| 2026-10-15 deterministic evaluation of that pilot | [Evaluation report](experiments/2026-10-15_qwen35-2b_evaluation.md) | [CSV](experiments/2026-10-15_qwen35-2b_evaluation.csv) |
+| 2026-10-15 A1/A2 decomposition prototype, PMID 12847081 | [Controlled comparison](experiments/2026-10-15_qwen35-2b_a1-vs-a2_pmid12847081.md) | [CSV](experiments/2026-10-15_qwen35-2b_a1-vs-a2_pmid12847081.csv) |
+| 2026-10-16 Task 1 pipeline audit and Qwen prompt/decoding diagnostics | [Audit and pilot notes](experiments/2026-10-16_qwen35_task1_audit.md) | [CSV](experiments/2026-10-16_qwen35_task1_audit.csv) |
+
+The earlier pilots report deterministic pre-judge scores. The eight- and
+two-paper pilots additionally report separately recorded, complete
+Codex-assisted review; neither is an independent API judge or a full-benchmark
+result. The older
+three-request Qwen self-judge smoke test validated execution only. A1/A2
+compares multi-gene and per-gene targeted extraction; B adds blind gene
+discovery on the same papers. Track definitions and fair denominators are in
+[`docs/EXPERIMENT_TRACKS.md`](../docs/EXPERIMENT_TRACKS.md).
+
+## Generated evaluation artifacts
+
+`python curatebench_evaluation.py tracked ...` writes to
+`outputs/evaluation/<evaluation-id>/`:
 
 ```text
-evaluation_outputs/
-├── fact_level.csv
-├── evidence_level.csv
-├── model_summary.csv
-├── judge_requests.jsonl
-├── judge_prompt_bundle.jsonl
-└── evaluation_state.json
+fact_level.csv             # Prediction/ground-truth matching
+evidence_level.csv         # Evidence-location diagnostics
+model_summary.csv          # Aggregated deterministic scores
+run_quality.csv            # Format validity, token limits, cost
+summary.json
+evaluation_manifest.json
+judge_requests.jsonl
+judge_prompt_bundle.jsonl
+evaluation_state.json
 ```
 
-`python -m curatebench.judge_runner ...` records raw judge responses, validated
-decisions, failures, usage, and provenance. Then
-`python curatebench_evaluation.py apply-judge ...` writes judge-adjusted
-summaries without rerunning model inference. The older step-3 notebook remains
-a reference interface for legacy output folders; the CLI is authoritative for
-provenance-tracked runs.
+`python -m curatebench.judge_runner ...` saves judge responses, validated
+decisions, failures, usage, and provenance. Recorded external review can use
+the same decision schema. `python curatebench_evaluation.py apply-judge ...`
+then writes judge-adjusted scores without rerunning extraction.
 
-Every reported benchmark should record the model identifier/version, prompt,
-decoding settings, evaluated PMID list, raw responses, judge model/version, and
-evaluation date.
+Use [`notebooks/03_evaluate.ipynb`](../notebooks/03_evaluate.ipynb) to inspect
+evaluation and [`notebooks/04_compare.ipynb`](../notebooks/04_compare.ipynb)
+to display the A1/A2 or A1/A2/B comparison. Preserve model/version, prompt,
+decoding settings, PMID selection, source run, evaluation policy, judge identity,
+and run date with every reported result.

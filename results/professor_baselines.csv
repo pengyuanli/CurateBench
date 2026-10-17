@@ -1,5 +1,0 @@
-model,source,pmid,total_facts,avg_best_faithfulness,facts_with_any_experimental_evidence_rate,facts_with_any_hallucinated_evidence_rate,notes
-GPT-o1,Professor-provided slides,18316409,11,,,,Task 1 fact-count example
-GPT-5,Professor-provided slides,18316409,19,7.857,1.000,0.143,Task 1 count and Task 2 judge example
-GPT-4o,Professor-provided slides,18316409,8,8.071,0.929,0.286,Task 1 count and Task 2 judge example
-

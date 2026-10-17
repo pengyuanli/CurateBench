@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.1",
+  "generated_at": "2026-10-17T00:03:46.033778+00:00",
+  "evaluator": "curatebench_evaluation.evaluate_tracked_run",
+  "source": {
+    "run_dir": "outputs/inference/Qwen_Qwen3.5-2B/runs/20261017T000001242198Z_task1-b-two-paper-pilot",
+    "run_id": "20261017T000001242198Z_task1-b-two-paper-pilot",
+    "run_manifest": "outputs/inference/Qwen_Qwen3.5-2B/runs/20261017T000001242198Z_task1-b-two-paper-pilot/manifest.json",
+    "run_manifest_sha256": "9656d49121e962effd40d0d632ec71cf6e800bb085a01e3622112b844d0b9689",
+    "ground_truth": "data/samples/task1_pilot_2papers_20261016.jsonl",
+    "ground_truth_sha256": "676a323ecca6b2596de46b5b2bbcb4cb38ead952f65ae7196b0ffdcccd87b357"
+  },
+  "counts": {
+    "fact_rows": 32,
+    "evidence_rows": 8,
+    "run_rows": 2,
+    "judge_requests": 13
+  },
+  "outputs": {
+    "fact_level": "fact_level.csv",
+    "evidence_level": "evidence_level.csv",
+    "model_summary": "model_summary.csv",
+    "run_quality": "run_quality.csv",
+    "summary": "summary.json",
+    "evaluation_manifest": "evaluation_manifest.json",
+    "judge_requests": "judge_requests.jsonl",
+    "judge_prompt_bundle": "judge_prompt_bundle.jsonl",
+    "evaluation_state": "evaluation_state.json"
+  },
+  "external_judge_called": false
+}

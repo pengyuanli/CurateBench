@@ -1,0 +1,79 @@
+{
+  "Qwen/Qwen3.5-2B": [
+    {
+      "gene_name": "nphp-1",
+      "species": "Caenorhabditis elegans",
+      "properties": {
+        "biological_processes": [
+          {
+            "statement": "nphp-1 is predicted to be involved in the regulation of ciliary length and morphology",
+            "evidence_sentences": [
+              "In nphp-1 mutants, CEM cilia are stunted or misshaped (Figs. 2 f and S1 b; and Video 2). Stunted CEM cilia were posteriorly misplaced or did not reach the cuticle; misshapen CEM axonemes were morphologically variable, ranging from gentle curls forming fishhooks to extreme loops and inward bends."
+            ]
+          },
+          {
+            "statement": "nphp-1 is predicted to be involved in the regulation of ciliary ultrastructure",
+            "evidence_sentences": [
+              "nphp-1 and nphp-4 are important modulators of ciliary ultrastructure, with defects resulting in a broad phenotypic spectrum."
+            ]
+          },
+          {
+            "statement": "nphp-1 is predicted to be involved in the regulation of IFT component localization",
+            "evidence_sentences": [
+              "In the nphp-1 mutant, all IFT components localized similarly to the wild type (Fig. 5)."
+            ]
+          },
+          {
+            "statement": "nphp-1 is predicted to be involved in the regulation of IFT velocity distributions",
+            "evidence_sentences": [
+              "We measured IFT rates of kinesin-II, OSM-3, representative IFT-A (CHE-11) and IFT-B polypeptides (OSM-5 and OSM-6), BBS-7, and DYF-1 (Table I). KAP-1 velocities were indistinguishable between the wild type and nphp mutants."
+            ]
+          },
+          {
+            "statement": "nphp-1 is predicted to be involved in the regulation of BBS protein localization",
+            "evidence_sentences": [
+              "In wild-type and nphp-1 animals, BBS-7∷GFP and BBS-8∷GFP localize to the TZ and along the middle and distal segments of the cilium (Fig. 5, e1, e2, f1, and f2)."
+            ]
+          },
+          {
+            "statement": "nphp-1 is predicted to be involved in the regulation of OSM-3 localization",
+            "evidence_sentences": [
+              "In wild-type and nphp-1 animals, OSM-3∷GFP localizes to both the middle and distal segments (Fig. 5, i1 and i2)."
+            ]
+          },
+          {
+            "statement": "nphp-1 is predicted to be involved in the regulation of BBS-7 localization",
+            "evidence_sentences": [
+              "In wild-type and nphp-1 animals, BBS-7∷GFP and BBS-8∷GFP localize to the TZ and along the middle and distal segments of the cilium (Fig. 5, e1, e2, f1, and f2)."
+            ]
+          }
+        ],
+        "molecular_functions": [],
+        "interactions": [],
+        "pathways": [],
+        "modifiers": [],
+        "gene_expression": [
+          {
+            "statement": "nphp-1 is expressed in the ciliated sensory nervous system",
+            "evidence_sentences": [
+              "C. elegans nphp-1 and nphp-4 orthologues are expressed in the ciliated sensory nervous system and are coexpressed with the C. elegans autosomal dominant PKD genes lov-1/PKD1 and pkd-2."
+            ]
+          },
+          {
+            "statement": "nphp-1 is located in the ciliary TZ",
+            "evidence_sentences": [
+              "GFP-tagged NPHP-1 and NPHP-4 proteins localize to the ciliary TZ, with NPHP-1 requiring the presence of NPHP-4 for TZ localization."
+            ]
+          },
+          {
+            "statement": "nphp-1 is predicted to be located in the ciliary TZ",
+            "evidence_sentences": [
+              "NPHP-1 and NPHP-4 localize to the ciliary TZ in the CEM, RnB, and HOB male-specific neurons (Fig. 1) similar to nephrocystin TZ localization in amphid and phasmid neurons."
+            ]
+          }
+        ],
+        "relevance_to_disease": []
+      }
+    }
+  ]
+}

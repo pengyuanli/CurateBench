@@ -1,0 +1,694 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-10-17T00:06:11.223538+00:00",
+  "score_stage": "judge_adjusted_complete",
+  "common_pmids": [
+    "18316409",
+    "22822152"
+  ],
+  "policy": {
+    "paper_scope": "PMID intersection across all three evaluation states",
+    "a1_a2_comparison": "target-gene GT recall; all scored out-of-target predictions count as FP",
+    "a1_b_comparison": "native all-ground-truth gene scope on identical PMIDs; operational policies have different extraction instructions",
+    "invalid_output": "keep all attempted common papers; evaluate parsed content or retain GT as FN",
+    "categories": "five scored categories; interactions/pathways/modifiers excluded",
+    "gene_discovery": "distinct normalized prepared facts[].gene_name per PMID versus distinct parsed response gene_name; unavailable parse is zero predictions"
+  },
+  "inputs": {
+    "A1": {
+      "evaluation_state": "outputs/evaluation/task1_a1_two_paper_pilot_20261016/evaluation_state.json",
+      "judged_directory": "outputs/evaluation/task1_a1_two_paper_pilot_20261016/judged"
+    },
+    "A2": {
+      "evaluation_state": "outputs/evaluation/task1_a2_two_paper_pilot_20261016/evaluation_state.json",
+      "judged_directory": "outputs/evaluation/task1_a2_two_paper_pilot_20261016/judged"
+    },
+    "B": {
+      "evaluation_state": "outputs/evaluation/task1_b_two_paper_pilot_20261016/evaluation_state.json",
+      "judged_directory": "outputs/evaluation/task1_b_two_paper_pilot_20261016/judged"
+    },
+    "prepared_papers": "data/samples/task1_pilot_2papers_20261016.jsonl"
+  },
+  "protocols": {
+    "A1": {
+      "manifest_file": "outputs/inference/Qwen_Qwen3.5-2B/runs/20261016T234338364512Z_task1-a1-two-paper-pilot/manifest.json",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "prompt_version": "task1-contract-v1.2",
+      "prompt_contract_sha256": "d7393532ca7e32414b1163b79d32321deb5144260e55029972e8c5242f962abb",
+      "generation": {
+        "max_input_tokens": 50000,
+        "max_new_tokens": 2048,
+        "temperature": 0.2,
+        "top_p": 0.8,
+        "top_k": 20,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "seed": 42,
+        "qwen_enable_thinking": false
+      },
+      "dataset_sha256": "1825f99853dd31f9faf8d1e7ad147ec805bfe8f6e9dbd4ffbd30fc00bac1ec61",
+      "section_mode": "full"
+    },
+    "A2": {
+      "manifest_file": "outputs/inference/Qwen_Qwen3.5-2B/runs/20261016T235018454008Z_task1-a2-two-paper-pilot/manifest.json",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "prompt_version": "task1-contract-v1.2",
+      "prompt_contract_sha256": "d7393532ca7e32414b1163b79d32321deb5144260e55029972e8c5242f962abb",
+      "generation": {
+        "max_input_tokens": 50000,
+        "max_new_tokens": 2048,
+        "temperature": 0.2,
+        "top_p": 0.8,
+        "top_k": 20,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "seed": 42,
+        "qwen_enable_thinking": false
+      },
+      "dataset_sha256": "1825f99853dd31f9faf8d1e7ad147ec805bfe8f6e9dbd4ffbd30fc00bac1ec61",
+      "section_mode": "full"
+    },
+    "B": {
+      "manifest_file": "outputs/inference/Qwen_Qwen3.5-2B/runs/20261017T000001242198Z_task1-b-two-paper-pilot/manifest.json",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "prompt_version": "task1-contract-v1.2",
+      "prompt_contract_sha256": "d7393532ca7e32414b1163b79d32321deb5144260e55029972e8c5242f962abb",
+      "generation": {
+        "max_input_tokens": 50000,
+        "max_new_tokens": 2048,
+        "temperature": 0.2,
+        "top_p": 0.8,
+        "top_k": 20,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "seed": 42,
+        "qwen_enable_thinking": false
+      },
+      "dataset_sha256": "1825f99853dd31f9faf8d1e7ad147ec805bfe8f6e9dbd4ffbd30fc00bac1ec61",
+      "section_mode": "full"
+    }
+  },
+  "tracks": {
+    "A1": {
+      "run_ids": [
+        "20261016T234338364512Z_task1-a1-two-paper-pilot"
+      ],
+      "models": [
+        "Qwen/Qwen3.5-2B"
+      ],
+      "test_labels": [
+        "A"
+      ],
+      "source_paper_count": 2,
+      "common_paper_count": 2,
+      "native_all_ground_truth_scope": {
+        "TP": 0,
+        "FP": 7,
+        "FN": 24,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "run_quality": {
+        "paper_count": 2,
+        "content_evaluable_paper_count": 1,
+        "content_evaluable_paper_rate": 0.5,
+        "strict_valid_paper_count": 0,
+        "strict_valid_paper_rate": 0.0,
+        "json_valid_paper_count": 1,
+        "json_valid_paper_rate": 0.5,
+        "schema_valid_paper_count": 1,
+        "schema_valid_paper_rate": 0.5,
+        "target_genes_valid_paper_count": 1,
+        "target_genes_valid_paper_rate": 0.5,
+        "statement_templates_valid_paper_count": 0,
+        "statement_templates_valid_paper_rate": 0.0,
+        "verbatim_evidence_valid_paper_count": 0,
+        "verbatim_evidence_valid_paper_rate": 0.0,
+        "parse_error_paper_count": 1,
+        "parse_error_paper_rate": 0.5,
+        "hit_output_token_limit_paper_count": 1,
+        "hit_output_token_limit_paper_rate": 0.5,
+        "prompt_truncated_paper_count": 0,
+        "prompt_truncated_paper_rate": 0.0,
+        "input_tokens_available_papers": 2,
+        "total_input_tokens": 24186.0,
+        "mean_input_tokens_per_paper": 12093.0,
+        "output_tokens_available_papers": 2,
+        "total_output_tokens": 2863.0,
+        "mean_output_tokens_per_paper": 1431.5,
+        "elapsed_seconds_available_papers": 2,
+        "total_elapsed_seconds": 210.264,
+        "mean_elapsed_seconds_per_paper": 105.132
+      },
+      "target_gene_scope": {
+        "TP": 0,
+        "FP": 7,
+        "FN": 23,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "target_gene_count": 4,
+      "out_of_target_scored_prediction_count": 0,
+      "judge_score_stage": "judge_adjusted_complete",
+      "reviewed_evidence": {
+        "total_evidence_sentence_count": 7,
+        "reviewed_evidence_sentence_count": 7,
+        "reviewed_prediction_fact_count": 7,
+        "mean_sentence_faithfulness_1_to_10": 5.1429,
+        "mean_best_faithfulness_per_reviewed_fact_1_to_10": 5.1429,
+        "reviewed_fact_any_direct_experimental_rate": 0.4286,
+        "reviewed_fact_any_hallucinated_evidence_rate": 0.0
+      }
+    },
+    "A2": {
+      "run_ids": [
+        "20261016T235018454008Z_task1-a2-two-paper-pilot"
+      ],
+      "models": [
+        "Qwen/Qwen3.5-2B"
+      ],
+      "test_labels": [
+        "A"
+      ],
+      "source_paper_count": 2,
+      "common_paper_count": 2,
+      "native_all_ground_truth_scope": {
+        "TP": 2,
+        "FP": 17,
+        "FN": 22,
+        "precision": 0.1053,
+        "recall": 0.0833,
+        "f1": 0.093
+      },
+      "run_quality": {
+        "paper_count": 2,
+        "content_evaluable_paper_count": 2,
+        "content_evaluable_paper_rate": 1.0,
+        "strict_valid_paper_count": 0,
+        "strict_valid_paper_rate": 0.0,
+        "json_valid_paper_count": 1,
+        "json_valid_paper_rate": 0.5,
+        "schema_valid_paper_count": 1,
+        "schema_valid_paper_rate": 0.5,
+        "target_genes_valid_paper_count": 1,
+        "target_genes_valid_paper_rate": 0.5,
+        "statement_templates_valid_paper_count": 0,
+        "statement_templates_valid_paper_rate": 0.0,
+        "verbatim_evidence_valid_paper_count": 0,
+        "verbatim_evidence_valid_paper_rate": 0.0,
+        "parse_error_paper_count": 1,
+        "parse_error_paper_rate": 0.5,
+        "hit_output_token_limit_paper_count": 1,
+        "hit_output_token_limit_paper_rate": 0.5,
+        "prompt_truncated_paper_count": 0,
+        "prompt_truncated_paper_rate": 0.0,
+        "input_tokens_available_papers": 2,
+        "total_input_tokens": 48332.0,
+        "mean_input_tokens_per_paper": 24166.0,
+        "output_tokens_available_papers": 2,
+        "total_output_tokens": 5306.0,
+        "mean_output_tokens_per_paper": 2653.0,
+        "elapsed_seconds_available_papers": 2,
+        "total_elapsed_seconds": 384.303,
+        "mean_elapsed_seconds_per_paper": 192.1515
+      },
+      "target_gene_scope": {
+        "TP": 2,
+        "FP": 17,
+        "FN": 21,
+        "precision": 0.1053,
+        "recall": 0.087,
+        "f1": 0.0952
+      },
+      "target_gene_count": 4,
+      "out_of_target_scored_prediction_count": 0,
+      "judge_score_stage": "judge_adjusted_complete",
+      "reviewed_evidence": {
+        "total_evidence_sentence_count": 25,
+        "reviewed_evidence_sentence_count": 25,
+        "reviewed_prediction_fact_count": 25,
+        "mean_sentence_faithfulness_1_to_10": 4.0,
+        "mean_best_faithfulness_per_reviewed_fact_1_to_10": 4.0,
+        "reviewed_fact_any_direct_experimental_rate": 0.32,
+        "reviewed_fact_any_hallucinated_evidence_rate": 0.0
+      }
+    },
+    "B": {
+      "run_ids": [
+        "20261017T000001242198Z_task1-b-two-paper-pilot"
+      ],
+      "models": [
+        "Qwen/Qwen3.5-2B"
+      ],
+      "test_labels": [
+        "B"
+      ],
+      "source_paper_count": 2,
+      "common_paper_count": 2,
+      "native_all_ground_truth_scope": {
+        "TP": 1,
+        "FP": 4,
+        "FN": 23,
+        "precision": 0.2,
+        "recall": 0.0417,
+        "f1": 0.069
+      },
+      "run_quality": {
+        "paper_count": 2,
+        "content_evaluable_paper_count": 1,
+        "content_evaluable_paper_rate": 0.5,
+        "strict_valid_paper_count": 0,
+        "strict_valid_paper_rate": 0.0,
+        "json_valid_paper_count": 1,
+        "json_valid_paper_rate": 0.5,
+        "schema_valid_paper_count": 1,
+        "schema_valid_paper_rate": 0.5,
+        "target_genes_valid_paper_count": 1,
+        "target_genes_valid_paper_rate": 0.5,
+        "statement_templates_valid_paper_count": 0,
+        "statement_templates_valid_paper_rate": 0.0,
+        "verbatim_evidence_valid_paper_count": 0,
+        "verbatim_evidence_valid_paper_rate": 0.0,
+        "parse_error_paper_count": 1,
+        "parse_error_paper_rate": 0.5,
+        "hit_output_token_limit_paper_count": 1,
+        "hit_output_token_limit_paper_rate": 0.5,
+        "prompt_truncated_paper_count": 0,
+        "prompt_truncated_paper_rate": 0.0,
+        "input_tokens_available_papers": 2,
+        "total_input_tokens": 24158.0,
+        "mean_input_tokens_per_paper": 12079.0,
+        "output_tokens_available_papers": 2,
+        "total_output_tokens": 2969.0,
+        "mean_output_tokens_per_paper": 1484.5,
+        "elapsed_seconds_available_papers": 2,
+        "total_elapsed_seconds": 212.017,
+        "mean_elapsed_seconds_per_paper": 106.0085
+      },
+      "target_gene_scope": null,
+      "judge_score_stage": "judge_adjusted_complete",
+      "reviewed_evidence": {
+        "total_evidence_sentence_count": 8,
+        "reviewed_evidence_sentence_count": 8,
+        "reviewed_prediction_fact_count": 8,
+        "mean_sentence_faithfulness_1_to_10": 4.75,
+        "mean_best_faithfulness_per_reviewed_fact_1_to_10": 4.75,
+        "reviewed_fact_any_direct_experimental_rate": 0.5,
+        "reviewed_fact_any_hallucinated_evidence_rate": 0.0
+      }
+    }
+  },
+  "gene_discovery": {
+    "A1": {
+      "TP": 2,
+      "FP": 0,
+      "FN": 3,
+      "precision": 1.0,
+      "recall": 0.4,
+      "f1": 0.5714,
+      "paper_count": 2,
+      "curated_gene_count": 5,
+      "discovered_gene_count": 2,
+      "unavailable_parsed_gene_list_paper_count": 1
+    },
+    "A2": {
+      "TP": 3,
+      "FP": 0,
+      "FN": 2,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "paper_count": 2,
+      "curated_gene_count": 5,
+      "discovered_gene_count": 3,
+      "unavailable_parsed_gene_list_paper_count": 0
+    },
+    "B": {
+      "TP": 1,
+      "FP": 0,
+      "FN": 4,
+      "precision": 1.0,
+      "recall": 0.2,
+      "f1": 0.3333,
+      "paper_count": 2,
+      "curated_gene_count": 5,
+      "discovered_gene_count": 1,
+      "unavailable_parsed_gene_list_paper_count": 1
+    }
+  },
+  "category_scores": [
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A1",
+      "scope": "native_all_ground_truth",
+      "category": "biological_processes",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 4,
+      "FN": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A1",
+      "scope": "native_all_ground_truth",
+      "category": "molecular_functions",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 0,
+      "FN": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A1",
+      "scope": "native_all_ground_truth",
+      "category": "cellular_component",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 0,
+      "FN": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A1",
+      "scope": "native_all_ground_truth",
+      "category": "gene_expression",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 3,
+      "FN": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A1",
+      "scope": "native_all_ground_truth",
+      "category": "relevance_to_disease",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 0,
+      "FN": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A1",
+      "scope": "target_gene",
+      "category": "biological_processes",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 4,
+      "FN": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A1",
+      "scope": "target_gene",
+      "category": "molecular_functions",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 0,
+      "FN": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A1",
+      "scope": "target_gene",
+      "category": "cellular_component",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 0,
+      "FN": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A1",
+      "scope": "target_gene",
+      "category": "gene_expression",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 3,
+      "FN": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A1",
+      "scope": "target_gene",
+      "category": "relevance_to_disease",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 0,
+      "FN": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A2",
+      "scope": "native_all_ground_truth",
+      "category": "biological_processes",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 11,
+      "FN": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A2",
+      "scope": "native_all_ground_truth",
+      "category": "molecular_functions",
+      "paper_count": 2,
+      "TP": 1,
+      "FP": 0,
+      "FN": 2,
+      "precision": 1.0,
+      "recall": 0.3333,
+      "f1": 0.5
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A2",
+      "scope": "native_all_ground_truth",
+      "category": "cellular_component",
+      "paper_count": 2,
+      "TP": 1,
+      "FP": 2,
+      "FN": 4,
+      "precision": 0.3333,
+      "recall": 0.2,
+      "f1": 0.25
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A2",
+      "scope": "native_all_ground_truth",
+      "category": "gene_expression",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 3,
+      "FN": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A2",
+      "scope": "native_all_ground_truth",
+      "category": "relevance_to_disease",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 1,
+      "FN": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A2",
+      "scope": "target_gene",
+      "category": "biological_processes",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 11,
+      "FN": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A2",
+      "scope": "target_gene",
+      "category": "molecular_functions",
+      "paper_count": 2,
+      "TP": 1,
+      "FP": 0,
+      "FN": 2,
+      "precision": 1.0,
+      "recall": 0.3333,
+      "f1": 0.5
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A2",
+      "scope": "target_gene",
+      "category": "cellular_component",
+      "paper_count": 2,
+      "TP": 1,
+      "FP": 2,
+      "FN": 4,
+      "precision": 0.3333,
+      "recall": 0.2,
+      "f1": 0.25
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A2",
+      "scope": "target_gene",
+      "category": "gene_expression",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 3,
+      "FN": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "A2",
+      "scope": "target_gene",
+      "category": "relevance_to_disease",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 1,
+      "FN": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "B",
+      "scope": "native_all_ground_truth",
+      "category": "biological_processes",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 2,
+      "FN": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "B",
+      "scope": "native_all_ground_truth",
+      "category": "molecular_functions",
+      "paper_count": 2,
+      "TP": 1,
+      "FP": 0,
+      "FN": 2,
+      "precision": 1.0,
+      "recall": 0.3333,
+      "f1": 0.5
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "B",
+      "scope": "native_all_ground_truth",
+      "category": "cellular_component",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 0,
+      "FN": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "B",
+      "scope": "native_all_ground_truth",
+      "category": "gene_expression",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 1,
+      "FN": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "score_stage": "judge_adjusted_complete",
+      "track": "B",
+      "scope": "native_all_ground_truth",
+      "category": "relevance_to_disease",
+      "paper_count": 2,
+      "TP": 0,
+      "FP": 1,
+      "FN": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  ],
+  "a2_minus_a1_target": {
+    "TP": 2,
+    "FP": 10,
+    "FN": -2,
+    "precision": 0.1053,
+    "recall": 0.087,
+    "f1": 0.0952
+  },
+  "b_minus_a1_native": {
+    "TP": 1,
+    "FP": -3,
+    "FN": -1,
+    "precision": 0.2,
+    "recall": 0.0417,
+    "f1": 0.069
+  },
+  "warnings": [
+    "A1 has strict-invalid output(s); they remain in the score denominator.",
+    "A1 lacks a readable parsed gene list for 1 common paper(s); those contribute no discovered genes.",
+    "A2 has strict-invalid output(s); they remain in the score denominator.",
+    "B has strict-invalid output(s); they remain in the score denominator.",
+    "B lacks a readable parsed gene list for 1 common paper(s); those contribute no discovered genes."
+  ]
+}

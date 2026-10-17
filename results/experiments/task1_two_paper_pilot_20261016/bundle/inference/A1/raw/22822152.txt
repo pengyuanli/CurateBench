@@ -1,0 +1,74 @@
+[
+  {
+    "gene_name": "ctns-1",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "ctns-1 is involved in the lysosomal catabolite export",
+          "evidence_sentences": [
+            "Defective catabolite export from lysosomes results in lysosomal storage diseases in humans."
+          ]
+        },
+        {
+          "statement": "ctns-1 is involved in the lysosomal catabolite export",
+          "evidence_sentences": [
+            "In laat-1 mutant lysosomes, cystine levels were normal but lysine and arginine levels were 16 and 8 times as high as wild type, respectively, suggesting that LAAT-1 exports lysine and arginine from lysosomes."
+          ]
+        }
+      ],
+      "molecular_functions": [],
+      "interactions": [],
+      "pathways": [],
+      "modifiers": [],
+      "gene_expression": [
+        {
+          "statement": "laat-1 is expressed in various cell types in embryos, larvae and adults",
+          "evidence_sentences": [
+            "laat-1 was expressed in various cell types in embryos, larvae and adults (fig. S7)."
+          ]
+        }
+      ],
+      "relevance_to_disease": []
+    }
+  },
+  {
+    "gene_name": "laat-1",
+    "species": "Caenorhabditis elegans",
+    "properties": {
+      "biological_processes": [
+        {
+          "statement": "laat-1 is involved in the lysosomal catabolite export",
+          "evidence_sentences": [
+            "In laat-1 mutant lysosomes, cystine levels were normal but lysine and arginine levels were 16 and 8 times as high as wild type, respectively, suggesting that LAAT-1 exports lysine and arginine from lysosomes."
+          ]
+        },
+        {
+          "statement": "laat-1 is involved in the lysosomal catabolite export",
+          "evidence_sentences": [
+            "Mutations in the cystine transporter gene CTNS cause cystinosis, but other lysosomal amino acid transporters are poorly characterized at the molecular level. Here we identified the C. elegans lysosomal lysine/arginine transporter, LAAT-1."
+          ]
+        }
+      ],
+      "molecular_functions": [],
+      "interactions": [],
+      "pathways": [],
+      "modifiers": [],
+      "gene_expression": [
+        {
+          "statement": "laat-1 was expressed in various cell types in embryos, larvae and adults",
+          "evidence_sentences": [
+            "laat-1 was expressed in various cell types in embryos, larvae and adults (fig. S7)."
+          ]
+        },
+        {
+          "statement": "laat-1 is expressed in various cell types in embryos, larvae and adults",
+          "evidence_sentences": [
+            "GFP or mCHERRY fusion of LAAT-1, which fully rescued qx42 defects (fig. S6, A to E), labeled membranes of NUC-1- or lysotracker-positive structures and overlapped with lysosomal membrane protein CTNS-1, the C. elegans homolog of human cystinosin, indicating that LAAT-1 localizes to lysosomal membranes (Fig. 1, G to H and fig. S7, A to C)."
+          ]
+        }
+      ],
+      "relevance_to_disease": []
+    }
+  }
+]

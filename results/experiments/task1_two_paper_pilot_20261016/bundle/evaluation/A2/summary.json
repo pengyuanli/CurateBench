@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.1",
+  "run_id": "20261016T235018454008Z_task1-a2-two-paper-pilot",
+  "generated_at": "2026-10-16T23:57:11.403810+00:00",
+  "scoring_policy": {
+    "scored_categories": [
+      "biological_processes",
+      "molecular_functions",
+      "cellular_component",
+      "gene_expression",
+      "relevance_to_disease"
+    ],
+    "unscored_categories": [
+      "interactions",
+      "pathways",
+      "modifiers"
+    ],
+    "unscored_category_policy": "retain_predictions_but_do_not_count_as_FP",
+    "invalid_output_policy": "score normalized parsed content when available; otherwise count no predictions and retain all ground-truth facts as FN",
+    "matching": "one-to-one normalized exact term before LLM judge; non-exact same-gene/category candidates are exported for semantic review",
+    "fuzzy_threshold": 0.92,
+    "reported_score_stage": "deterministic_pre_judge",
+    "native_ground_truth_scope": "all prepared GT genes in scored categories",
+    "test_A_target_scope": "prepared target_genes are the recall scope; all scored-category out-of-target predictions count as FP, including native matches; target-scoped scores are deterministic pre-judge and null when target genes are unavailable"
+  },
+  "run_quality": {
+    "source_run_status": "completed",
+    "selected_papers": 2,
+    "attempted_papers": 2,
+    "unattempted_selected_papers": 0,
+    "content_evaluable_papers": 2,
+    "strict_valid_papers": 0,
+    "invalid_papers": 2,
+    "parse_error_papers": 1,
+    "output_limit_papers": 1,
+    "prompt_truncated_papers": 0,
+    "validation_check_pass_counts": {
+      "json_valid": 1,
+      "schema_valid": 1,
+      "target_genes_valid": 1,
+      "statement_templates_valid": 0,
+      "verbatim_evidence_valid": 0
+    }
+  },
+  "task1_model_summary": [
+    {
+      "model": "Qwen/Qwen3.5-2B",
+      "test": "A",
+      "TP": 0,
+      "FP": 19,
+      "FN": 24,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "evidence_count": 25,
+      "evidence_from_paper_rate": 0.84,
+      "experimental_section_rate": 0.28,
+      "background_only_rate": 0.52,
+      "hallucinated_evidence_rate": 0.16,
+      "missing_evidence_fact_count": 0,
+      "evidence_fact_count": 25,
+      "fact_with_any_supplied_evidence_rate": 1.0,
+      "fact_with_any_evidence_from_paper_rate": 0.84,
+      "fact_with_any_experimental_section_evidence_rate": 0.28,
+      "fact_with_any_background_evidence_rate": 0.52,
+      "fact_with_any_hallucinated_evidence_rate": 0.16,
+      "run_id": "20261016T235018454008Z_task1-a2-two-paper-pilot",
+      "attempted_papers": 2,
+      "content_evaluable_papers": 2,
+      "strict_valid_papers": 0,
+      "json_valid_papers": 1,
+      "output_limit_papers": 1,
+      "scored_prediction_count": 19,
+      "unscored_prediction_count": 6,
+      "ground_truth_fact_count": 24,
+      "content_evaluable_TP": 0,
+      "content_evaluable_FP": 19,
+      "content_evaluable_FN": 24,
+      "content_evaluable_precision": 0.0,
+      "content_evaluable_recall": 0.0,
+      "content_evaluable_f1": 0.0,
+      "score_scope": "five Alliance-annotated categories only",
+      "score_stage": "deterministic_pre_judge",
+      "native_ground_truth_scope": "all_prepared_ground_truth_genes",
+      "target_scope_method": "prepared_record_target_genes; out-of-target scored predictions are FP; out-of-target GT is excluded from recall",
+      "target_scoped_score_stage": "deterministic_pre_judge",
+      "target_gene_source_counts": {
+        "title_abstract": 2
+      },
+      "target_scope_status": "scored",
+      "target_scoped_TP": 0,
+      "target_scoped_FP": 19,
+      "target_scoped_FN": 23,
+      "target_scoped_precision": 0.0,
+      "target_scoped_recall": 0.0,
+      "target_scoped_f1": 0.0,
+      "target_scoped_ground_truth_fact_count": 23,
+      "target_scoped_out_of_target_prediction_count": 0,
+      "target_scoped_out_of_target_native_tp_count": 0
+    }
+  ],
+  "judge": {
+    "executed": false,
+    "request_count": 43,
+    "request_counts_by_task": {
+      "task1_fact_equivalence": 18,
+      "task2_evidence_support": 25
+    },
+    "note": "Requests and prompts are exported; no external judge/API was called."
+  }
+}

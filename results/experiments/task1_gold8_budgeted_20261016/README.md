@@ -194,8 +194,19 @@ can be compared with its [parsed JSON](bundle/inference/A1/parsed/21906946.json)
 decisions. The unchanged normalized [paper/ground-truth sample](../../../data/samples/task1_gold8_budgeted_20261016.jsonl)
 is tracked separately from the bundle. Full local `outputs/` trees and model
 weights remain ignored by Git. Paths beginning with `outputs/` inside the
-machine-generated comparison are local run provenance; the GitHub-visible
-copies are under this linked `bundle/` directory.
+machine-generated comparison are local run provenance, not GitHub links. Use
+the GitHub-visible copies below instead:
+
+| Track | Inference record | Evaluation record | Review decisions |
+| --- | --- | --- | --- |
+| A1 | [run manifest](bundle/inference/A1/manifest.json) | [evaluation state](bundle/evaluation/A1/evaluation_state.json) | [decisions](bundle/judged/A1/decisions.jsonl) |
+| A2 | [run manifest](bundle/inference/A2/manifest.json) | [evaluation state](bundle/evaluation/A2/evaluation_state.json) | [decisions](bundle/judged/A2/decisions.jsonl) |
+| B | [run manifest](bundle/inference/B/manifest.json) | [evaluation state](bundle/evaluation/B/evaluation_state.json) | [decisions](bundle/judged/B/decisions.jsonl) |
+
+The [exact per-paper metrics](bundle/comparison/exact/per_paper.csv) and
+[exact machine-readable comparison](bundle/comparison/exact/comparison.json)
+are separate from the [reviewed per-paper metrics](bundle/comparison/per_paper.csv)
+and [reviewed machine-readable comparison](bundle/comparison/comparison.json).
 
 ## Reproduction entry points
 

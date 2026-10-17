@@ -127,6 +127,14 @@ and the complete explanations are in the [A1](a1_codex_review_method.md),
 - [Published bundle](bundle/bundle_manifest.json): file hashes and paths for
   each run's manifest, prompt, raw response, parsed JSON, validation metadata,
   A2 individual calls, evaluation tables, requests, decisions, and comparison.
+- Paths beginning with `outputs/` in the generated comparison reports are
+  local run provenance, not GitHub links. Use the published
+  [A1 evaluation](bundle/evaluation/A1/evaluation_state.json),
+  [A2 evaluation](bundle/evaluation/A2/evaluation_state.json), and
+  [B evaluation](bundle/evaluation/B/evaluation_state.json); the corresponding
+  review files are linked below. The [exact comparison data](bundle/comparison/exact/comparison.json)
+  and [reviewed comparison data](bundle/comparison/comparison.json) are also
+  published.
 - [A1 decisions](a1_codex_review_decisions.jsonl),
   [A2 decisions](a2_codex_review_decisions.jsonl), and
   [B decisions](b_codex_review_decisions.jsonl): one documented judgment per

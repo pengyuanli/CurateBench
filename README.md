@@ -165,7 +165,9 @@ documents 33 Qwen3.5-2B calls on a frozen, purposively selected Gold subset:
 A1 (all supplied genes), A2 (one supplied gene per call), and B (blind). It
 separates exact matching from complete, recorded Codex-assisted semantic
 review, and reports format failures, token caps, time, and gene discovery next
-to Task 1 scores. The [artifact bundle](results/experiments/task1_gold8_budgeted_20261016/bundle/bundle_manifest.json)
+to Task 1 scores. The [exact-match comparison](results/experiments/task1_gold8_budgeted_20261016/bundle/comparison/exact/report.md)
+and [reviewed comparison](results/experiments/task1_gold8_budgeted_20261016/bundle/comparison/report.md)
+are available separately. The [artifact bundle](results/experiments/task1_gold8_budgeted_20261016/bundle/bundle_manifest.json)
 contains the prompts, raw/parsed responses, run manifests, per-paper tables,
 and review decisions. The sample is a reproducibility demonstration, **not**
 a score for all 468 Gold papers. The [runbook](docs/BUDGETED_PILOT.md) shows

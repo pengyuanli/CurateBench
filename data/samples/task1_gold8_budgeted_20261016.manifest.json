@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "dataset": "data/prepared/papers.jsonl",
+    "dataset_sha256": "1825f99853dd31f9faf8d1e7ad147ec805bfe8f6e9dbd4ffbd30fc00bac1ec61",
+    "selection": "data/selection/task1_gold8_budgeted_20261016.json",
+    "selection_sha256": "6723b3c9145937fe897507114d0f8e738553b23424caac41089792b30c959a27"
+  },
+  "output": {
+    "dataset": "data/samples/task1_gold8_budgeted_20261016.jsonl",
+    "dataset_sha256": "508ccda4f43dbeecea057588d920309e3ad026e73398545f7f78ca352a65772e",
+    "record_count": 8
+  },
+  "records": [
+    {
+      "pmid": "18316409",
+      "source_line": 110,
+      "source_file": "18316409.json",
+      "jsonl_line_sha256": "54bbd366a90f36ab36512f906a44d5af92d662a8e160f78bcf17c8a7ebbfa9ed",
+      "jsonl_line_bytes": 66432
+    },
+    {
+      "pmid": "22822152",
+      "source_line": 590,
+      "source_file": "22822152.json",
+      "jsonl_line_sha256": "adcea7147ef4cb79b4f9f1ce83a469c05958c570c16aa391422e0bd99c112a83",
+      "jsonl_line_bytes": 20195
+    },
+    {
+      "pmid": "21906946",
+      "source_line": 483,
+      "source_file": "21906946.json",
+      "jsonl_line_sha256": "6e695d407637444bb76105f4c4d5797eba589126d70d37f6dfe712df9081263f",
+      "jsonl_line_bytes": 43582
+    },
+    {
+      "pmid": "9606208",
+      "source_line": 5,
+      "source_file": "9606208.json",
+      "jsonl_line_sha256": "6e88a3b5f56746057e864ae1077794db67a023dda33c7f86ea4d5c9b2dc90892",
+      "jsonl_line_bytes": 49552
+    },
+    {
+      "pmid": "19323996",
+      "source_line": 202,
+      "source_file": "19323996.json",
+      "jsonl_line_sha256": "fe8041be0df9b9a4442c94e79e17331236b3cbc356eb7ed9733cfaa9bf2202b6",
+      "jsonl_line_bytes": 61793
+    },
+    {
+      "pmid": "19809494",
+      "source_line": 262,
+      "source_file": "19809494.json",
+      "jsonl_line_sha256": "88cc1f2b0de8f924813b8eafa8f6950f14740d684963013f7db0e5a638a0156c",
+      "jsonl_line_bytes": 68513
+    },
+    {
+      "pmid": "21253570",
+      "source_line": 408,
+      "source_file": "21253570.json",
+      "jsonl_line_sha256": "40f72210e110dea67f455073406812a4160492284ec96cf5e1d2f5542ba4de2e",
+      "jsonl_line_bytes": 68435
+    },
+    {
+      "pmid": "24625979",
+      "source_line": 762,
+      "source_file": "24625979.json",
+      "jsonl_line_sha256": "69c67bc796ea0e08741472b04eb430465bec39446d482a8d0ef895a881d0706d",
+      "jsonl_line_bytes": 48101
+    }
+  ]
+}

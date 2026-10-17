@@ -38,7 +38,7 @@ GT_CATEGORY_KEYS = {
 }
 
 # Alliance ground truth currently covers these five Task 1 categories.  The
-# professor's extraction contract also asks for interactions, pathways, and
+# The extraction contract also asks for interactions, pathways, and
 # modifiers, but treating those predictions as false positives would be
 # incorrect because the supplied benchmark has no annotations for them.
 SCORED_TASK1_CATEGORIES = tuple(GT_CATEGORY_KEYS)
@@ -46,7 +46,7 @@ UNSCORED_TASK1_CATEGORIES = tuple(
     category for category in PREDICTED_CATEGORIES
     if category not in SCORED_TASK1_CATEGORIES
 )
-TRACKED_EVALUATION_SCHEMA_VERSION = "1.0"
+TRACKED_EVALUATION_SCHEMA_VERSION = "1.1"
 
 SECTION_EXPERIMENTAL = {"RESULT", "RESULTS", "FIG", "FIGURE", "FIG_CAPTION"}
 SECTION_BACKGROUND = {"INTRO", "INTRODUCTION", "BACKGROUND"}
@@ -116,7 +116,7 @@ def statement_term(statement, category):
 
 
 def predicted_category(source_category, statement):
-    # The professor's prompt combines tissue expression and cellular location.
+    # The extraction prompt combines tissue expression and cellular location.
     if source_category == "gene_expression" and re.search(
         r"\b(?:located in|predicted to be located in)\b", statement, re.I
     ):
@@ -311,7 +311,7 @@ def flatten_prepared_ground_truth(paper_record, pmid):
     """
     facts = paper_record.get("facts")
     if not isinstance(facts, list):
-        # Retain compatibility with the professor's selected-GT JSON format.
+        # Retain compatibility with the legacy selected-GT JSON format.
         return flatten_ground_truth(paper_record, pmid)
 
     rows = []
@@ -715,11 +715,14 @@ def build_judge_prompt(request):
         return (
             "You are evaluating evidence used for a biocuration claim. Judge whether the "
             "evidence directly supports the gene fact and whether it represents experimental "
-            "evidence rather than background. A sentence absent from the supplied paper metadata "
-            "must be marked as hallucinated.\n\n"
+            "evidence rather than background. 'Exact sentence found' is a literal-string "
+            "check, not a semantic-support verdict. Inspect the source paper and nearby context "
+            "when available: a near-verbatim source-grounded quote may violate the output "
+            "contract without fabricating biological content. Mark hallucination true only "
+            "for materially invented or unsupported source content, and explain the distinction.\n\n"
             f"Gene fact: {request['gene_statement']}\n"
             f"Evidence sentence: {request['evidence_sentence']}\n"
-            f"Sentence found in paper: {request['from_paper']}\n"
+            f"Exact sentence found in paper: {request['from_paper']}\n"
             f"Section: {request['section_type']}\n\n"
             "Return JSON only: {\"supports_fact\": \"Yes|Partial/Weak|No\", "
             "\"evidence_class\": \"direct_experimental|background_only|"
@@ -748,7 +751,7 @@ def apply_judge_decisions(
     decisions,
     *,
     requests=None,
-    output_dir="evaluation_outputs/judged",
+    output_dir="outputs/evaluation/judged",
 ):
     """Apply judge JSON records and recompute final metrics.
 
@@ -1036,7 +1039,7 @@ def apply_judge_decisions(
     }
 
 
-def evaluate_runs(run_specs, gt_file, output_dir="evaluation_outputs", fuzzy_threshold=0.92):
+def evaluate_runs(run_specs, gt_file, output_dir="outputs/evaluation", fuzzy_threshold=0.92):
     """Evaluate all available prediction folders and write audit-friendly files."""
     with open(gt_file) as handle:
         all_gt = json.load(handle)
@@ -1119,7 +1122,7 @@ def _write_json(path, payload):
 
 
 def load_prepared_papers(path):
-    """Load either normalized JSONL papers or the professor's GT JSON mapping."""
+    """Load either normalized JSONL papers or the legacy GT JSON mapping."""
     path = Path(path)
     if path.suffix.lower() == ".jsonl":
         records = {}
@@ -1186,6 +1189,66 @@ def _unscored_fact_row(prediction):
             "Retained for audit and evidence evaluation; excluded from Task 1 "
             "precision/recall because the supplied Alliance GT has no category labels."
         ),
+    }
+
+
+def _target_scoped_fact_metrics(fact_rows, target_genes):
+    """Score Test A facts against its supplied gene list without changing native rows.
+
+    All scored-category predictions remain in the precision denominator. An
+    otherwise correct prediction for a gene outside the requested list is a
+    Test A false positive, while GT for that gene is outside its recall scope.
+    """
+    targets = {normalized for gene in target_genes if (normalized := normalize_name(gene))}
+    counts = {"TP": 0, "FP": 0, "FN": 0}
+    out_of_target_predictions = 0
+    out_of_target_native_tp = 0
+    for row in fact_rows:
+        status = row.get("status")
+        if status not in counts:
+            continue
+        in_scope = normalize_name(row.get("gene", "")) in targets
+        if status == "FP":
+            counts["FP"] += 1
+            if not in_scope:
+                out_of_target_predictions += 1
+        elif status == "TP":
+            if in_scope:
+                counts["TP"] += 1
+            else:
+                counts["FP"] += 1
+                out_of_target_predictions += 1
+                out_of_target_native_tp += 1
+        elif in_scope:
+            counts["FN"] += 1
+
+    precision = _safe_div(counts["TP"], counts["TP"] + counts["FP"])
+    recall = _safe_div(counts["TP"], counts["TP"] + counts["FN"])
+    return {
+        **{f"target_scoped_{key}": value for key, value in counts.items()},
+        "target_scoped_precision": round(precision, 4),
+        "target_scoped_recall": round(recall, 4),
+        "target_scoped_f1": round(
+            _safe_div(2 * precision * recall, precision + recall), 4
+        ),
+        "target_scoped_ground_truth_fact_count": counts["TP"] + counts["FN"],
+        "target_scoped_out_of_target_prediction_count": out_of_target_predictions,
+        "target_scoped_out_of_target_native_tp_count": out_of_target_native_tp,
+    }
+
+
+def _unavailable_target_scope(status):
+    return {
+        "target_scope_status": status,
+        **{
+            key: None for key in (
+                "target_scoped_TP", "target_scoped_FP", "target_scoped_FN",
+                "target_scoped_precision", "target_scoped_recall", "target_scoped_f1",
+                "target_scoped_ground_truth_fact_count",
+                "target_scoped_out_of_target_prediction_count",
+                "target_scoped_out_of_target_native_tp_count",
+            )
+        },
     }
 
 
@@ -1284,6 +1347,48 @@ def _tracked_model_summary(fact_rows, evidence_rows, run_rows, run_id):
                 "score_stage": "deterministic_pre_judge",
             }
         )
+        summary["native_ground_truth_scope"] = "all_prepared_ground_truth_genes"
+        summary["target_scope_method"] = (
+            "prepared_record_target_genes; out-of-target scored predictions are FP; "
+            "out-of-target GT is excluded from recall"
+        )
+        summary["target_scoped_score_stage"] = "deterministic_pre_judge"
+        summary["target_gene_source_counts"] = dict(sorted(
+            (source, sum(row["target_gene_source"] == source for row in relevant_runs))
+            for source in {row["target_gene_source"] for row in relevant_runs}
+        ))
+        if summary["test"] != "A":
+            summary.update(_unavailable_target_scope("not_applicable_test_B"))
+        elif any(row["target_scope_status"] != "scored" for row in relevant_runs):
+            summary.update(_unavailable_target_scope("incomplete_target_scope"))
+        else:
+            counts = {
+                key: sum(int(row[f"target_scoped_{key}"]) for row in relevant_runs)
+                for key in ("TP", "FP", "FN")
+            }
+            precision = _safe_div(counts["TP"], counts["TP"] + counts["FP"])
+            recall = _safe_div(counts["TP"], counts["TP"] + counts["FN"])
+            summary.update({
+                "target_scope_status": "scored",
+                **{f"target_scoped_{key}": value for key, value in counts.items()},
+                "target_scoped_precision": round(precision, 4),
+                "target_scoped_recall": round(recall, 4),
+                "target_scoped_f1": round(
+                    _safe_div(2 * precision * recall, precision + recall), 4
+                ),
+                "target_scoped_ground_truth_fact_count": sum(
+                    int(row["target_scoped_ground_truth_fact_count"])
+                    for row in relevant_runs
+                ),
+                "target_scoped_out_of_target_prediction_count": sum(
+                    int(row["target_scoped_out_of_target_prediction_count"])
+                    for row in relevant_runs
+                ),
+                "target_scoped_out_of_target_native_tp_count": sum(
+                    int(row["target_scoped_out_of_target_native_tp_count"])
+                    for row in relevant_runs
+                ),
+            })
     return summaries
 
 
@@ -1315,7 +1420,7 @@ def _run_quality_summary(run_manifest, run_rows):
 
 def evaluate_tracked_run(
     run_dir,
-    gt_file="prepared_data/papers.jsonl",
+    gt_file="data/prepared/papers.jsonl",
     output_dir=None,
     fuzzy_threshold=0.92,
 ):
@@ -1332,7 +1437,7 @@ def evaluate_tracked_run(
         raise FileNotFoundError(f"Tracked run manifest not found: {manifest_path}")
     run_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     run_id = str(run_manifest.get("run_id") or run_dir.name)
-    output_dir = Path(output_dir or Path("evaluation_outputs") / run_id)
+    output_dir = Path(output_dir or Path("outputs/evaluation") / run_id)
     gt_file = Path(gt_file)
     papers = load_prepared_papers(gt_file)
 
@@ -1403,6 +1508,27 @@ def evaluate_tracked_run(
             matched, unscored, evidence = [], [], []
 
         paper_fact_rows = matched + unscored
+        target_genes = (
+            paper_record.get("target_genes")
+            if isinstance(paper_record, dict) else None
+        )
+        target_gene_source = (
+            str(paper_record.get("target_gene_source") or "not_recorded")
+            if isinstance(paper_record, dict) else "missing_prepared_record"
+        )
+        if test != "A":
+            target_scope = _unavailable_target_scope("not_applicable_test_B")
+        elif paper_record is None:
+            target_scope = _unavailable_target_scope("missing_prepared_record")
+        elif not isinstance(target_genes, list) or not any(
+            normalize_name(gene) for gene in target_genes
+        ):
+            target_scope = _unavailable_target_scope("missing_target_genes")
+        else:
+            target_scope = {
+                "target_scope_status": "scored",
+                **_target_scoped_fact_metrics(matched, target_genes),
+            }
         run_rows.append(
             {
                 "run_id": run_id,
@@ -1437,6 +1563,13 @@ def evaluate_tracked_run(
                 "scored_prediction_count": len(scored_predictions),
                 "unscored_prediction_count": len(unscored_predictions),
                 "ground_truth_fact_count": len(ground_truth),
+                "target_gene_source": target_gene_source,
+                "target_gene_count": (
+                    len({normalized for gene in target_genes
+                         if (normalized := normalize_name(gene))})
+                    if isinstance(target_genes, list) else None
+                ),
+                **target_scope,
                 "TP": sum(row.get("status") == "TP" for row in paper_fact_rows),
                 "FP": sum(row.get("status") == "FP" for row in paper_fact_rows),
                 "FN": sum(row.get("status") == "FN" for row in paper_fact_rows),
@@ -1471,6 +1604,13 @@ def evaluate_tracked_run(
             ),
             "fuzzy_threshold": fuzzy_threshold,
             "reported_score_stage": "deterministic_pre_judge",
+            "native_ground_truth_scope": "all prepared GT genes in scored categories",
+            "test_A_target_scope": (
+                "prepared target_genes are the recall scope; all scored-category "
+                "out-of-target predictions count as FP, including native matches; "
+                "target-scoped scores are deterministic pre-judge and null when "
+                "target genes are unavailable"
+            ),
         },
         "run_quality": quality_summary,
         "task1_model_summary": model_summary,
@@ -1557,7 +1697,7 @@ def _build_cli_parser():
         "tracked", help="evaluate one provenance-tracked runs/<run-id> directory"
     )
     tracked.add_argument("--run-dir", required=True)
-    tracked.add_argument("--ground-truth", default="prepared_data/papers.jsonl")
+    tracked.add_argument("--ground-truth", default="data/prepared/papers.jsonl")
     tracked.add_argument("--output-dir")
     tracked.add_argument("--fuzzy-threshold", type=float, default=0.92)
     apply_parser = subparsers.add_parser(

@@ -1,8 +1,9 @@
 # Install this in addition to requirements.txt for direct Hugging Face inference.
-# Qwen3.5 currently requires the latest Transformers main branch.
+# Tested Qwen3.5 pilot build; pin the installed Transformers commit so a
+# future install does not silently change the inference implementation.
 torch>=2.4
 accelerate>=1.0
 huggingface-hub>=0.27
 pillow
 torchvision
-transformers @ git+https://github.com/huggingface/transformers.git@main
+transformers @ git+https://github.com/huggingface/transformers.git@dbea10932a0e18f40d8103a3bae6fa7927f8d36e

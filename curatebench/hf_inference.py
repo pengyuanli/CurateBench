@@ -27,9 +27,11 @@ from .experiment import (
 from .prompts import (
     CATEGORIES,
     PROMPT_VERSION,
+    PROMPT_VERSIONS,
     SYSTEM_PROMPT,
     build_task1_prompt,
     prompt_contract_sha256,
+    select_sections,
 )
 
 
@@ -381,15 +383,21 @@ def archive_legacy_outputs(root: Path, test_dir: str) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", default="prepared_data/papers.jsonl")
-    parser.add_argument("--selection", default="prepared_data/gold.json")
+    parser.add_argument("--dataset", default="data/prepared/papers.jsonl")
+    parser.add_argument("--selection", default="data/prepared/gold.json")
     parser.add_argument("--model", required=True)
+    parser.add_argument(
+        "--prompt-version", choices=PROMPT_VERSIONS, default=PROMPT_VERSION,
+        help="Versioned Task 1 prompt contract; the default preserves historical v1.1 runs",
+    )
     parser.add_argument("--model-key")
     parser.add_argument("--model-kind", choices=("auto", "causal", "multimodal"), default="auto")
     parser.add_argument("--revision")
     parser.add_argument("--test", choices=("A", "B", "a", "b"), default="A")
-    parser.add_argument("--section-mode", choices=("full", "results_methods"), default="full")
-    parser.add_argument("--output-root", default="local_outputs")
+    parser.add_argument(
+        "--section-mode", choices=("full", "results_methods", "results_only"), default="full"
+    )
+    parser.add_argument("--output-root", default="outputs/inference")
     parser.add_argument("--device", choices=("auto", "mps", "cuda", "cpu"), default="auto")
     parser.add_argument("--dtype", choices=("auto", "float16", "bfloat16", "float32"), default="auto")
     parser.add_argument("--max-input-tokens", type=int, default=24_576)
@@ -439,8 +447,14 @@ def main(argv=None) -> int:
 
     print(f"model={args.model}")
     print(f"records={len(records)} test={test} section_mode={args.section_mode}")
-    print(f"prompt_version={PROMPT_VERSION} contract_sha256={prompt_contract_sha256()}")
-    first_prompt = build_task1_prompt(records[0], test=test, section_mode=args.section_mode)
+    print(
+        f"prompt_version={args.prompt_version} "
+        f"contract_sha256={prompt_contract_sha256(args.prompt_version)}"
+    )
+    first_prompt = build_task1_prompt(
+        records[0], test=test, section_mode=args.section_mode,
+        prompt_version=args.prompt_version,
+    )
     print(f"first_pmid={records[0]['pmid']} prompt_chars={len(first_prompt):,}")
     if args.dry_run:
         print(first_prompt[:4000])
@@ -487,8 +501,10 @@ def main(argv=None) -> int:
             raise SystemExit("Existing run model key does not match --model-key")
         if run_manifest.get("model", {}).get("requested_revision") != args.revision:
             raise SystemExit("Existing run revision does not match --revision")
-        if run_manifest.get("prompt", {}).get("version") != PROMPT_VERSION:
+        if run_manifest.get("prompt", {}).get("version") != args.prompt_version:
             raise SystemExit("Existing run prompt version does not match the current prompt contract")
+        if run_manifest.get("prompt", {}).get("contract_sha256") != prompt_contract_sha256(args.prompt_version):
+            raise SystemExit("Existing run prompt hash does not match the current prompt contract")
         if run_manifest.get("test") != test:
             raise SystemExit("Existing run test does not match --test")
         if run_manifest.get("data", {}).get("dataset_sha256") != dataset_sha256:
@@ -522,8 +538,8 @@ def main(argv=None) -> int:
             "task": "task1",
             "test": test,
             "prompt": {
-                "version": PROMPT_VERSION,
-                "contract_sha256": prompt_contract_sha256(),
+                "version": args.prompt_version,
+                "contract_sha256": prompt_contract_sha256(args.prompt_version),
                 "system_prompt": SYSTEM_PROMPT,
             },
             "model": {
@@ -599,11 +615,38 @@ def main(argv=None) -> int:
         run_metadata_path = run_dir / "metadata" / f"{pmid}.json"
         run_raw_path = run_dir / "raw" / f"{pmid}.txt"
         run_prompt_path = run_dir / "prompts" / f"{pmid}.txt"
-        if args.resume and run_output_path.exists() and not args.overwrite:
-            skipped += 1
-            print(f"[{index}/{len(records)}] {pmid}: skipped (already in run {run_id})")
-            continue
-        prompt = build_task1_prompt(record, test=test, section_mode=args.section_mode)
+        if args.resume and not args.overwrite and all(
+            path.is_file()
+            for path in (run_output_path, run_metadata_path, run_raw_path, run_prompt_path)
+        ):
+            try:
+                prior_metadata = json.loads(run_metadata_path.read_text(encoding="utf-8"))
+                prior_output = json.loads(run_output_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                prior_metadata = {}
+                prior_output = None
+            if (
+                isinstance(prior_metadata, dict)
+                and prior_metadata.get("status") in {"valid", "invalid"}
+                and prior_metadata.get("run_id") == run_id
+                and prior_metadata.get("pmid") == pmid
+                and prior_metadata.get("model") == args.model
+                and prior_metadata.get("model_key") == model_key
+                and prior_metadata.get("test") == test
+                and prior_metadata.get("section_mode") == args.section_mode
+                and prior_metadata.get("prompt_version") == args.prompt_version
+                and prior_metadata.get("prompt_contract_sha256")
+                == prompt_contract_sha256(args.prompt_version)
+                and isinstance(prior_output, dict)
+                and model_key in prior_output
+            ):
+                skipped += 1
+                print(f"[{index}/{len(records)}] {pmid}: skipped (already in run {run_id})")
+                continue
+        prompt = build_task1_prompt(
+            record, test=test, section_mode=args.section_mode,
+            prompt_version=args.prompt_version,
+        )
         transcript = prompt_transcript(prompt)
         prompt_hash = sha256_text(transcript)
         attempt_started = utc_now()
@@ -612,7 +655,13 @@ def main(argv=None) -> int:
             raw, generation = generator.generate(prompt)
             parsed_raw = parse_json_response(raw)
             parsed = normalize_response(parsed_raw)
-            validation = validate_task1_response(parsed_raw, record, test=test, raw_text=raw)
+            visible_record = {
+                **record,
+                "sections": select_sections(record["sections"], args.section_mode),
+            }
+            validation = validate_task1_response(
+                parsed_raw, visible_record, test=test, raw_text=raw
+            )
             status = "valid" if validation["valid"] else "invalid"
             atomic_text(run_raw_path, raw + "\n")
             atomic_json(run_output_path, {model_key: parsed})
@@ -630,8 +679,8 @@ def main(argv=None) -> int:
                 "task": "task1",
                 "test": test,
                 "section_mode": args.section_mode,
-                "prompt_version": PROMPT_VERSION,
-                "prompt_contract_sha256": prompt_contract_sha256(),
+                "prompt_version": args.prompt_version,
+                "prompt_contract_sha256": prompt_contract_sha256(args.prompt_version),
                 "prompt_sha256": prompt_hash,
                 "prompt_file": str(run_prompt_path.relative_to(run_dir)),
                 "raw_file": str(run_raw_path.relative_to(run_dir)),
@@ -665,7 +714,8 @@ def main(argv=None) -> int:
                 "run_id": run_id,
                 "pmid": pmid,
                 "model": args.model,
-                "prompt_version": PROMPT_VERSION,
+                "prompt_version": args.prompt_version,
+                "prompt_contract_sha256": prompt_contract_sha256(args.prompt_version),
                 "prompt_sha256": prompt_hash,
                 "prompt_file": str(run_prompt_path.relative_to(run_dir)),
                 "error_type": type(exc).__name__,
@@ -744,8 +794,8 @@ def main(argv=None) -> int:
         "model_kind": generator.model_kind,
         "device": generator.device,
         "dtype": str(generator.dtype),
-        "prompt_version": PROMPT_VERSION,
-        "prompt_contract_sha256": prompt_contract_sha256(),
+        "prompt_version": args.prompt_version,
+        "prompt_contract_sha256": prompt_contract_sha256(args.prompt_version),
         "dataset": args.dataset,
         "selection": args.selection,
         "test": test,

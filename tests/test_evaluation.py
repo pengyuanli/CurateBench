@@ -4,7 +4,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from curatebench_evaluation import apply_judge_decisions, evaluate_tracked_run
+from curatebench_evaluation import (
+    apply_judge_decisions,
+    build_judge_prompt,
+    evaluate_tracked_run,
+)
 
 
 def _metadata(pmid, *, parse_error, hit_limit=False):
@@ -38,6 +42,137 @@ def _metadata(pmid, *, parse_error, hit_limit=False):
 
 
 class TrackedEvaluationTests(unittest.TestCase):
+    def test_evidence_judge_prompt_separates_exact_quote_from_hallucination(self):
+        prompt = build_judge_prompt({
+            "task": "task2_evidence_support",
+            "gene_statement": "abc-1 is involved in cell cycle",
+            "evidence_sentence": "A near-verbatim source sentence.",
+            "from_paper": False,
+            "section_type": "INTRO",
+        })
+        self.assertIn("literal-string check", prompt)
+        self.assertIn("near-verbatim source-grounded quote", prompt)
+        self.assertIn("materially invented or unsupported", prompt)
+        self.assertIn("Exact sentence found in paper: False", prompt)
+
+    def test_target_scoped_scores_preserve_native_and_penalize_off_target_hits(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            run_dir = root / "synthetic-targeted"
+            (run_dir / "metadata").mkdir(parents=True)
+            (run_dir / "parsed").mkdir()
+            (run_dir / "manifest.json").write_text(json.dumps({
+                "run_id": "synthetic-targeted",
+                "status": "complete",
+                "test": "A",
+                "model": {"id": "example/model"},
+                "data": {"selected_pmids": ["7"]},
+            }), encoding="utf-8")
+            paper = {
+                "pmid": "7",
+                "target_genes": ["ABC-1"],
+                "target_gene_source": "title_abstract",
+                "sections": [{"section_type": "RESULTS", "text": "Results."}],
+                "facts": [
+                    {"gene_name": "abc-1", "category": "biological_processes",
+                     "ontology_label": "cell cycle", "ontology_id": "GO:1"},
+                    {"gene_name": "abc-1", "category": "molecular_functions",
+                     "ontology_label": "ATP binding", "ontology_id": "GO:2"},
+                    {"gene_name": "off-1", "category": "biological_processes",
+                     "ontology_label": "growth", "ontology_id": "GO:3"},
+                    {"gene_name": "off-2", "category": "molecular_functions",
+                     "ontology_label": "actin binding", "ontology_id": "GO:4"},
+                ],
+            }
+            gt_file = root / "papers.jsonl"
+            gt_file.write_text(json.dumps(paper) + "\n", encoding="utf-8")
+            response = [
+                {"gene_name": "abc-1", "properties": {
+                    "biological_processes": [{"statement": "abc-1 is involved in cell cycle"}]}},
+                {"gene_name": "off-1", "properties": {
+                    "biological_processes": [{"statement": "off-1 is involved in growth"}]}},
+                {"gene_name": "ghost-1", "properties": {
+                    "biological_processes": [{"statement": "ghost-1 is involved in growth"}]}},
+            ]
+            (run_dir / "parsed" / "7.json").write_text(
+                json.dumps({"example/model": response}), encoding="utf-8"
+            )
+            (run_dir / "metadata" / "7.json").write_text(
+                json.dumps(_metadata("7", parse_error=False)), encoding="utf-8"
+            )
+
+            result = evaluate_tracked_run(run_dir, gt_file, root / "evaluation")
+            native = result["model_summary"][0]
+            paper_row = result["run_rows"][0]
+            self.assertEqual((native["TP"], native["FP"], native["FN"]), (2, 1, 2))
+            self.assertEqual(
+                (native["target_scoped_TP"], native["target_scoped_FP"], native["target_scoped_FN"]),
+                (1, 2, 1),
+            )
+            self.assertEqual(native["target_scoped_precision"], 0.3333)
+            self.assertEqual(native["target_scoped_recall"], 0.5)
+            self.assertEqual(native["target_scoped_f1"], 0.4)
+            self.assertEqual(native["target_scoped_out_of_target_prediction_count"], 2)
+            self.assertEqual(native["target_scoped_out_of_target_native_tp_count"], 1)
+            self.assertEqual(native["target_scoped_ground_truth_fact_count"], 2)
+            self.assertEqual(native["target_gene_source_counts"], {"title_abstract": 1})
+            self.assertEqual(paper_row["target_gene_source"], "title_abstract")
+            self.assertEqual(paper_row["target_scope_status"], "scored")
+            self.assertEqual(result["summary"]["schema_version"], "1.1")
+            with (root / "evaluation" / "model_summary.csv").open(
+                newline="", encoding="utf-8"
+            ) as handle:
+                csv_row = next(csv.DictReader(handle))
+            self.assertEqual(csv_row["target_scoped_FP"], "2")
+            # The supplementary score must never mutate native fact matches.
+            native_off_target_hit = next(
+                row for row in result["fact_rows"]
+                if row["gene"] == "off-1" and row["status"] == "TP"
+            )
+            self.assertEqual(native_off_target_hit["match_method"], "exact_term")
+
+    def test_target_scope_is_null_for_open_test_and_missing_targets(self):
+        for test, targets, expected_status in (
+            ("B", ["abc-1"], "not_applicable_test_B"),
+            ("A", [], "incomplete_target_scope"),
+        ):
+            with self.subTest(test=test, targets=targets), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                run_dir = root / "run"
+                (run_dir / "metadata").mkdir(parents=True)
+                (run_dir / "parsed").mkdir()
+                (run_dir / "manifest.json").write_text(json.dumps({
+                    "run_id": "run", "test": test,
+                    "model": {"id": "example/model"},
+                    "data": {"selected_pmids": ["1"]},
+                }), encoding="utf-8")
+                (run_dir / "metadata" / "1.json").write_text(
+                    json.dumps({**_metadata("1", parse_error=True), "test": test}),
+                    encoding="utf-8",
+                )
+                (run_dir / "parsed" / "1.json").write_text(
+                    json.dumps({"example/model": {"_parse_error": True}}),
+                    encoding="utf-8",
+                )
+                gt_file = root / "papers.jsonl"
+                gt_file.write_text(json.dumps({
+                    "pmid": "1", "target_genes": targets,
+                    "target_gene_source": "title_abstract" if targets else "none",
+                    "sections": [],
+                    "facts": [{"gene_name": "abc-1", "category": "biological_processes",
+                               "ontology_label": "cell cycle", "ontology_id": "GO:1"}],
+                }) + "\n", encoding="utf-8")
+                result = evaluate_tracked_run(run_dir, gt_file, root / "evaluation")
+                summary = result["model_summary"][0]
+                self.assertEqual((summary["TP"], summary["FP"], summary["FN"]), (0, 0, 1))
+                self.assertEqual(summary["target_scope_status"], expected_status)
+                self.assertIsNone(summary["target_scoped_recall"])
+                self.assertIsNone(summary["target_scoped_FN"])
+                self.assertEqual(
+                    result["run_rows"][0]["target_scope_status"],
+                    "not_applicable_test_B" if test == "B" else "missing_target_genes",
+                )
+
     def test_tracked_run_scores_only_annotated_categories_and_keeps_failures(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 import unittest
@@ -17,7 +18,13 @@ from curatebench.hf_inference import (
     normalize_response,
     parse_json_response,
 )
-from curatebench.prompts import PROMPT_VERSION, build_task1_prompt, prompt_contract_sha256
+from curatebench.prompts import (
+    PROMPT_VERSION,
+    PROMPT_VERSION_V12,
+    build_task1_prompt,
+    prompt_contract_sha256,
+    select_sections,
+)
 
 
 class DataPipelineTests(unittest.TestCase):
@@ -90,6 +97,26 @@ class DataPipelineTests(unittest.TestCase):
 
 
 class InferencePipelineTests(unittest.TestCase):
+    def test_section_modes_select_the_same_visible_paper_for_prompt_and_validation(self):
+        sections = [
+            {"section_type": name, "text": name}
+            for name in (
+                "TITLE", "ABSTRACT", "RESULTS", "RESULTS SUBSECTION",
+                "FIGURE", "METHODS", "DISCUSSION",
+            )
+        ]
+        self.assertIs(select_sections(sections, "full"), sections)
+        self.assertEqual(
+            [section["section_type"] for section in select_sections(sections, "results_methods")],
+            ["TITLE", "ABSTRACT", "RESULTS", "FIGURE", "METHODS"],
+        )
+        self.assertEqual(
+            [section["section_type"] for section in select_sections(sections, "results_only")],
+            ["TITLE", "ABSTRACT", "RESULTS", "RESULTS SUBSECTION", "FIGURE"],
+        )
+        with self.assertRaises(ValueError):
+            select_sections(sections, "unknown")
+
     def test_json_fence_and_wrapped_gene_list_are_normalized(self):
         raw = """```json
         {"genes": [{"gene_name": "abc-1", "properties": {
@@ -123,7 +150,30 @@ class InferencePipelineTests(unittest.TestCase):
         self.assertIn("Never emit parallel enables/contributes", prompt)
         self.assertEqual(len(prompt_contract_sha256()), 64)
 
-    def test_professor_contract_output_validates(self):
+    def test_v12_repeats_scope_after_paper_without_changing_v11(self):
+        record = {
+            "target_genes": ["abc-1", "def-2"],
+            "sections": [{"section_type": "RESULTS", "text": "Both genes changed."}],
+        }
+        old = build_task1_prompt(record, test="A")
+        a1 = build_task1_prompt(record, test="A", prompt_version=PROMPT_VERSION_V12)
+        blind = build_task1_prompt(record, test="B", prompt_version=PROMPT_VERSION_V12)
+        self.assertEqual(
+            prompt_contract_sha256(),
+            "7406fa6cfb2404947f3f5acf53793bb7bdce00aa53b85e71448752c1285888ac",
+        )
+        self.assertEqual(
+            hashlib.sha256(old.encode("utf-8")).hexdigest(),
+            "c30f1ac181a1e14a1bea6d743b190b2a9fd9cbca2b15f7b6b97a06543f5acc64",
+        )
+        self.assertNotIn("Task reminder (not part of the paper):", old)
+        self.assertEqual(old.count("Focus only on these C. elegans genes"), 1)
+        self.assertEqual(a1.count("Focus only on these C. elegans genes"), 2)
+        self.assertIn("Both genes changed.\n\nTask reminder", a1)
+        self.assertIn("Identify all C. elegans genes", blind.split("Task reminder")[-1])
+        self.assertNotEqual(prompt_contract_sha256(), prompt_contract_sha256(PROMPT_VERSION_V12))
+
+    def test_task1_contract_output_validates(self):
         properties = {
             "biological_processes": [
                 {
@@ -310,10 +360,186 @@ class InferencePipelineTests(unittest.TestCase):
                 )
             resumed_manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(resume_code, 0)
+
+            with mock.patch.object(HuggingFaceGenerator, "load", fake_load), mock.patch.object(
+                HuggingFaceGenerator, "generate", fake_generate
+            ):
+                v12_code = inference_main(
+                    [
+                        "--dataset", str(dataset),
+                        "--selection", str(selection),
+                        "--model", "example/test-model",
+                        "--output-root", str(root / "outputs"),
+                        "--run-id", "test-run-v12",
+                        "--prompt-version", PROMPT_VERSION_V12,
+                    ]
+                )
+            v12_dir = root / "outputs" / "example_test-model" / "runs" / "test-run-v12"
+            v12_manifest = json.loads((v12_dir / "manifest.json").read_text(encoding="utf-8"))
+            v12_metadata = json.loads((v12_dir / "metadata" / "12345.json").read_text(encoding="utf-8"))
+            self.assertEqual(v12_code, 0)
+            self.assertEqual(v12_manifest["prompt"]["version"], PROMPT_VERSION_V12)
+            self.assertEqual(
+                v12_metadata["prompt_contract_sha256"],
+                prompt_contract_sha256(PROMPT_VERSION_V12),
+            )
+            self.assertIn(
+                "Task reminder (not part of the paper):",
+                (v12_dir / "prompts" / "12345.txt").read_text(encoding="utf-8"),
+            )
+            with self.assertRaises(SystemExit):
+                inference_main(
+                    [
+                        "--dataset", str(dataset),
+                        "--selection", str(selection),
+                        "--model", "example/test-model",
+                        "--output-root", str(root / "outputs"),
+                        "--run-id", "test-run-v12",
+                        "--resume",
+                    ]
+                )
             self.assertEqual(resumed_manifest["summary"]["generated"], 1)
             self.assertEqual(resumed_manifest["summary"]["valid"], 1)
             self.assertEqual(resumed_manifest["summary"]["this_invocation"]["skipped"], 1)
             self.assertFalse((run_dir.parent / "legacy-unversioned").exists())
+
+    def test_filtered_inference_rejects_evidence_from_hidden_sections(self):
+        record = {
+            "pmid": "12345",
+            "target_genes": ["abc-1"],
+            "sections": [
+                {"section_type": "RESULTS", "text": "abc-1 changed in the experiment."},
+                {"section_type": "DISCUSSION", "text": "abc-1 supports cell division."},
+            ],
+        }
+        raw = json.dumps([{
+            "gene_name": "abc-1",
+            "species": "Caenorhabditis elegans",
+            "properties": {
+                "biological_processes": [{
+                    "statement": "abc-1 is involved in the cell division",
+                    "evidence_sentences": ["abc-1 supports cell division."],
+                }],
+                "molecular_functions": [],
+                "interactions": [],
+                "pathways": [],
+                "modifiers": [],
+                "gene_expression": [],
+                "relevance_to_disease": [],
+            },
+        }])
+
+        def fake_load(generator):
+            generator.device = "cpu"
+            generator.dtype = "float32"
+            generator.resolved_revision = "test-revision"
+            return generator
+
+        def fake_generate(generator, prompt):
+            self.assertNotIn("abc-1 supports cell division.", prompt)
+            return raw, {
+                "input_tokens": 100, "output_tokens": 50,
+                "hit_output_token_limit": False, "prompt_truncated": False,
+                "elapsed_seconds": 0.01,
+            }
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            dataset = root / "papers.jsonl"
+            dataset.write_text(json.dumps(record) + "\n", encoding="utf-8")
+            with mock.patch.object(HuggingFaceGenerator, "load", fake_load), mock.patch.object(
+                HuggingFaceGenerator, "generate", fake_generate
+            ):
+                result = inference_main([
+                    "--dataset", str(dataset), "--selection", "",
+                    "--model", "example/test-model",
+                    "--output-root", str(root / "outputs"),
+                    "--run-id", "filtered-run", "--section-mode", "results_methods",
+                ])
+            self.assertEqual(result, 0)
+            metadata = json.loads((
+                root / "outputs" / "example_test-model" / "runs" /
+                "filtered-run" / "metadata" / "12345.json"
+            ).read_text(encoding="utf-8"))
+            self.assertFalse(metadata["validation"]["checks"]["verbatim_evidence_valid"])
+            self.assertEqual(metadata["validation"]["exact_evidence_count"], 0)
+
+    def test_resume_only_skips_complete_records_from_the_same_run_and_prompt(self):
+        record = {
+            "pmid": "12345",
+            "target_genes": ["abc-1"],
+            "sections": [{"section_type": "RESULTS", "text": "abc-1 changed."}],
+        }
+        generated = []
+
+        def fake_load(generator):
+            generator.device = "cpu"
+            generator.dtype = "float32"
+            generator.resolved_revision = "test-revision"
+            return generator
+
+        def fake_generate(generator, prompt):
+            generated.append(prompt)
+            return "not JSON", {
+                "input_tokens": 100,
+                "output_tokens": 3,
+                "hit_output_token_limit": False,
+                "prompt_truncated": False,
+                "elapsed_seconds": 0.01,
+            }
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            dataset = root / "papers.jsonl"
+            dataset.write_text(json.dumps(record) + "\n", encoding="utf-8")
+            command = [
+                "--dataset", str(dataset), "--selection", "",
+                "--model", "example/test-model", "--output-root", str(root / "outputs"),
+                "--run-id", "resume-test", "--prompt-version", PROMPT_VERSION_V12,
+            ]
+            run_dir = root / "outputs" / "example_test-model" / "runs" / "resume-test"
+            metadata_path = run_dir / "metadata" / "12345.json"
+            parsed_path = run_dir / "parsed" / "12345.json"
+            raw_path = run_dir / "raw" / "12345.txt"
+            prompt_path = run_dir / "prompts" / "12345.txt"
+            with mock.patch.object(HuggingFaceGenerator, "load", fake_load), mock.patch.object(
+                HuggingFaceGenerator, "generate", fake_generate
+            ):
+                self.assertEqual(inference_main(command), 0)
+                self.assertEqual(len(generated), 1)
+                self.assertEqual(
+                    json.loads(metadata_path.read_text(encoding="utf-8"))["status"],
+                    "invalid",
+                )
+                self.assertEqual(inference_main([*command, "--resume"]), 0)
+                self.assertEqual(len(generated), 1, "An invalid but completed call is reusable")
+
+                def alter_metadata(key, value):
+                    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+                    metadata[key] = value
+                    metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+
+                alterations = [
+                    lambda: parsed_path.unlink(),
+                    lambda: raw_path.unlink(),
+                    lambda: prompt_path.unlink(),
+                    lambda: metadata_path.unlink(),
+                    lambda: alter_metadata("status", "failed"),
+                    lambda: alter_metadata("run_id", "another-run"),
+                    lambda: alter_metadata("prompt_version", PROMPT_VERSION),
+                    lambda: alter_metadata("prompt_contract_sha256", "wrong-hash"),
+                    lambda: parsed_path.write_text("{broken", encoding="utf-8"),
+                    lambda: metadata_path.write_text("{broken", encoding="utf-8"),
+                ]
+                for alter in alterations:
+                    with self.subTest(alteration=alterations.index(alter)):
+                        alter()
+                        before = len(generated)
+                        self.assertEqual(inference_main([*command, "--resume"]), 0)
+                        self.assertEqual(len(generated), before + 1)
+                        self.assertTrue(all(path.is_file() for path in (
+                            metadata_path, parsed_path, raw_path, prompt_path,
+                        )))
 
     def test_legacy_outputs_are_archived_before_tracked_runs(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -494,17 +494,17 @@ def prepare_dataset(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--annotations-dir", default=".")
-    parser.add_argument("--papers-dir", default="pmc_papers_selected")
-    parser.add_argument("--gene-file", default="alliance_curations/GENE-DESCRIPTION-JSON_WB.json")
-    parser.add_argument("--output-dir", default="prepared_data")
+    parser.add_argument("--annotations-dir", default="data/raw/annotations")
+    parser.add_argument("--papers-dir", default="data/raw/full_text/pmc_papers_selected")
+    parser.add_argument("--gene-file", default="data/raw/downloads/alliance_curations/GENE-DESCRIPTION-JSON_WB.json")
+    parser.add_argument("--output-dir", default="data/prepared")
     parser.add_argument("--selection-mode", choices=("raw", "unique"), default="raw")
-    parser.add_argument("--frozen-gold", default="Alliance_selected_papers_gold.json")
-    parser.add_argument("--frozen-balanced", default="Alliance_selected_papers_balanced.json")
+    parser.add_argument("--frozen-gold", default="data/selection/Alliance_selected_papers_gold.json")
+    parser.add_argument("--frozen-balanced", default="data/selection/Alliance_selected_papers_balanced.json")
     parser.add_argument(
         "--regenerate-selections",
         action="store_true",
-        help="Ignore professor-provided manifests and use threshold-generated lists",
+        help="Ignore frozen benchmark manifests and use threshold-generated lists",
     )
     parser.add_argument("--limit", type=int, help="Process only the first N sorted papers")
     parser.add_argument("--write-legacy-json", action="store_true")

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "dataset": "data/prepared/papers.jsonl",
+    "dataset_sha256": "1825f99853dd31f9faf8d1e7ad147ec805bfe8f6e9dbd4ffbd30fc00bac1ec61",
+    "selection": "data/selection/task1_pilot_2papers_20261016.json",
+    "selection_sha256": "ed445f97d19ed4b02912463b5641f7464c52fdced8ed3b520d0a96f8206ef9e0"
+  },
+  "output": {
+    "dataset": "data/samples/task1_pilot_2papers_20261016.jsonl",
+    "dataset_sha256": "676a323ecca6b2596de46b5b2bbcb4cb38ead952f65ae7196b0ffdcccd87b357",
+    "record_count": 2
+  },
+  "records": [
+    {
+      "pmid": "18316409",
+      "source_line": 110,
+      "source_file": "18316409.json",
+      "jsonl_line_sha256": "54bbd366a90f36ab36512f906a44d5af92d662a8e160f78bcf17c8a7ebbfa9ed",
+      "jsonl_line_bytes": 66432
+    },
+    {
+      "pmid": "22822152",
+      "source_line": 590,
+      "source_file": "22822152.json",
+      "jsonl_line_sha256": "adcea7147ef4cb79b4f9f1ce83a469c05958c570c16aa391422e0bd99c112a83",
+      "jsonl_line_bytes": 20195
+    }
+  ]
+}

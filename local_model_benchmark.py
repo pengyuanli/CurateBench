@@ -204,9 +204,9 @@ class LocalBenchmark:
         model_name,
         output_root,
         *,
-        gt_file="Alliance_Groundtruth_wb_20260125.json",
-        selection_file="Alliance_selected_papers_gold.json",
-        gene_file="alliance_curations/GENE-DESCRIPTION-JSON_WB.json",
+        gt_file="data/raw/ground_truth/Alliance_Groundtruth_wb_20260125.json",
+        selection_file="data/selection/Alliance_selected_papers_gold.json",
+        gene_file="data/raw/downloads/alliance_curations/GENE-DESCRIPTION-JSON_WB.json",
         num_ctx=32768,
         max_output_tokens=4096,
     ):

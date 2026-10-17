@@ -1,8 +1,8 @@
 """Shared CurateBench Task 1 contract and prompt builder.
 
-The contract mirrors the category definitions and statement templates in the
-project slides and the professor-provided GPT/Claude notebooks. Every model
-runner should import this module rather than keep a provider-specific copy.
+The contract uses the benchmark category definitions and statement templates.
+Every model runner should import this module rather than keep a
+provider-specific copy.
 """
 
 from __future__ import annotations
@@ -12,6 +12,18 @@ import json
 
 
 PROMPT_VERSION = "task1-professor-contract-v1.1"
+PROMPT_VERSION_V12 = "task1-contract-v1.2"
+PROMPT_VERSIONS = (PROMPT_VERSION, PROMPT_VERSION_V12)
+
+V12_TRAILING_REMINDER = (
+    "Task reminder (not part of the paper):\n"
+    "{scope}\n"
+    "Return only a compact JSON array with the seven required properties for each output gene. "
+    "Include only claims directly supported by this paper's experiments and mapped to "
+    "the appropriate ontology category; do not turn protein identity or a general "
+    "description into a GO term or pathway. Keep one relation per gene-term claim, "
+    "use verbatim evidence, and leave unsupported categories empty."
+)
 
 CATEGORIES = (
     "biological_processes",
@@ -110,26 +122,47 @@ SYSTEM_PROMPT = (
 )
 
 
-def prompt_contract_payload() -> dict:
+def prompt_contract_payload(prompt_version: str = PROMPT_VERSION) -> dict:
     """Return the versioned, model-independent Task 1 contract."""
-    return {
-        "prompt_version": PROMPT_VERSION,
+    if prompt_version not in PROMPT_VERSIONS:
+        raise ValueError(f"Unsupported prompt version: {prompt_version}")
+    payload = {
+        "prompt_version": prompt_version,
         "system_prompt": SYSTEM_PROMPT,
         "categories": CATEGORY_CONTRACT,
         "output_schema": OUTPUT_SCHEMA,
         "fact_schema": FACT_SCHEMA,
     }
+    if prompt_version == PROMPT_VERSION_V12:
+        payload["trailing_reminder_template"] = V12_TRAILING_REMINDER
+    return payload
 
 
-def prompt_contract_sha256() -> str:
-    encoded = json.dumps(prompt_contract_payload(), ensure_ascii=False, sort_keys=True).encode("utf-8")
+def prompt_contract_sha256(prompt_version: str = PROMPT_VERSION) -> str:
+    encoded = json.dumps(
+        prompt_contract_payload(prompt_version), ensure_ascii=False, sort_keys=True
+    ).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
 
 
-def sections_to_text(sections: list[dict], mode: str = "full") -> str:
+def select_sections(sections: list[dict], mode: str = "full") -> list[dict]:
+    """Select the paper sections visible to both the model and validator."""
+    if mode == "full":
+        return sections
     if mode == "results_methods":
         allowed = {"TITLE", "ABSTRACT", "RESULT", "RESULTS", "METHOD", "METHODS", "FIG", "FIGURE"}
-        sections = [section for section in sections if section.get("section_type") in allowed]
+        return [section for section in sections if section.get("section_type") in allowed]
+    if mode == "results_only":
+        return [
+            section for section in sections
+            if str(section.get("section_type") or "").upper() in {"TITLE", "ABSTRACT"}
+            or str(section.get("section_type") or "").upper().startswith(("RESULT", "FIG"))
+        ]
+    raise ValueError(f"Unsupported section mode: {mode}")
+
+
+def sections_to_text(sections: list[dict], mode: str = "full") -> str:
+    sections = select_sections(sections, mode)
     return "\n\n".join(
         f"[{section.get('section_type', 'UNKNOWN')}]\n{section.get('text', '')}"
         for section in sections
@@ -151,7 +184,15 @@ def _contract_text() -> str:
     return "\n\n".join(blocks)
 
 
-def build_task1_prompt(record: dict, *, test: str = "A", section_mode: str = "full") -> str:
+def build_task1_prompt(
+    record: dict,
+    *,
+    test: str = "A",
+    section_mode: str = "full",
+    prompt_version: str = PROMPT_VERSION,
+) -> str:
+    if prompt_version not in PROMPT_VERSIONS:
+        raise ValueError(f"Unsupported prompt version: {prompt_version}")
     test = test.upper()
     if test not in {"A", "B"}:
         raise ValueError("test must be A (targeted) or B (open)")
@@ -169,8 +210,8 @@ def build_task1_prompt(record: dict, *, test: str = "A", section_mode: str = "fu
         )
 
     schema = json.dumps([OUTPUT_SCHEMA], ensure_ascii=False, indent=2)
-    return f"""CurateBench Task 1: Ontology-Aligned Gene Fact Extraction
-Prompt version: {PROMPT_VERSION}
+    prompt = f"""CurateBench Task 1: Ontology-Aligned Gene Fact Extraction
+Prompt version: {prompt_version}
 
 Extract structured information from the experimental results of the paper below.
 {scope}
@@ -202,3 +243,28 @@ Rules:
 Paper:
 {text}
 """
+    if prompt_version == PROMPT_VERSION_V12:
+        prompt += "\n" + V12_TRAILING_REMINDER.format(scope=scope) + "\n"
+    return prompt
+
+
+def build_task1_single_gene_prompt(
+    record: dict,
+    gene: str,
+    *,
+    section_mode: str = "full",
+    prompt_version: str = PROMPT_VERSION,
+) -> str:
+    """Build the targeted Task 1 prompt for exactly one labelled gene.
+
+    This is deliberately a thin projection onto the existing Test A contract:
+    ontology rules, output schema, paper text, and prompt version are unchanged.
+    Only the target-list cardinality differs from the all-genes baseline.
+    """
+    targets = record.get("target_genes") or []
+    if gene not in targets:
+        raise ValueError(f"Single-gene target {gene!r} is not in record target_genes")
+    projected = {**record, "target_genes": [gene]}
+    return build_task1_prompt(
+        projected, test="A", section_mode=section_mode, prompt_version=prompt_version
+    )

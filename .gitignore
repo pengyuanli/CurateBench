@@ -1,74 +1,63 @@
-# macOS metadata
+# Local environment and editor state
 .DS_Store
 ._*
-
-# Python caches and environments
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.ipynb_checkpoints/
 .venv/
 venv/
 env/
-
-# Jupyter and IDE state
-.ipynb_checkpoints/
 .vscode/
 .idea/
 
-# Secrets: keep credentials out of Git
+# Credentials and downloaded model weights
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+*.gguf
+*.safetensors
+*.bin
+/models/
+/checkpoints/
 
-# Large raw datasets and full-text corpora
+# Full local source data and generated research artifacts
+/data/raw/
+/data/prepared/
+/outputs/
+
+# Compatibility links and legacy paths for existing experiment manifests
+/prepared_data/
+/prepared_data
+/local_outputs/
+/local_outputs
+/evaluation_outputs/
+/evaluation_outputs
+/artifacts/
+/artifacts
 /alliance_curations/
 /pmc_papers/
 /pmc_papers_selected/
 /groundtruth_paper/
-
-# Large generated annotation/ground-truth files (roughly 80-104 MB each)
-/biological_process_annotations_wb_20260125*.json
-/cellular_component_annotations_wb_20260125*.json
-/molecular_function_annotations_wb_20260125*.json
-/expression_annotations_wb_20260125*.json
-/Alliance_Groundtruth_wb_20260125.json
-/Alliance_Groundtruth_wb_20260125(1).json
-
-# Root-level data sources are retained for legacy notebook paths. Curated copies
-# intended for GitHub live under data/.
-/Alliance_selected_papers_gold.json
-/Alliance_selected_papers_balanced.json
-/Alliance_Groundtruth_wb_20260125_selected.json
-/disease_annotations_wb_20260125.json
-/Disease_Groundtruth_wb_20260125.json
-/evidence_ontology_obo.json
-/expression_ontology_obo.json
-/disease_ontology_obo.json
-
-# Duplicate downloaded copies; canonical files without "(1)" remain eligible
-/*(1).json
-
-# Model inference and evaluation outputs
 /gpt_outputs/
 /claude_outputs/
-/local_outputs/
 /task2_outputs/
-/evaluation_outputs/
-/prepared_data/
-/artifacts/
 
-# Local model weights and checkpoints
-/models/
-/checkpoints/
-*.gguf
-*.safetensors
-*.bin
+# Historical root-level downloads, if copied back by a legacy workflow
+/*(1).json
+/Alliance_Groundtruth_wb_20260125.json
+/Alliance_Groundtruth_wb_20260125_selected.json
+/Alliance_selected_papers_gold.json
+/Alliance_selected_papers_balanced.json
+/Disease_Groundtruth_wb_20260125.json
+/*_annotations_wb_20260125.json
+/*_ontology_obo.json
 
-# Logs and temporary files
+# Scratch files
 *.log
 *.tmp
 *.temp

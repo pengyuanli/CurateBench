@@ -1,0 +1,321 @@
+cohort,track,stage,model,pmid,TP,FP,FN,precision,recall,f1,strict_valid,parse_error,output_cap,run_id
+anchor8,A1,exact,Qwen3.5-2B,9606208,0,0,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,exact,Qwen3.5-2B,18316409,0,0,12,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,exact,Qwen3.5-2B,19323996,0,0,18,0.0,0.0,0.0,True,False,False,20261017_qwen35_gold8_a1_v12
+anchor8,A1,exact,Qwen3.5-2B,19809494,0,0,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,exact,Qwen3.5-2B,21253570,0,0,5,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,exact,Qwen3.5-2B,21906946,1,5,13,0.1667,0.0714,0.1,False,False,False,20261017_qwen35_gold8_a1_v12
+anchor8,A1,exact,Qwen3.5-2B,22822152,0,7,12,0.0,0.0,0.0,False,False,False,20261017_qwen35_gold8_a1_v12
+anchor8,A1,exact,Qwen3.5-2B,24625979,0,0,6,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,exact,GPT-6.2-Sol (Codex),9606208,5,7,6,0.4167,0.4545,0.4348,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,exact,GPT-6.2-Sol (Codex),18316409,0,6,12,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,exact,GPT-6.2-Sol (Codex),19323996,0,5,18,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,exact,GPT-6.2-Sol (Codex),19809494,6,11,5,0.3529,0.5455,0.4286,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,exact,GPT-6.2-Sol (Codex),21253570,2,6,3,0.25,0.4,0.3077,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,exact,GPT-6.2-Sol (Codex),21906946,2,6,12,0.25,0.1429,0.1818,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,exact,GPT-6.2-Sol (Codex),22822152,2,9,10,0.1818,0.1667,0.1739,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,exact,GPT-6.2-Sol (Codex),24625979,0,0,6,0.0,0.0,0.0,False,True,,20261117_codex_gold8_v12_a1
+anchor8,A1,exact,GLM-5.3 Flash (Sail),9606208,4,3,7,0.5714,0.3636,0.4444,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 Flash (Sail),18316409,2,7,10,0.2222,0.1667,0.1905,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 Flash (Sail),19323996,0,6,18,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 Flash (Sail),19809494,2,10,9,0.1667,0.1818,0.1739,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 Flash (Sail),21253570,1,5,4,0.1667,0.2,0.1818,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 Flash (Sail),21906946,2,6,12,0.25,0.1429,0.1818,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 Flash (Sail),22822152,2,6,10,0.25,0.1667,0.2,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 Flash (Sail),24625979,0,8,6,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),9606208,3,2,8,0.6,0.2727,0.375,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),18316409,0,6,12,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),19323996,0,4,18,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),19809494,4,4,7,0.5,0.3636,0.4211,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),21253570,1,3,4,0.25,0.2,0.2222,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),21906946,2,3,12,0.4,0.1429,0.2105,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),22822152,1,5,11,0.1667,0.0833,0.1111,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),24625979,0,3,6,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 (Sail),9606208,0,0,11,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 (Sail),18316409,2,5,10,0.2857,0.1667,0.2105,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 (Sail),19323996,0,0,18,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 (Sail),19809494,0,0,11,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 (Sail),21253570,1,3,4,0.25,0.2,0.2222,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 (Sail),21906946,2,7,12,0.2222,0.1429,0.1739,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 (Sail),22822152,3,8,9,0.2727,0.25,0.2609,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 (Sail),24625979,1,4,5,0.2,0.1667,0.1818,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,Qwen3.5-2B,9606208,0,0,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,fact_reviewed,Qwen3.5-2B,18316409,0,0,12,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,fact_reviewed,Qwen3.5-2B,19323996,0,0,18,0.0,0.0,0.0,True,False,False,20261017_qwen35_gold8_a1_v12
+anchor8,A1,fact_reviewed,Qwen3.5-2B,19809494,0,0,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,fact_reviewed,Qwen3.5-2B,21253570,0,0,5,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,fact_reviewed,Qwen3.5-2B,21906946,2,4,12,0.3333,0.1429,0.2,False,False,False,20261017_qwen35_gold8_a1_v12
+anchor8,A1,fact_reviewed,Qwen3.5-2B,22822152,0,7,12,0.0,0.0,0.0,False,False,False,20261017_qwen35_gold8_a1_v12
+anchor8,A1,fact_reviewed,Qwen3.5-2B,24625979,0,0,6,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),9606208,5,7,6,0.4167,0.4545,0.4348,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),18316409,0,6,12,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),19323996,0,5,18,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),19809494,6,11,5,0.3529,0.5455,0.4286,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),21253570,2,6,3,0.25,0.4,0.3077,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),21906946,4,4,10,0.5,0.2857,0.3636,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),22822152,3,8,9,0.2727,0.25,0.2609,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),24625979,0,0,6,0.0,0.0,0.0,False,True,,20261117_codex_gold8_v12_a1
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),9606208,4,3,7,0.5714,0.3636,0.4444,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),18316409,2,7,10,0.2222,0.1667,0.1905,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),19323996,0,6,18,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),19809494,5,7,6,0.4167,0.4545,0.4348,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),21253570,1,5,4,0.1667,0.2,0.1818,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),21906946,4,4,10,0.5,0.2857,0.3636,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),22822152,3,5,9,0.375,0.25,0.3,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),24625979,0,8,6,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),9606208,3,2,8,0.6,0.2727,0.375,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),18316409,0,6,12,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),19323996,0,4,18,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),19809494,5,3,6,0.625,0.4545,0.5263,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),21253570,1,3,4,0.25,0.2,0.2222,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),21906946,3,2,11,0.6,0.2143,0.3158,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),22822152,1,5,11,0.1667,0.0833,0.1111,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),24625979,0,3,6,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),9606208,0,0,11,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),18316409,2,5,10,0.2857,0.1667,0.2105,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),19323996,0,0,18,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),19809494,0,0,11,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),21253570,1,3,4,0.25,0.2,0.2222,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),21906946,3,6,11,0.3333,0.2143,0.2609,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),22822152,7,4,5,0.6364,0.5833,0.6087,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),24625979,1,4,5,0.2,0.1667,0.1818,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A2,exact,Qwen3.5-2B,9606208,0,2,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a2_v12
+anchor8,A2,exact,Qwen3.5-2B,18316409,0,10,12,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a2_v12
+anchor8,A2,exact,Qwen3.5-2B,19323996,0,7,18,0.0,0.0,0.0,True,False,False,20261017_qwen35_gold8_a2_v12
+anchor8,A2,exact,Qwen3.5-2B,19809494,0,2,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a2_v12
+anchor8,A2,exact,Qwen3.5-2B,21253570,0,0,5,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a2_v12
+anchor8,A2,exact,Qwen3.5-2B,21906946,1,8,13,0.1111,0.0714,0.087,False,False,False,20261017_qwen35_gold8_a2_v12
+anchor8,A2,exact,Qwen3.5-2B,22822152,0,9,12,0.0,0.0,0.0,False,False,False,20261017_qwen35_gold8_a2_v12
+anchor8,A2,exact,Qwen3.5-2B,24625979,0,0,6,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a2_v12
+anchor8,A2,exact,GPT-6.2-Sol (Codex),9606208,5,8,6,0.3846,0.4545,0.4167,False,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,exact,GPT-6.2-Sol (Codex),18316409,0,7,12,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,exact,GPT-6.2-Sol (Codex),19323996,1,7,17,0.125,0.0556,0.0769,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,exact,GPT-6.2-Sol (Codex),19809494,6,12,5,0.3333,0.5455,0.4138,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,exact,GPT-6.2-Sol (Codex),21253570,2,6,3,0.25,0.4,0.3077,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,exact,GPT-6.2-Sol (Codex),21906946,4,5,10,0.4444,0.2857,0.3478,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,exact,GPT-6.2-Sol (Codex),22822152,3,11,9,0.2143,0.25,0.2308,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,exact,GPT-6.2-Sol (Codex),24625979,0,8,6,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,exact,GLM-5.3 Flash (Sail),9606208,3,6,8,0.3333,0.2727,0.3,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 Flash (Sail),18316409,2,5,10,0.2857,0.1667,0.2105,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 Flash (Sail),19323996,1,6,17,0.1429,0.0556,0.08,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 Flash (Sail),19809494,4,10,7,0.2857,0.3636,0.32,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 Flash (Sail),21253570,2,3,3,0.4,0.4,0.4,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 Flash (Sail),21906946,1,6,13,0.1429,0.0714,0.0952,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 Flash (Sail),22822152,2,7,10,0.2222,0.1667,0.1905,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 Flash (Sail),24625979,1,7,5,0.125,0.1667,0.1429,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),9606208,4,3,7,0.5714,0.3636,0.4444,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),18316409,0,6,12,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),19323996,0,7,18,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),19809494,4,4,7,0.5,0.3636,0.4211,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),21253570,2,4,3,0.3333,0.4,0.3636,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),21906946,1,4,13,0.2,0.0714,0.1053,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),22822152,1,4,11,0.2,0.0833,0.1176,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),24625979,0,5,6,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 (Sail),9606208,2,4,9,0.3333,0.1818,0.2353,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 (Sail),18316409,2,7,10,0.2222,0.1667,0.1905,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 (Sail),19323996,0,4,18,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 (Sail),19809494,3,9,8,0.25,0.2727,0.2609,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 (Sail),21253570,0,4,5,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 (Sail),21906946,2,6,12,0.25,0.1429,0.1818,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 (Sail),22822152,2,10,10,0.1667,0.1667,0.1667,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 (Sail),24625979,0,6,6,0.0,0.0,0.0,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,B,exact,Qwen3.5-2B,9606208,0,0,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_b_v12
+anchor8,B,exact,Qwen3.5-2B,18316409,0,0,12,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_b_v12
+anchor8,B,exact,Qwen3.5-2B,19323996,0,0,18,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_b_v12
+anchor8,B,exact,Qwen3.5-2B,19809494,0,0,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_b_v12
+anchor8,B,exact,Qwen3.5-2B,21253570,0,12,5,0.0,0.0,0.0,False,False,True,20261017_qwen35_gold8_b_v12
+anchor8,B,exact,Qwen3.5-2B,21906946,1,8,13,0.1111,0.0714,0.087,True,False,False,20261017_qwen35_gold8_b_v12
+anchor8,B,exact,Qwen3.5-2B,22822152,0,5,12,0.0,0.0,0.0,False,False,False,20261017_qwen35_gold8_b_v12
+anchor8,B,exact,Qwen3.5-2B,24625979,0,0,6,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_b_v12
+anchor8,B,exact,GPT-6.2-Sol (Codex),9606208,4,10,7,0.2857,0.3636,0.32,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,exact,GPT-6.2-Sol (Codex),18316409,0,30,12,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,exact,GPT-6.2-Sol (Codex),19323996,1,14,17,0.0667,0.0556,0.0606,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,exact,GPT-6.2-Sol (Codex),19809494,5,18,6,0.2174,0.4545,0.2941,False,False,,20261117_codex_gold8_v12_b
+anchor8,B,exact,GPT-6.2-Sol (Codex),21253570,2,19,3,0.0952,0.4,0.1538,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,exact,GPT-6.2-Sol (Codex),21906946,2,25,12,0.0741,0.1429,0.0976,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,exact,GPT-6.2-Sol (Codex),22822152,2,21,10,0.087,0.1667,0.1143,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,exact,GPT-6.2-Sol (Codex),24625979,0,10,6,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,exact,GLM-5.3 Flash (Sail),9606208,2,0,9,1.0,0.1818,0.3077,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 Flash (Sail),18316409,2,4,10,0.3333,0.1667,0.2222,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 Flash (Sail),19323996,0,0,18,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 Flash (Sail),19809494,4,7,7,0.3636,0.3636,0.3636,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 Flash (Sail),21253570,2,2,3,0.5,0.4,0.4444,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 Flash (Sail),21906946,0,0,14,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 Flash (Sail),22822152,4,7,8,0.3636,0.3333,0.3478,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 Flash (Sail),24625979,0,5,6,0.0,0.0,0.0,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),9606208,4,4,7,0.5,0.3636,0.4211,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),18316409,0,4,12,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),19323996,0,13,18,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),19809494,2,6,9,0.25,0.1818,0.2105,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),21253570,2,5,3,0.2857,0.4,0.3333,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),21906946,0,0,14,0.0,0.0,0.0,False,True,True,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),22822152,1,6,11,0.1429,0.0833,0.1053,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),24625979,1,5,5,0.1667,0.1667,0.1667,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 (Sail),9606208,2,4,9,0.3333,0.1818,0.2353,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 (Sail),18316409,2,5,10,0.2857,0.1667,0.2105,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 (Sail),19323996,0,0,18,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 (Sail),19809494,0,0,11,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 (Sail),21253570,0,0,5,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 (Sail),21906946,0,0,14,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 (Sail),22822152,0,0,12,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 (Sail),24625979,0,5,6,0.0,0.0,0.0,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_b
+extension16,A1,exact,Qwen3.5-2B,10402470,1,19,6,0.05,0.1429,0.0741,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,12847081,0,0,15,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,19593383,0,0,53,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,20829795,0,8,10,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,20929849,0,0,30,0.0,0.0,0.0,True,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,22342749,0,3,16,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,22810588,0,0,5,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,22859820,0,0,6,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,22908315,0,1,11,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,23649807,0,8,12,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,24040423,0,5,14,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,27541139,0,10,14,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,32934238,0,0,11,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,34824371,1,5,8,0.1667,0.1111,0.1333,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,GPT-6.2-Sol (Codex),10402470,2,4,5,0.3333,0.2857,0.3077,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),12847081,2,12,13,0.1429,0.1333,0.1379,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),19593383,10,11,43,0.4762,0.1887,0.2703,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),20829795,0,4,10,0.0,0.0,0.0,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),20929849,4,5,26,0.4444,0.1333,0.2051,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),21238927,0,0,12,0.0,0.0,0.0,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),22342749,0,7,16,0.0,0.0,0.0,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),22810588,1,5,4,0.1667,0.2,0.1818,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),22859820,1,5,5,0.1667,0.1667,0.1667,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),22908315,0,3,11,0.0,0.0,0.0,False,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),23649807,3,9,9,0.25,0.25,0.25,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),24040423,3,5,11,0.375,0.2143,0.2727,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),26675724,6,14,9,0.3,0.4,0.3429,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),27541139,2,7,12,0.2222,0.1429,0.1739,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),32934238,3,6,8,0.3333,0.2727,0.3,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),34824371,1,8,8,0.1111,0.1111,0.1111,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),10402470,2,4,5,0.3333,0.2857,0.3077,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),12847081,0,6,15,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),19593383,0,0,53,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),20829795,0,5,10,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),20929849,2,9,28,0.1818,0.0667,0.0976,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),22342749,0,4,16,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),22810588,1,6,4,0.1429,0.2,0.1667,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),22859820,1,7,5,0.125,0.1667,0.1429,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),22908315,0,1,11,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),23649807,3,6,9,0.3333,0.25,0.2857,False,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),24040423,1,2,13,0.3333,0.0714,0.1176,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),26675724,4,11,11,0.2667,0.2667,0.2667,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),27541139,1,2,13,0.3333,0.0714,0.1176,False,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),32934238,3,6,8,0.3333,0.2727,0.3,False,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),34824371,1,7,8,0.125,0.1111,0.1176,False,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),10402470,2,3,5,0.4,0.2857,0.3333,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),12847081,1,6,14,0.1429,0.0667,0.0909,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),19593383,11,13,42,0.4583,0.2075,0.2857,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),20829795,0,4,10,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),20929849,2,9,28,0.1818,0.0667,0.0976,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),22342749,1,3,15,0.25,0.0625,0.1,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),22810588,0,4,5,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),22859820,0,5,6,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),22908315,0,0,11,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),23649807,0,4,12,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),24040423,1,2,13,0.3333,0.0714,0.1176,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),26675724,1,6,14,0.1429,0.0667,0.0909,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),27541139,0,3,14,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),32934238,2,6,9,0.25,0.1818,0.2105,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),34824371,1,3,8,0.25,0.1111,0.1538,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),10402470,1,2,6,0.3333,0.1429,0.2,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),12847081,0,0,15,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),19593383,9,6,44,0.6,0.1698,0.2647,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),20829795,1,5,9,0.1667,0.1,0.125,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),20929849,0,0,30,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),22342749,0,4,16,0.0,0.0,0.0,False,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),22810588,2,4,3,0.3333,0.4,0.3636,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),22859820,2,6,4,0.25,0.3333,0.2857,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),22908315,0,2,11,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),23649807,2,5,10,0.2857,0.1667,0.2105,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),24040423,0,0,14,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),26675724,0,0,15,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),27541139,0,0,14,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),32934238,3,4,8,0.4286,0.2727,0.3333,False,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),34824371,2,2,7,0.5,0.2222,0.3077,False,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,Qwen3.5-2B,10402470,4,16,3,0.2,0.5714,0.2963,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,12847081,0,0,15,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,19593383,0,0,53,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,20829795,0,8,10,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,20929849,0,0,30,0.0,0.0,0.0,True,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,22342749,0,3,16,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,22810588,0,0,5,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,22859820,0,0,6,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,22908315,0,1,11,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,23649807,0,8,12,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,24040423,2,3,12,0.4,0.1429,0.2105,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,27541139,0,10,14,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,32934238,0,0,11,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,34824371,2,4,7,0.3333,0.2222,0.2667,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),10402470,4,2,3,0.6667,0.5714,0.6154,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),12847081,2,12,13,0.1429,0.1333,0.1379,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),19593383,10,11,43,0.4762,0.1887,0.2703,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),20829795,0,4,10,0.0,0.0,0.0,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),20929849,4,5,26,0.4444,0.1333,0.2051,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),21238927,0,0,12,0.0,0.0,0.0,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),22342749,0,7,16,0.0,0.0,0.0,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),22810588,1,5,4,0.1667,0.2,0.1818,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),22859820,1,5,5,0.1667,0.1667,0.1667,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),22908315,0,3,11,0.0,0.0,0.0,False,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),23649807,3,9,9,0.25,0.25,0.25,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),24040423,3,5,11,0.375,0.2143,0.2727,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),26675724,6,14,9,0.3,0.4,0.3429,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),27541139,2,7,12,0.2222,0.1429,0.1739,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),32934238,3,6,8,0.3333,0.2727,0.3,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),34824371,1,8,8,0.1111,0.1111,0.1111,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),10402470,4,2,3,0.6667,0.5714,0.6154,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),12847081,1,5,14,0.1667,0.0667,0.0952,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),19593383,0,0,53,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),20829795,1,4,9,0.2,0.1,0.1333,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),20929849,2,9,28,0.1818,0.0667,0.0976,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),22342749,0,4,16,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),22810588,1,6,4,0.1429,0.2,0.1667,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),22859820,1,7,5,0.125,0.1667,0.1429,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),22908315,0,1,11,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),23649807,3,6,9,0.3333,0.25,0.2857,False,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),24040423,2,1,12,0.6667,0.1429,0.2353,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),26675724,4,11,11,0.2667,0.2667,0.2667,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),27541139,1,2,13,0.3333,0.0714,0.1176,False,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),32934238,3,6,8,0.3333,0.2727,0.3,False,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),34824371,2,6,7,0.25,0.2222,0.2353,False,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),10402470,4,1,3,0.8,0.5714,0.6667,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),12847081,1,6,14,0.1429,0.0667,0.0909,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),19593383,11,13,42,0.4583,0.2075,0.2857,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),20829795,1,3,9,0.25,0.1,0.1429,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),20929849,3,8,27,0.2727,0.1,0.1463,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),22342749,1,3,15,0.25,0.0625,0.1,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),22810588,1,3,4,0.25,0.2,0.2222,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),22859820,0,5,6,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),22908315,0,0,11,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),23649807,0,4,12,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),24040423,1,2,13,0.3333,0.0714,0.1176,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),26675724,2,5,13,0.2857,0.1333,0.1818,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),27541139,0,3,14,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),32934238,2,6,9,0.25,0.1818,0.2105,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),34824371,2,2,7,0.5,0.2222,0.3077,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),10402470,2,1,5,0.6667,0.2857,0.4,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),12847081,0,0,15,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),19593383,9,6,44,0.6,0.1698,0.2647,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),20829795,1,5,9,0.1667,0.1,0.125,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),20929849,0,0,30,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),22342749,0,4,16,0.0,0.0,0.0,False,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),22810588,2,4,3,0.3333,0.4,0.3636,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),22859820,2,6,4,0.25,0.3333,0.2857,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),22908315,0,2,11,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),23649807,3,4,9,0.4286,0.25,0.3158,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),24040423,0,0,14,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),26675724,0,0,15,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),27541139,0,0,14,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),32934238,3,4,8,0.4286,0.2727,0.3333,False,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),34824371,3,1,6,0.75,0.3333,0.4615,False,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1

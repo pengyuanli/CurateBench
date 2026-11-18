@@ -1,0 +1,53 @@
+{
+  "calls_by_model": {
+    "qwen": 49,
+    "codex": 49,
+    "glmflash": 49,
+    "deepseek": 49,
+    "glm": 49
+  },
+  "all_available_prompt_hashes_match_within_paper_and_track": true,
+  "codex_visible_output_above_2048_calls": {
+    "anchor8:B": 5
+  },
+  "sail_cost_estimates_asap_usd": {
+    "glmflash": {
+      "calls": 49,
+      "input_tokens": 621913,
+      "cached_input_tokens": 11950,
+      "output_tokens": 53992,
+      "estimated_usd": 0.08623
+    },
+    "deepseek": {
+      "calls": 49,
+      "input_tokens": 600950,
+      "cached_input_tokens": 7168,
+      "output_tokens": 30313,
+      "estimated_usd": 0.06258
+    },
+    "glm": {
+      "calls": 49,
+      "input_tokens": 621913,
+      "cached_input_tokens": 10176,
+      "output_tokens": 38559,
+      "estimated_usd": 0.7201
+    }
+  },
+  "sail_rates_usd_per_million": {
+    "glmflash": {
+      "input": 0.11,
+      "cached_input": 0.02,
+      "output": 0.35
+    },
+    "deepseek": {
+      "input": 0.09,
+      "cached_input": 0.006,
+      "output": 0.3
+    },
+    "glm": {
+      "input": 0.98,
+      "cached_input": 0.18,
+      "output": 3.08
+    }
+  }
+}

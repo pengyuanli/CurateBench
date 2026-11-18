@@ -1,0 +1,326 @@
+{
+  "full_sample_papers": 24,
+  "cohort_attempts": [
+    {
+      "cohort": "anchor8",
+      "track": "B",
+      "model": "qwen",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "B",
+      "model": "codex",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "B",
+      "model": "glmflash",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "B",
+      "model": "deepseek",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "B",
+      "model": "glm",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "B",
+      "model": "kimi",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "B",
+      "model": "gemma",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "B",
+      "model": "qwen36",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "A1",
+      "model": "qwen",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "A1",
+      "model": "codex",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "A1",
+      "model": "glmflash",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "A1",
+      "model": "deepseek",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "A1",
+      "model": "glm",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "A1",
+      "model": "kimi",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "A1",
+      "model": "gemma",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "A1",
+      "model": "qwen36",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "A2",
+      "model": "qwen",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "A2",
+      "model": "codex",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "A2",
+      "model": "glmflash",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "A2",
+      "model": "deepseek",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "A2",
+      "model": "glm",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "A2",
+      "model": "kimi",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "A2",
+      "model": "gemma",
+      "attempted": 8
+    },
+    {
+      "cohort": "anchor8",
+      "track": "A2",
+      "model": "qwen36",
+      "attempted": 8
+    },
+    {
+      "cohort": "extension16",
+      "track": "B",
+      "model": "qwen",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "B",
+      "model": "codex",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "B",
+      "model": "glmflash",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "B",
+      "model": "deepseek",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "B",
+      "model": "glm",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "B",
+      "model": "kimi",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "B",
+      "model": "gemma",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "B",
+      "model": "qwen36",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "A1",
+      "model": "qwen",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "A1",
+      "model": "codex",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "A1",
+      "model": "glmflash",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "A1",
+      "model": "deepseek",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "A1",
+      "model": "glm",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "A1",
+      "model": "kimi",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "A1",
+      "model": "gemma",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "A1",
+      "model": "qwen36",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "A2",
+      "model": "qwen",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "A2",
+      "model": "codex",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "A2",
+      "model": "glmflash",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "A2",
+      "model": "deepseek",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "A2",
+      "model": "glm",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "A2",
+      "model": "kimi",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "A2",
+      "model": "gemma",
+      "attempted": 16
+    },
+    {
+      "cohort": "extension16",
+      "track": "A2",
+      "model": "qwen36",
+      "attempted": 16
+    }
+  ],
+  "unfinished": [],
+  "models_with_complete_runs": {
+    "B": [
+      "qwen",
+      "codex",
+      "glmflash",
+      "deepseek",
+      "glm",
+      "kimi",
+      "gemma",
+      "qwen36"
+    ],
+    "A1": [
+      "qwen",
+      "codex",
+      "glmflash",
+      "deepseek",
+      "glm",
+      "kimi",
+      "gemma",
+      "qwen36"
+    ],
+    "A2": [
+      "qwen",
+      "codex",
+      "glmflash",
+      "deepseek",
+      "glm",
+      "kimi",
+      "gemma",
+      "qwen36"
+    ]
+  }
+}

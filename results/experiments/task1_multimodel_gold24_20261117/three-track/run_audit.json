@@ -1,0 +1,88 @@
+{
+  "all_prompt_hashes_match_within_paper_and_track": true,
+  "matched_call_records": 760,
+  "fact_review_decisions": {
+    "anchor8:A1": 235,
+    "anchor8:A2": 296,
+    "anchor8:B": 221,
+    "extension16:A1": 363,
+    "extension16:A2": 469,
+    "extension16:B": 342
+  },
+  "completion_run_sail_usage": {
+    "kimi": {
+      "calls": 95,
+      "input_tokens": 1142407,
+      "cached_input_tokens": 97671,
+      "output_tokens": 144183,
+      "estimated_usd": 3.02847
+    },
+    "gemma": {
+      "calls": 95,
+      "input_tokens": 1134571,
+      "cached_input_tokens": 102824,
+      "output_tokens": 67868,
+      "estimated_usd": 0.47398
+    },
+    "qwen36": {
+      "calls": 95,
+      "input_tokens": 1180919,
+      "cached_input_tokens": 99584,
+      "output_tokens": 85314,
+      "estimated_usd": 0.09018
+    },
+    "glmflash": {
+      "calls": 46,
+      "input_tokens": 511016,
+      "cached_input_tokens": 91013,
+      "output_tokens": 43394,
+      "estimated_usd": 0.06321
+    },
+    "deepseek": {
+      "calls": 46,
+      "input_tokens": 493351,
+      "cached_input_tokens": 88411,
+      "output_tokens": 29200,
+      "estimated_usd": 0.04574
+    },
+    "glm": {
+      "calls": 46,
+      "input_tokens": 511016,
+      "cached_input_tokens": 93381,
+      "output_tokens": 38347,
+      "estimated_usd": 0.5442
+    }
+  },
+  "rates_usd_per_million": {
+    "glmflash": {
+      "input": 0.11,
+      "cached_input": 0.02,
+      "output": 0.35
+    },
+    "deepseek": {
+      "input": 0.09,
+      "cached_input": 0.006,
+      "output": 0.3
+    },
+    "glm": {
+      "input": 0.98,
+      "cached_input": 0.18,
+      "output": 3.08
+    },
+    "kimi": {
+      "input": 1.5,
+      "cached_input": 0.2,
+      "output": 10.0
+    },
+    "gemma": {
+      "input": 0.4,
+      "cached_input": 0.2,
+      "output": 0.6
+    },
+    "qwen36": {
+      "input": 0.05,
+      "cached_input": 0.02,
+      "output": 0.4
+    }
+  }
+}

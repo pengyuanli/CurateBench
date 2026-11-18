@@ -1,0 +1,1153 @@
+cohort,track,stage,model,pmid,TP,FP,FN,precision,recall,f1,strict_valid,parse_error,output_cap,run_id
+anchor8,B,exact,Qwen3.5-2B,9606208,0,0,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_b_v12
+anchor8,B,exact,Qwen3.5-2B,18316409,0,0,12,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_b_v12
+anchor8,B,exact,Qwen3.5-2B,19323996,0,0,18,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_b_v12
+anchor8,B,exact,Qwen3.5-2B,19809494,0,0,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_b_v12
+anchor8,B,exact,Qwen3.5-2B,21253570,0,12,5,0.0,0.0,0.0,False,False,True,20261017_qwen35_gold8_b_v12
+anchor8,B,exact,Qwen3.5-2B,21906946,1,8,13,0.1111,0.0714,0.087,True,False,False,20261017_qwen35_gold8_b_v12
+anchor8,B,exact,Qwen3.5-2B,22822152,0,5,12,0.0,0.0,0.0,False,False,False,20261017_qwen35_gold8_b_v12
+anchor8,B,exact,Qwen3.5-2B,24625979,0,0,6,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_b_v12
+anchor8,B,exact,GPT-6.2-Sol (Codex),9606208,4,10,7,0.2857,0.3636,0.32,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,exact,GPT-6.2-Sol (Codex),18316409,0,30,12,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,exact,GPT-6.2-Sol (Codex),19323996,1,14,17,0.0667,0.0556,0.0606,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,exact,GPT-6.2-Sol (Codex),19809494,5,18,6,0.2174,0.4545,0.2941,False,False,,20261117_codex_gold8_v12_b
+anchor8,B,exact,GPT-6.2-Sol (Codex),21253570,2,19,3,0.0952,0.4,0.1538,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,exact,GPT-6.2-Sol (Codex),21906946,2,25,12,0.0741,0.1429,0.0976,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,exact,GPT-6.2-Sol (Codex),22822152,2,21,10,0.087,0.1667,0.1143,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,exact,GPT-6.2-Sol (Codex),24625979,0,10,6,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,exact,GLM-5.3 Flash (Sail),9606208,2,0,9,1.0,0.1818,0.3077,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 Flash (Sail),18316409,2,4,10,0.3333,0.1667,0.2222,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 Flash (Sail),19323996,0,0,18,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 Flash (Sail),19809494,4,7,7,0.3636,0.3636,0.3636,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 Flash (Sail),21253570,2,2,3,0.5,0.4,0.4444,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 Flash (Sail),21906946,0,0,14,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 Flash (Sail),22822152,4,7,8,0.3636,0.3333,0.3478,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 Flash (Sail),24625979,0,5,6,0.0,0.0,0.0,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),9606208,4,4,7,0.5,0.3636,0.4211,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),18316409,0,4,12,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),19323996,0,13,18,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),19809494,2,6,9,0.25,0.1818,0.2105,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),21253570,2,5,3,0.2857,0.4,0.3333,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),21906946,0,0,14,0.0,0.0,0.0,False,True,True,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),22822152,1,6,11,0.1429,0.0833,0.1053,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),24625979,1,5,5,0.1667,0.1667,0.1667,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 (Sail),9606208,2,4,9,0.3333,0.1818,0.2353,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 (Sail),18316409,2,5,10,0.2857,0.1667,0.2105,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 (Sail),19323996,0,0,18,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 (Sail),19809494,0,0,11,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 (Sail),21253570,0,0,5,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 (Sail),21906946,0,0,14,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 (Sail),22822152,0,0,12,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,exact,GLM-5.3 (Sail),24625979,0,5,6,0.0,0.0,0.0,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,exact,Kimi K3.1 Pro (Sail),9606208,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+anchor8,B,exact,Kimi K3.1 Pro (Sail),18316409,0,5,12,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_kimi_fixed_b
+anchor8,B,exact,Kimi K3.1 Pro (Sail),19323996,0,0,18,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+anchor8,B,exact,Kimi K3.1 Pro (Sail),19809494,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+anchor8,B,exact,Kimi K3.1 Pro (Sail),21253570,2,5,3,0.2857,0.4,0.3333,True,False,False,20261117_gold24_completion_kimi_fixed_b
+anchor8,B,exact,Kimi K3.1 Pro (Sail),21906946,0,0,14,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+anchor8,B,exact,Kimi K3.1 Pro (Sail),22822152,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+anchor8,B,exact,Kimi K3.1 Pro (Sail),24625979,0,0,6,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+anchor8,B,exact,Gemma 4 31B IT (Sail),9606208,3,3,8,0.5,0.2727,0.3529,False,False,False,20261117_gold24_completion_gemma_b
+anchor8,B,exact,Gemma 4 31B IT (Sail),18316409,0,7,12,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_b
+anchor8,B,exact,Gemma 4 31B IT (Sail),19323996,0,9,18,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_b
+anchor8,B,exact,Gemma 4 31B IT (Sail),19809494,0,9,11,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_b
+anchor8,B,exact,Gemma 4 31B IT (Sail),21253570,1,5,4,0.1667,0.2,0.1818,False,False,False,20261117_gold24_completion_gemma_b
+anchor8,B,exact,Gemma 4 31B IT (Sail),21906946,0,0,14,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_gemma_b
+anchor8,B,exact,Gemma 4 31B IT (Sail),22822152,1,8,11,0.1111,0.0833,0.0952,False,False,False,20261117_gold24_completion_gemma_b
+anchor8,B,exact,Gemma 4 31B IT (Sail),24625979,0,6,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_b
+anchor8,B,exact,Qwen3.6-35B-A3B (Sail),9606208,4,1,7,0.8,0.3636,0.5,False,False,False,20261117_gold24_completion_qwen36_b
+anchor8,B,exact,Qwen3.6-35B-A3B (Sail),18316409,2,7,10,0.2222,0.1667,0.1905,False,False,False,20261117_gold24_completion_qwen36_b
+anchor8,B,exact,Qwen3.6-35B-A3B (Sail),19323996,0,0,18,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen36_b
+anchor8,B,exact,Qwen3.6-35B-A3B (Sail),19809494,2,12,9,0.1429,0.1818,0.16,False,False,False,20261117_gold24_completion_qwen36_b
+anchor8,B,exact,Qwen3.6-35B-A3B (Sail),21253570,1,5,4,0.1667,0.2,0.1818,False,False,False,20261117_gold24_completion_qwen36_b
+anchor8,B,exact,Qwen3.6-35B-A3B (Sail),21906946,0,0,14,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen36_b
+anchor8,B,exact,Qwen3.6-35B-A3B (Sail),22822152,1,13,11,0.0714,0.0833,0.0769,False,False,False,20261117_gold24_completion_qwen36_b
+anchor8,B,exact,Qwen3.6-35B-A3B (Sail),24625979,0,12,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_b
+anchor8,B,fact_reviewed,Qwen3.5-2B,9606208,0,0,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_b_v12
+anchor8,B,fact_reviewed,Qwen3.5-2B,18316409,0,0,12,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_b_v12
+anchor8,B,fact_reviewed,Qwen3.5-2B,19323996,0,0,18,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_b_v12
+anchor8,B,fact_reviewed,Qwen3.5-2B,19809494,0,0,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_b_v12
+anchor8,B,fact_reviewed,Qwen3.5-2B,21253570,0,12,5,0.0,0.0,0.0,False,False,True,20261017_qwen35_gold8_b_v12
+anchor8,B,fact_reviewed,Qwen3.5-2B,21906946,1,8,13,0.1111,0.0714,0.087,True,False,False,20261017_qwen35_gold8_b_v12
+anchor8,B,fact_reviewed,Qwen3.5-2B,22822152,0,5,12,0.0,0.0,0.0,False,False,False,20261017_qwen35_gold8_b_v12
+anchor8,B,fact_reviewed,Qwen3.5-2B,24625979,0,0,6,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_b_v12
+anchor8,B,fact_reviewed,GPT-6.2-Sol (Codex),9606208,5,9,6,0.3571,0.4545,0.4,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,fact_reviewed,GPT-6.2-Sol (Codex),18316409,0,30,12,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,fact_reviewed,GPT-6.2-Sol (Codex),19323996,1,14,17,0.0667,0.0556,0.0606,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,fact_reviewed,GPT-6.2-Sol (Codex),19809494,5,18,6,0.2174,0.4545,0.2941,False,False,,20261117_codex_gold8_v12_b
+anchor8,B,fact_reviewed,GPT-6.2-Sol (Codex),21253570,2,19,3,0.0952,0.4,0.1538,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,fact_reviewed,GPT-6.2-Sol (Codex),21906946,9,18,5,0.3333,0.6429,0.439,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,fact_reviewed,GPT-6.2-Sol (Codex),22822152,3,20,9,0.1304,0.25,0.1714,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,fact_reviewed,GPT-6.2-Sol (Codex),24625979,0,10,6,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_b
+anchor8,B,fact_reviewed,GLM-5.3 Flash (Sail),9606208,2,0,9,1.0,0.1818,0.3077,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,fact_reviewed,GLM-5.3 Flash (Sail),18316409,2,4,10,0.3333,0.1667,0.2222,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,fact_reviewed,GLM-5.3 Flash (Sail),19323996,0,0,18,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,fact_reviewed,GLM-5.3 Flash (Sail),19809494,5,6,6,0.4545,0.4545,0.4545,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,fact_reviewed,GLM-5.3 Flash (Sail),21253570,2,2,3,0.5,0.4,0.4444,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,fact_reviewed,GLM-5.3 Flash (Sail),21906946,0,0,14,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,fact_reviewed,GLM-5.3 Flash (Sail),22822152,5,6,7,0.4545,0.4167,0.4348,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,fact_reviewed,GLM-5.3 Flash (Sail),24625979,0,5,6,0.0,0.0,0.0,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b
+anchor8,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),9606208,5,3,6,0.625,0.4545,0.5263,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),18316409,0,4,12,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),19323996,0,13,18,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),19809494,3,5,8,0.375,0.2727,0.3158,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),21253570,2,5,3,0.2857,0.4,0.3333,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),21906946,0,0,14,0.0,0.0,0.0,False,True,True,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),22822152,1,6,11,0.1429,0.0833,0.1053,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),24625979,1,5,5,0.1667,0.1667,0.1667,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b
+anchor8,B,fact_reviewed,GLM-5.3 (Sail),9606208,2,4,9,0.3333,0.1818,0.2353,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,fact_reviewed,GLM-5.3 (Sail),18316409,2,5,10,0.2857,0.1667,0.2105,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,fact_reviewed,GLM-5.3 (Sail),19323996,0,0,18,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,fact_reviewed,GLM-5.3 (Sail),19809494,0,0,11,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,fact_reviewed,GLM-5.3 (Sail),21253570,0,0,5,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,fact_reviewed,GLM-5.3 (Sail),21906946,0,0,14,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,fact_reviewed,GLM-5.3 (Sail),22822152,0,0,12,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,fact_reviewed,GLM-5.3 (Sail),24625979,0,5,6,0.0,0.0,0.0,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_b
+anchor8,B,fact_reviewed,Kimi K3.1 Pro (Sail),9606208,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+anchor8,B,fact_reviewed,Kimi K3.1 Pro (Sail),18316409,0,5,12,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_kimi_fixed_b
+anchor8,B,fact_reviewed,Kimi K3.1 Pro (Sail),19323996,0,0,18,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+anchor8,B,fact_reviewed,Kimi K3.1 Pro (Sail),19809494,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+anchor8,B,fact_reviewed,Kimi K3.1 Pro (Sail),21253570,2,5,3,0.2857,0.4,0.3333,True,False,False,20261117_gold24_completion_kimi_fixed_b
+anchor8,B,fact_reviewed,Kimi K3.1 Pro (Sail),21906946,0,0,14,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+anchor8,B,fact_reviewed,Kimi K3.1 Pro (Sail),22822152,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+anchor8,B,fact_reviewed,Kimi K3.1 Pro (Sail),24625979,0,0,6,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+anchor8,B,fact_reviewed,Gemma 4 31B IT (Sail),9606208,3,3,8,0.5,0.2727,0.3529,False,False,False,20261117_gold24_completion_gemma_b
+anchor8,B,fact_reviewed,Gemma 4 31B IT (Sail),18316409,0,7,12,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_b
+anchor8,B,fact_reviewed,Gemma 4 31B IT (Sail),19323996,0,9,18,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_b
+anchor8,B,fact_reviewed,Gemma 4 31B IT (Sail),19809494,2,7,9,0.2222,0.1818,0.2,False,False,False,20261117_gold24_completion_gemma_b
+anchor8,B,fact_reviewed,Gemma 4 31B IT (Sail),21253570,1,5,4,0.1667,0.2,0.1818,False,False,False,20261117_gold24_completion_gemma_b
+anchor8,B,fact_reviewed,Gemma 4 31B IT (Sail),21906946,0,0,14,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_gemma_b
+anchor8,B,fact_reviewed,Gemma 4 31B IT (Sail),22822152,1,8,11,0.1111,0.0833,0.0952,False,False,False,20261117_gold24_completion_gemma_b
+anchor8,B,fact_reviewed,Gemma 4 31B IT (Sail),24625979,0,6,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_b
+anchor8,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),9606208,4,1,7,0.8,0.3636,0.5,False,False,False,20261117_gold24_completion_qwen36_b
+anchor8,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),18316409,2,7,10,0.2222,0.1667,0.1905,False,False,False,20261117_gold24_completion_qwen36_b
+anchor8,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),19323996,0,0,18,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen36_b
+anchor8,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),19809494,3,11,8,0.2143,0.2727,0.24,False,False,False,20261117_gold24_completion_qwen36_b
+anchor8,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),21253570,1,5,4,0.1667,0.2,0.1818,False,False,False,20261117_gold24_completion_qwen36_b
+anchor8,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),21906946,0,0,14,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen36_b
+anchor8,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),22822152,3,11,9,0.2143,0.25,0.2308,False,False,False,20261117_gold24_completion_qwen36_b
+anchor8,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),24625979,0,12,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_b
+anchor8,A1,exact,Qwen3.5-2B,9606208,0,0,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,exact,Qwen3.5-2B,18316409,0,0,12,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,exact,Qwen3.5-2B,19323996,0,0,18,0.0,0.0,0.0,True,False,False,20261017_qwen35_gold8_a1_v12
+anchor8,A1,exact,Qwen3.5-2B,19809494,0,0,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,exact,Qwen3.5-2B,21253570,0,0,5,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,exact,Qwen3.5-2B,21906946,1,5,13,0.1667,0.0714,0.1,False,False,False,20261017_qwen35_gold8_a1_v12
+anchor8,A1,exact,Qwen3.5-2B,22822152,0,7,12,0.0,0.0,0.0,False,False,False,20261017_qwen35_gold8_a1_v12
+anchor8,A1,exact,Qwen3.5-2B,24625979,0,0,6,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,exact,GPT-6.2-Sol (Codex),9606208,5,7,6,0.4167,0.4545,0.4348,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,exact,GPT-6.2-Sol (Codex),18316409,0,6,12,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,exact,GPT-6.2-Sol (Codex),19323996,0,5,18,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,exact,GPT-6.2-Sol (Codex),19809494,6,11,5,0.3529,0.5455,0.4286,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,exact,GPT-6.2-Sol (Codex),21253570,2,6,3,0.25,0.4,0.3077,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,exact,GPT-6.2-Sol (Codex),21906946,2,6,12,0.25,0.1429,0.1818,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,exact,GPT-6.2-Sol (Codex),22822152,2,9,10,0.1818,0.1667,0.1739,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,exact,GPT-6.2-Sol (Codex),24625979,0,0,6,0.0,0.0,0.0,False,True,,20261117_codex_gold8_v12_a1
+anchor8,A1,exact,GLM-5.3 Flash (Sail),9606208,4,3,7,0.5714,0.3636,0.4444,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 Flash (Sail),18316409,2,7,10,0.2222,0.1667,0.1905,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 Flash (Sail),19323996,0,6,18,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 Flash (Sail),19809494,2,10,9,0.1667,0.1818,0.1739,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 Flash (Sail),21253570,1,5,4,0.1667,0.2,0.1818,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 Flash (Sail),21906946,2,6,12,0.25,0.1429,0.1818,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 Flash (Sail),22822152,2,6,10,0.25,0.1667,0.2,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 Flash (Sail),24625979,0,8,6,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),9606208,3,2,8,0.6,0.2727,0.375,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),18316409,0,6,12,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),19323996,0,4,18,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),19809494,4,4,7,0.5,0.3636,0.4211,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),21253570,1,3,4,0.25,0.2,0.2222,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),21906946,2,3,12,0.4,0.1429,0.2105,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),22822152,1,5,11,0.1667,0.0833,0.1111,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),24625979,0,3,6,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 (Sail),9606208,0,0,11,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 (Sail),18316409,2,5,10,0.2857,0.1667,0.2105,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 (Sail),19323996,0,0,18,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 (Sail),19809494,0,0,11,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 (Sail),21253570,1,3,4,0.25,0.2,0.2222,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 (Sail),21906946,2,7,12,0.2222,0.1429,0.1739,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 (Sail),22822152,3,8,9,0.2727,0.25,0.2609,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,exact,GLM-5.3 (Sail),24625979,1,4,5,0.2,0.1667,0.1818,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,exact,Kimi K3.1 Pro (Sail),9606208,5,4,6,0.5556,0.4545,0.5,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+anchor8,A1,exact,Kimi K3.1 Pro (Sail),18316409,2,5,10,0.2857,0.1667,0.2105,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+anchor8,A1,exact,Kimi K3.1 Pro (Sail),19323996,0,5,18,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+anchor8,A1,exact,Kimi K3.1 Pro (Sail),19809494,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+anchor8,A1,exact,Kimi K3.1 Pro (Sail),21253570,1,4,4,0.2,0.2,0.2,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+anchor8,A1,exact,Kimi K3.1 Pro (Sail),21906946,3,2,11,0.6,0.2143,0.3158,False,False,True,20261117_gold24_completion_kimi_fixed_a1
+anchor8,A1,exact,Kimi K3.1 Pro (Sail),22822152,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+anchor8,A1,exact,Kimi K3.1 Pro (Sail),24625979,0,5,6,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+anchor8,A1,exact,Gemma 4 31B IT (Sail),9606208,1,3,10,0.25,0.0909,0.1333,False,False,False,20261117_gold24_completion_gemma_a1
+anchor8,A1,exact,Gemma 4 31B IT (Sail),18316409,0,9,12,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a1
+anchor8,A1,exact,Gemma 4 31B IT (Sail),19323996,0,4,18,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a1
+anchor8,A1,exact,Gemma 4 31B IT (Sail),19809494,0,9,11,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a1
+anchor8,A1,exact,Gemma 4 31B IT (Sail),21253570,1,5,4,0.1667,0.2,0.1818,False,False,False,20261117_gold24_completion_gemma_a1
+anchor8,A1,exact,Gemma 4 31B IT (Sail),21906946,1,5,13,0.1667,0.0714,0.1,False,False,False,20261117_gold24_completion_gemma_a1
+anchor8,A1,exact,Gemma 4 31B IT (Sail),22822152,1,6,11,0.1429,0.0833,0.1053,False,False,False,20261117_gold24_completion_gemma_a1
+anchor8,A1,exact,Gemma 4 31B IT (Sail),24625979,0,7,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a1
+anchor8,A1,exact,Qwen3.6-35B-A3B (Sail),9606208,1,5,10,0.1667,0.0909,0.1176,False,False,False,20261117_gold24_completion_qwen36_a1
+anchor8,A1,exact,Qwen3.6-35B-A3B (Sail),18316409,2,7,10,0.2222,0.1667,0.1905,False,False,False,20261117_gold24_completion_qwen36_a1
+anchor8,A1,exact,Qwen3.6-35B-A3B (Sail),19323996,0,8,18,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_a1
+anchor8,A1,exact,Qwen3.6-35B-A3B (Sail),19809494,3,11,8,0.2143,0.2727,0.24,False,False,False,20261117_gold24_completion_qwen36_a1
+anchor8,A1,exact,Qwen3.6-35B-A3B (Sail),21253570,1,4,4,0.2,0.2,0.2,False,False,False,20261117_gold24_completion_qwen36_a1
+anchor8,A1,exact,Qwen3.6-35B-A3B (Sail),21906946,1,7,13,0.125,0.0714,0.0909,False,False,False,20261117_gold24_completion_qwen36_a1
+anchor8,A1,exact,Qwen3.6-35B-A3B (Sail),22822152,1,8,11,0.1111,0.0833,0.0952,False,False,False,20261117_gold24_completion_qwen36_a1
+anchor8,A1,exact,Qwen3.6-35B-A3B (Sail),24625979,0,10,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_a1
+anchor8,A1,fact_reviewed,Qwen3.5-2B,9606208,0,0,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,fact_reviewed,Qwen3.5-2B,18316409,0,0,12,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,fact_reviewed,Qwen3.5-2B,19323996,0,0,18,0.0,0.0,0.0,True,False,False,20261017_qwen35_gold8_a1_v12
+anchor8,A1,fact_reviewed,Qwen3.5-2B,19809494,0,0,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,fact_reviewed,Qwen3.5-2B,21253570,0,0,5,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,fact_reviewed,Qwen3.5-2B,21906946,2,4,12,0.3333,0.1429,0.2,False,False,False,20261017_qwen35_gold8_a1_v12
+anchor8,A1,fact_reviewed,Qwen3.5-2B,22822152,0,7,12,0.0,0.0,0.0,False,False,False,20261017_qwen35_gold8_a1_v12
+anchor8,A1,fact_reviewed,Qwen3.5-2B,24625979,0,0,6,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a1_v12
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),9606208,5,7,6,0.4167,0.4545,0.4348,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),18316409,0,6,12,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),19323996,0,5,18,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),19809494,6,11,5,0.3529,0.5455,0.4286,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),21253570,2,6,3,0.25,0.4,0.3077,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),21906946,4,4,10,0.5,0.2857,0.3636,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),22822152,3,8,9,0.2727,0.25,0.2609,True,False,,20261117_codex_gold8_v12_a1
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),24625979,0,0,6,0.0,0.0,0.0,False,True,,20261117_codex_gold8_v12_a1
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),9606208,4,3,7,0.5714,0.3636,0.4444,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),18316409,2,7,10,0.2222,0.1667,0.1905,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),19323996,0,6,18,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),19809494,5,7,6,0.4167,0.4545,0.4348,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),21253570,1,5,4,0.1667,0.2,0.1818,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),21906946,4,4,10,0.5,0.2857,0.3636,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),22822152,3,5,9,0.375,0.25,0.3,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),24625979,0,8,6,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),9606208,3,2,8,0.6,0.2727,0.375,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),18316409,0,6,12,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),19323996,0,4,18,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),19809494,5,3,6,0.625,0.4545,0.5263,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),21253570,1,3,4,0.25,0.2,0.2222,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),21906946,3,2,11,0.6,0.2143,0.3158,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),22822152,1,5,11,0.1667,0.0833,0.1111,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),24625979,0,3,6,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),9606208,0,0,11,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),18316409,2,5,10,0.2857,0.1667,0.2105,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),19323996,0,0,18,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),19809494,0,0,11,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),21253570,1,3,4,0.25,0.2,0.2222,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),21906946,3,6,11,0.3333,0.2143,0.2609,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),22822152,7,4,5,0.6364,0.5833,0.6087,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),24625979,1,4,5,0.2,0.1667,0.1818,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a1
+anchor8,A1,fact_reviewed,Kimi K3.1 Pro (Sail),9606208,5,4,6,0.5556,0.4545,0.5,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+anchor8,A1,fact_reviewed,Kimi K3.1 Pro (Sail),18316409,2,5,10,0.2857,0.1667,0.2105,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+anchor8,A1,fact_reviewed,Kimi K3.1 Pro (Sail),19323996,0,5,18,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+anchor8,A1,fact_reviewed,Kimi K3.1 Pro (Sail),19809494,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+anchor8,A1,fact_reviewed,Kimi K3.1 Pro (Sail),21253570,1,4,4,0.2,0.2,0.2,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+anchor8,A1,fact_reviewed,Kimi K3.1 Pro (Sail),21906946,3,2,11,0.6,0.2143,0.3158,False,False,True,20261117_gold24_completion_kimi_fixed_a1
+anchor8,A1,fact_reviewed,Kimi K3.1 Pro (Sail),22822152,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+anchor8,A1,fact_reviewed,Kimi K3.1 Pro (Sail),24625979,0,5,6,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+anchor8,A1,fact_reviewed,Gemma 4 31B IT (Sail),9606208,2,2,9,0.5,0.1818,0.2667,False,False,False,20261117_gold24_completion_gemma_a1
+anchor8,A1,fact_reviewed,Gemma 4 31B IT (Sail),18316409,0,9,12,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a1
+anchor8,A1,fact_reviewed,Gemma 4 31B IT (Sail),19323996,0,4,18,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a1
+anchor8,A1,fact_reviewed,Gemma 4 31B IT (Sail),19809494,3,6,8,0.3333,0.2727,0.3,False,False,False,20261117_gold24_completion_gemma_a1
+anchor8,A1,fact_reviewed,Gemma 4 31B IT (Sail),21253570,1,5,4,0.1667,0.2,0.1818,False,False,False,20261117_gold24_completion_gemma_a1
+anchor8,A1,fact_reviewed,Gemma 4 31B IT (Sail),21906946,3,3,11,0.5,0.2143,0.3,False,False,False,20261117_gold24_completion_gemma_a1
+anchor8,A1,fact_reviewed,Gemma 4 31B IT (Sail),22822152,2,5,10,0.2857,0.1667,0.2105,False,False,False,20261117_gold24_completion_gemma_a1
+anchor8,A1,fact_reviewed,Gemma 4 31B IT (Sail),24625979,0,7,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a1
+anchor8,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),9606208,3,3,8,0.5,0.2727,0.3529,False,False,False,20261117_gold24_completion_qwen36_a1
+anchor8,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),18316409,2,7,10,0.2222,0.1667,0.1905,False,False,False,20261117_gold24_completion_qwen36_a1
+anchor8,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),19323996,0,8,18,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_a1
+anchor8,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),19809494,7,7,4,0.5,0.6364,0.56,False,False,False,20261117_gold24_completion_qwen36_a1
+anchor8,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),21253570,1,4,4,0.2,0.2,0.2,False,False,False,20261117_gold24_completion_qwen36_a1
+anchor8,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),21906946,3,5,11,0.375,0.2143,0.2727,False,False,False,20261117_gold24_completion_qwen36_a1
+anchor8,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),22822152,1,8,11,0.1111,0.0833,0.0952,False,False,False,20261117_gold24_completion_qwen36_a1
+anchor8,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),24625979,0,10,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_a1
+anchor8,A2,exact,Qwen3.5-2B,9606208,0,2,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a2_v12
+anchor8,A2,exact,Qwen3.5-2B,18316409,0,10,12,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a2_v12
+anchor8,A2,exact,Qwen3.5-2B,19323996,0,7,18,0.0,0.0,0.0,True,False,False,20261017_qwen35_gold8_a2_v12
+anchor8,A2,exact,Qwen3.5-2B,19809494,0,2,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a2_v12
+anchor8,A2,exact,Qwen3.5-2B,21253570,0,0,5,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a2_v12
+anchor8,A2,exact,Qwen3.5-2B,21906946,1,8,13,0.1111,0.0714,0.087,False,False,False,20261017_qwen35_gold8_a2_v12
+anchor8,A2,exact,Qwen3.5-2B,22822152,0,9,12,0.0,0.0,0.0,False,False,False,20261017_qwen35_gold8_a2_v12
+anchor8,A2,exact,Qwen3.5-2B,24625979,0,0,6,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a2_v12
+anchor8,A2,exact,GPT-6.2-Sol (Codex),9606208,5,8,6,0.3846,0.4545,0.4167,False,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,exact,GPT-6.2-Sol (Codex),18316409,0,7,12,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,exact,GPT-6.2-Sol (Codex),19323996,1,7,17,0.125,0.0556,0.0769,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,exact,GPT-6.2-Sol (Codex),19809494,6,12,5,0.3333,0.5455,0.4138,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,exact,GPT-6.2-Sol (Codex),21253570,2,6,3,0.25,0.4,0.3077,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,exact,GPT-6.2-Sol (Codex),21906946,4,5,10,0.4444,0.2857,0.3478,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,exact,GPT-6.2-Sol (Codex),22822152,3,11,9,0.2143,0.25,0.2308,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,exact,GPT-6.2-Sol (Codex),24625979,0,8,6,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,exact,GLM-5.3 Flash (Sail),9606208,3,6,8,0.3333,0.2727,0.3,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 Flash (Sail),18316409,2,5,10,0.2857,0.1667,0.2105,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 Flash (Sail),19323996,1,6,17,0.1429,0.0556,0.08,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 Flash (Sail),19809494,4,10,7,0.2857,0.3636,0.32,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 Flash (Sail),21253570,2,3,3,0.4,0.4,0.4,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 Flash (Sail),21906946,1,6,13,0.1429,0.0714,0.0952,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 Flash (Sail),22822152,2,7,10,0.2222,0.1667,0.1905,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 Flash (Sail),24625979,1,7,5,0.125,0.1667,0.1429,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),9606208,4,3,7,0.5714,0.3636,0.4444,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),18316409,0,6,12,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),19323996,0,7,18,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),19809494,4,4,7,0.5,0.3636,0.4211,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),21253570,2,4,3,0.3333,0.4,0.3636,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),21906946,1,4,13,0.2,0.0714,0.1053,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),22822152,1,4,11,0.2,0.0833,0.1176,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),24625979,0,5,6,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 (Sail),9606208,2,4,9,0.3333,0.1818,0.2353,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 (Sail),18316409,2,7,10,0.2222,0.1667,0.1905,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 (Sail),19323996,0,4,18,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 (Sail),19809494,3,9,8,0.25,0.2727,0.2609,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 (Sail),21253570,0,4,5,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 (Sail),21906946,2,6,12,0.25,0.1429,0.1818,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 (Sail),22822152,2,10,10,0.1667,0.1667,0.1667,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,exact,GLM-5.3 (Sail),24625979,0,6,6,0.0,0.0,0.0,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,exact,Kimi K3.1 Pro (Sail),9606208,5,2,6,0.7143,0.4545,0.5556,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+anchor8,A2,exact,Kimi K3.1 Pro (Sail),18316409,2,5,10,0.2857,0.1667,0.2105,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+anchor8,A2,exact,Kimi K3.1 Pro (Sail),19323996,0,5,18,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+anchor8,A2,exact,Kimi K3.1 Pro (Sail),19809494,8,7,3,0.5333,0.7273,0.6154,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+anchor8,A2,exact,Kimi K3.1 Pro (Sail),21253570,1,4,4,0.2,0.2,0.2,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+anchor8,A2,exact,Kimi K3.1 Pro (Sail),21906946,2,6,12,0.25,0.1429,0.1818,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+anchor8,A2,exact,Kimi K3.1 Pro (Sail),22822152,1,1,11,0.5,0.0833,0.1429,False,True,True,20261117_gold24_completion_kimi_fixed_a2
+anchor8,A2,exact,Kimi K3.1 Pro (Sail),24625979,0,5,6,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+anchor8,A2,exact,Gemma 4 31B IT (Sail),9606208,2,5,9,0.2857,0.1818,0.2222,False,False,False,20261117_gold24_completion_gemma_a2
+anchor8,A2,exact,Gemma 4 31B IT (Sail),18316409,0,8,12,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a2
+anchor8,A2,exact,Gemma 4 31B IT (Sail),19323996,0,5,18,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a2
+anchor8,A2,exact,Gemma 4 31B IT (Sail),19809494,1,9,10,0.1,0.0909,0.0952,False,False,False,20261117_gold24_completion_gemma_a2
+anchor8,A2,exact,Gemma 4 31B IT (Sail),21253570,1,5,4,0.1667,0.2,0.1818,False,False,False,20261117_gold24_completion_gemma_a2
+anchor8,A2,exact,Gemma 4 31B IT (Sail),21906946,1,5,13,0.1667,0.0714,0.1,False,False,False,20261117_gold24_completion_gemma_a2
+anchor8,A2,exact,Gemma 4 31B IT (Sail),22822152,1,7,11,0.125,0.0833,0.1,False,False,False,20261117_gold24_completion_gemma_a2
+anchor8,A2,exact,Gemma 4 31B IT (Sail),24625979,1,6,5,0.1429,0.1667,0.1538,False,False,False,20261117_gold24_completion_gemma_a2
+anchor8,A2,exact,Qwen3.6-35B-A3B (Sail),9606208,3,2,8,0.6,0.2727,0.375,False,False,False,20261117_gold24_completion_qwen36_a2
+anchor8,A2,exact,Qwen3.6-35B-A3B (Sail),18316409,2,8,10,0.2,0.1667,0.1818,False,False,False,20261117_gold24_completion_qwen36_a2
+anchor8,A2,exact,Qwen3.6-35B-A3B (Sail),19323996,0,9,18,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_a2
+anchor8,A2,exact,Qwen3.6-35B-A3B (Sail),19809494,3,10,8,0.2308,0.2727,0.25,False,False,False,20261117_gold24_completion_qwen36_a2
+anchor8,A2,exact,Qwen3.6-35B-A3B (Sail),21253570,1,7,4,0.125,0.2,0.1538,False,False,False,20261117_gold24_completion_qwen36_a2
+anchor8,A2,exact,Qwen3.6-35B-A3B (Sail),21906946,1,6,13,0.1429,0.0714,0.0952,False,False,False,20261117_gold24_completion_qwen36_a2
+anchor8,A2,exact,Qwen3.6-35B-A3B (Sail),22822152,1,13,11,0.0714,0.0833,0.0769,False,False,False,20261117_gold24_completion_qwen36_a2
+anchor8,A2,exact,Qwen3.6-35B-A3B (Sail),24625979,0,9,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_a2
+anchor8,A2,fact_reviewed,Qwen3.5-2B,9606208,0,2,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a2_v12
+anchor8,A2,fact_reviewed,Qwen3.5-2B,18316409,0,10,12,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a2_v12
+anchor8,A2,fact_reviewed,Qwen3.5-2B,19323996,0,7,18,0.0,0.0,0.0,True,False,False,20261017_qwen35_gold8_a2_v12
+anchor8,A2,fact_reviewed,Qwen3.5-2B,19809494,0,2,11,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a2_v12
+anchor8,A2,fact_reviewed,Qwen3.5-2B,21253570,0,0,5,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a2_v12
+anchor8,A2,fact_reviewed,Qwen3.5-2B,21906946,1,8,13,0.1111,0.0714,0.087,False,False,False,20261017_qwen35_gold8_a2_v12
+anchor8,A2,fact_reviewed,Qwen3.5-2B,22822152,1,8,11,0.1111,0.0833,0.0952,False,False,False,20261017_qwen35_gold8_a2_v12
+anchor8,A2,fact_reviewed,Qwen3.5-2B,24625979,0,0,6,0.0,0.0,0.0,False,True,True,20261017_qwen35_gold8_a2_v12
+anchor8,A2,fact_reviewed,GPT-6.2-Sol (Codex),9606208,5,8,6,0.3846,0.4545,0.4167,False,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,fact_reviewed,GPT-6.2-Sol (Codex),18316409,0,7,12,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,fact_reviewed,GPT-6.2-Sol (Codex),19323996,1,7,17,0.125,0.0556,0.0769,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,fact_reviewed,GPT-6.2-Sol (Codex),19809494,6,12,5,0.3333,0.5455,0.4138,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,fact_reviewed,GPT-6.2-Sol (Codex),21253570,2,6,3,0.25,0.4,0.3077,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,fact_reviewed,GPT-6.2-Sol (Codex),21906946,4,5,10,0.4444,0.2857,0.3478,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,fact_reviewed,GPT-6.2-Sol (Codex),22822152,4,10,8,0.2857,0.3333,0.3077,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,fact_reviewed,GPT-6.2-Sol (Codex),24625979,0,8,6,0.0,0.0,0.0,True,False,,20261117_codex_gold8_v12_a2
+anchor8,A2,fact_reviewed,GLM-5.3 Flash (Sail),9606208,3,6,8,0.3333,0.2727,0.3,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,GLM-5.3 Flash (Sail),18316409,2,5,10,0.2857,0.1667,0.2105,False,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,GLM-5.3 Flash (Sail),19323996,1,6,17,0.1429,0.0556,0.08,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,GLM-5.3 Flash (Sail),19809494,7,7,4,0.5,0.6364,0.56,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,GLM-5.3 Flash (Sail),21253570,2,3,3,0.4,0.4,0.4,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,GLM-5.3 Flash (Sail),21906946,2,5,12,0.2857,0.1429,0.1905,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,GLM-5.3 Flash (Sail),22822152,3,6,9,0.3333,0.25,0.2857,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,GLM-5.3 Flash (Sail),24625979,2,6,4,0.25,0.3333,0.2857,True,False,False,sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),9606208,4,3,7,0.5714,0.3636,0.4444,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),18316409,0,6,12,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),19323996,0,7,18,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),19809494,5,3,6,0.625,0.4545,0.5263,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),21253570,2,4,3,0.3333,0.4,0.3636,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),21906946,3,2,11,0.6,0.2143,0.3158,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),22822152,1,4,11,0.2,0.0833,0.1176,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),24625979,0,5,6,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,GLM-5.3 (Sail),9606208,2,4,9,0.3333,0.1818,0.2353,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,GLM-5.3 (Sail),18316409,2,7,10,0.2222,0.1667,0.1905,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,GLM-5.3 (Sail),19323996,0,4,18,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,GLM-5.3 (Sail),19809494,6,6,5,0.5,0.5455,0.5217,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,GLM-5.3 (Sail),21253570,1,3,4,0.25,0.2,0.2222,False,True,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,GLM-5.3 (Sail),21906946,3,5,11,0.375,0.2143,0.2727,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,GLM-5.3 (Sail),22822152,3,9,9,0.25,0.25,0.25,True,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,GLM-5.3 (Sail),24625979,0,6,6,0.0,0.0,0.0,False,False,False,sail_zai-org_GLM-5.3_gold8_multimodel_a2
+anchor8,A2,fact_reviewed,Kimi K3.1 Pro (Sail),9606208,5,2,6,0.7143,0.4545,0.5556,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+anchor8,A2,fact_reviewed,Kimi K3.1 Pro (Sail),18316409,2,5,10,0.2857,0.1667,0.2105,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+anchor8,A2,fact_reviewed,Kimi K3.1 Pro (Sail),19323996,0,5,18,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+anchor8,A2,fact_reviewed,Kimi K3.1 Pro (Sail),19809494,9,6,2,0.6,0.8182,0.6923,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+anchor8,A2,fact_reviewed,Kimi K3.1 Pro (Sail),21253570,1,4,4,0.2,0.2,0.2,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+anchor8,A2,fact_reviewed,Kimi K3.1 Pro (Sail),21906946,4,4,10,0.5,0.2857,0.3636,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+anchor8,A2,fact_reviewed,Kimi K3.1 Pro (Sail),22822152,1,1,11,0.5,0.0833,0.1429,False,True,True,20261117_gold24_completion_kimi_fixed_a2
+anchor8,A2,fact_reviewed,Kimi K3.1 Pro (Sail),24625979,0,5,6,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+anchor8,A2,fact_reviewed,Gemma 4 31B IT (Sail),9606208,3,4,8,0.4286,0.2727,0.3333,False,False,False,20261117_gold24_completion_gemma_a2
+anchor8,A2,fact_reviewed,Gemma 4 31B IT (Sail),18316409,0,8,12,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a2
+anchor8,A2,fact_reviewed,Gemma 4 31B IT (Sail),19323996,0,5,18,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a2
+anchor8,A2,fact_reviewed,Gemma 4 31B IT (Sail),19809494,5,5,6,0.5,0.4545,0.4762,False,False,False,20261117_gold24_completion_gemma_a2
+anchor8,A2,fact_reviewed,Gemma 4 31B IT (Sail),21253570,1,5,4,0.1667,0.2,0.1818,False,False,False,20261117_gold24_completion_gemma_a2
+anchor8,A2,fact_reviewed,Gemma 4 31B IT (Sail),21906946,3,3,11,0.5,0.2143,0.3,False,False,False,20261117_gold24_completion_gemma_a2
+anchor8,A2,fact_reviewed,Gemma 4 31B IT (Sail),22822152,1,7,11,0.125,0.0833,0.1,False,False,False,20261117_gold24_completion_gemma_a2
+anchor8,A2,fact_reviewed,Gemma 4 31B IT (Sail),24625979,1,6,5,0.1429,0.1667,0.1538,False,False,False,20261117_gold24_completion_gemma_a2
+anchor8,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),9606208,3,2,8,0.6,0.2727,0.375,False,False,False,20261117_gold24_completion_qwen36_a2
+anchor8,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),18316409,2,8,10,0.2,0.1667,0.1818,False,False,False,20261117_gold24_completion_qwen36_a2
+anchor8,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),19323996,0,9,18,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_a2
+anchor8,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),19809494,6,7,5,0.4615,0.5455,0.5,False,False,False,20261117_gold24_completion_qwen36_a2
+anchor8,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),21253570,1,7,4,0.125,0.2,0.1538,False,False,False,20261117_gold24_completion_qwen36_a2
+anchor8,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),21906946,3,4,11,0.4286,0.2143,0.2857,False,False,False,20261117_gold24_completion_qwen36_a2
+anchor8,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),22822152,2,12,10,0.1429,0.1667,0.1538,False,False,False,20261117_gold24_completion_qwen36_a2
+anchor8,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),24625979,0,9,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,B,exact,Qwen3.5-2B,10402470,1,14,6,0.0667,0.1429,0.0909,False,False,False,20261117_gold24_completion_qwen_b
+extension16,B,exact,Qwen3.5-2B,12847081,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,exact,Qwen3.5-2B,19593383,0,0,53,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,exact,Qwen3.5-2B,20829795,0,5,10,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_qwen_b
+extension16,B,exact,Qwen3.5-2B,20929849,0,8,30,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_qwen_b
+extension16,B,exact,Qwen3.5-2B,21238927,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,exact,Qwen3.5-2B,22342749,0,0,16,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,exact,Qwen3.5-2B,22810588,0,0,5,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,exact,Qwen3.5-2B,22859820,0,0,6,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,exact,Qwen3.5-2B,22908315,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,exact,Qwen3.5-2B,23649807,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,exact,Qwen3.5-2B,24040423,0,7,14,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen_b
+extension16,B,exact,Qwen3.5-2B,26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,exact,Qwen3.5-2B,27541139,1,8,13,0.1111,0.0714,0.087,False,False,False,20261117_gold24_completion_qwen_b
+extension16,B,exact,Qwen3.5-2B,32934238,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,exact,Qwen3.5-2B,34824371,1,8,8,0.1111,0.1111,0.1111,False,False,False,20261117_gold24_completion_qwen_b
+extension16,B,exact,GPT-6.2-Sol (Codex),10402470,2,4,5,0.3333,0.2857,0.3077,True,False,,20261117_gold24_completion_codex_b
+extension16,B,exact,GPT-6.2-Sol (Codex),12847081,3,10,12,0.2308,0.2,0.2143,True,False,,20261117_gold24_completion_codex_b
+extension16,B,exact,GPT-6.2-Sol (Codex),19593383,9,17,44,0.3462,0.1698,0.2278,True,False,,20261117_gold24_completion_codex_b
+extension16,B,exact,GPT-6.2-Sol (Codex),20829795,0,6,10,0.0,0.0,0.0,True,False,,20261117_gold24_completion_codex_b
+extension16,B,exact,GPT-6.2-Sol (Codex),20929849,4,5,26,0.4444,0.1333,0.2051,True,False,,20261117_gold24_completion_codex_b
+extension16,B,exact,GPT-6.2-Sol (Codex),21238927,3,15,9,0.1667,0.25,0.2,True,False,,20261117_gold24_completion_codex_b
+extension16,B,exact,GPT-6.2-Sol (Codex),22342749,0,29,16,0.0,0.0,0.0,True,False,,20261117_gold24_completion_codex_b
+extension16,B,exact,GPT-6.2-Sol (Codex),22810588,1,17,4,0.0556,0.2,0.087,True,False,,20261117_gold24_completion_codex_b
+extension16,B,exact,GPT-6.2-Sol (Codex),22859820,1,12,5,0.0769,0.1667,0.1053,True,False,,20261117_gold24_completion_codex_b
+extension16,B,exact,GPT-6.2-Sol (Codex),22908315,4,34,7,0.1053,0.3636,0.1633,True,False,,20261117_gold24_completion_codex_b
+extension16,B,exact,GPT-6.2-Sol (Codex),23649807,3,17,9,0.15,0.25,0.1875,True,False,,20261117_gold24_completion_codex_b
+extension16,B,exact,GPT-6.2-Sol (Codex),24040423,4,5,10,0.4444,0.2857,0.3478,True,False,,20261117_gold24_completion_codex_b
+extension16,B,exact,GPT-6.2-Sol (Codex),26675724,6,30,9,0.1667,0.4,0.2353,True,False,,20261117_gold24_completion_codex_b
+extension16,B,exact,GPT-6.2-Sol (Codex),27541139,3,18,11,0.1429,0.2143,0.1714,True,False,,20261117_gold24_completion_codex_b
+extension16,B,exact,GPT-6.2-Sol (Codex),32934238,4,9,7,0.3077,0.3636,0.3333,True,False,,20261117_gold24_completion_codex_b
+extension16,B,exact,GPT-6.2-Sol (Codex),34824371,1,29,8,0.0333,0.1111,0.0513,True,False,,20261117_gold24_completion_codex_b
+extension16,B,exact,GLM-5.3 Flash (Sail),10402470,2,4,5,0.3333,0.2857,0.3077,True,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,exact,GLM-5.3 Flash (Sail),12847081,1,2,14,0.3333,0.0667,0.1111,False,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,exact,GLM-5.3 Flash (Sail),19593383,7,9,46,0.4375,0.1321,0.2029,False,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,exact,GLM-5.3 Flash (Sail),20829795,0,6,10,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,exact,GLM-5.3 Flash (Sail),20929849,3,8,27,0.2727,0.1,0.1463,False,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,exact,GLM-5.3 Flash (Sail),21238927,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glmflash_b
+extension16,B,exact,GLM-5.3 Flash (Sail),22342749,0,0,16,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glmflash_b
+extension16,B,exact,GLM-5.3 Flash (Sail),22810588,1,7,4,0.125,0.2,0.1538,True,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,exact,GLM-5.3 Flash (Sail),22859820,0,0,6,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glmflash_b
+extension16,B,exact,GLM-5.3 Flash (Sail),22908315,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glmflash_b
+extension16,B,exact,GLM-5.3 Flash (Sail),23649807,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glmflash_b
+extension16,B,exact,GLM-5.3 Flash (Sail),24040423,1,2,13,0.3333,0.0714,0.1176,True,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,exact,GLM-5.3 Flash (Sail),26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glmflash_b
+extension16,B,exact,GLM-5.3 Flash (Sail),27541139,1,3,13,0.25,0.0714,0.1111,False,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,exact,GLM-5.3 Flash (Sail),32934238,1,7,10,0.125,0.0909,0.1053,False,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,exact,GLM-5.3 Flash (Sail),34824371,0,0,9,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glmflash_b
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),10402470,2,3,5,0.4,0.2857,0.3333,False,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),12847081,1,3,14,0.25,0.0667,0.1053,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),19593383,9,7,44,0.5625,0.1698,0.2609,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),20829795,0,6,10,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),20929849,3,9,27,0.25,0.1,0.1429,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),21238927,0,4,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),22342749,0,0,16,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_deepseek_b
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),22810588,1,11,4,0.0833,0.2,0.1176,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),22859820,0,6,6,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),22908315,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_deepseek_b
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),23649807,0,7,12,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),24040423,1,6,13,0.1429,0.0714,0.0952,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),26675724,2,6,13,0.25,0.1333,0.1739,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),27541139,0,3,14,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),32934238,1,6,10,0.1429,0.0909,0.1111,False,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),34824371,1,6,8,0.1429,0.1111,0.125,False,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,exact,GLM-5.3 (Sail),10402470,2,3,5,0.4,0.2857,0.3333,True,False,False,20261117_gold24_completion_glm_b
+extension16,B,exact,GLM-5.3 (Sail),12847081,1,3,14,0.25,0.0667,0.1053,False,False,False,20261117_gold24_completion_glm_b
+extension16,B,exact,GLM-5.3 (Sail),19593383,9,10,44,0.4737,0.1698,0.25,True,False,False,20261117_gold24_completion_glm_b
+extension16,B,exact,GLM-5.3 (Sail),20829795,0,5,10,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_glm_b
+extension16,B,exact,GLM-5.3 (Sail),20929849,0,0,30,0.0,0.0,0.0,False,True,False,20261117_gold24_completion_glm_b
+extension16,B,exact,GLM-5.3 (Sail),21238927,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glm_b
+extension16,B,exact,GLM-5.3 (Sail),22342749,0,0,16,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glm_b
+extension16,B,exact,GLM-5.3 (Sail),22810588,0,0,5,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glm_b
+extension16,B,exact,GLM-5.3 (Sail),22859820,0,0,6,0.0,0.0,0.0,False,True,False,20261117_gold24_completion_glm_b
+extension16,B,exact,GLM-5.3 (Sail),22908315,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glm_b
+extension16,B,exact,GLM-5.3 (Sail),23649807,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glm_b
+extension16,B,exact,GLM-5.3 (Sail),24040423,2,1,12,0.6667,0.1429,0.2353,False,False,False,20261117_gold24_completion_glm_b
+extension16,B,exact,GLM-5.3 (Sail),26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glm_b
+extension16,B,exact,GLM-5.3 (Sail),27541139,2,3,12,0.4,0.1429,0.2105,False,False,False,20261117_gold24_completion_glm_b
+extension16,B,exact,GLM-5.3 (Sail),32934238,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glm_b
+extension16,B,exact,GLM-5.3 (Sail),34824371,0,0,9,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glm_b
+extension16,B,exact,Kimi K3.1 Pro (Sail),10402470,2,3,5,0.4,0.2857,0.3333,True,False,False,20261117_gold24_completion_kimi_fixed_b
+extension16,B,exact,Kimi K3.1 Pro (Sail),12847081,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,exact,Kimi K3.1 Pro (Sail),19593383,0,0,53,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,exact,Kimi K3.1 Pro (Sail),20829795,0,0,10,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,exact,Kimi K3.1 Pro (Sail),20929849,0,0,30,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,exact,Kimi K3.1 Pro (Sail),21238927,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,exact,Kimi K3.1 Pro (Sail),22342749,0,0,16,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,exact,Kimi K3.1 Pro (Sail),22810588,0,0,5,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,exact,Kimi K3.1 Pro (Sail),22859820,0,0,6,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,exact,Kimi K3.1 Pro (Sail),22908315,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,exact,Kimi K3.1 Pro (Sail),23649807,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,exact,Kimi K3.1 Pro (Sail),24040423,2,1,12,0.6667,0.1429,0.2353,True,False,False,20261117_gold24_completion_kimi_fixed_b
+extension16,B,exact,Kimi K3.1 Pro (Sail),26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,exact,Kimi K3.1 Pro (Sail),27541139,1,3,13,0.25,0.0714,0.1111,True,False,False,20261117_gold24_completion_kimi_fixed_b
+extension16,B,exact,Kimi K3.1 Pro (Sail),32934238,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,exact,Kimi K3.1 Pro (Sail),34824371,0,0,9,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,exact,Gemma 4 31B IT (Sail),10402470,2,3,5,0.4,0.2857,0.3333,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,exact,Gemma 4 31B IT (Sail),12847081,1,6,14,0.1429,0.0667,0.0909,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,exact,Gemma 4 31B IT (Sail),19593383,5,7,48,0.4167,0.0943,0.1538,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,exact,Gemma 4 31B IT (Sail),20829795,0,4,10,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,exact,Gemma 4 31B IT (Sail),20929849,3,7,27,0.3,0.1,0.15,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,exact,Gemma 4 31B IT (Sail),21238927,0,9,12,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,exact,Gemma 4 31B IT (Sail),22342749,4,5,12,0.4444,0.25,0.32,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,exact,Gemma 4 31B IT (Sail),22810588,1,5,4,0.1667,0.2,0.1818,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,exact,Gemma 4 31B IT (Sail),22859820,0,9,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,exact,Gemma 4 31B IT (Sail),22908315,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_gemma_b
+extension16,B,exact,Gemma 4 31B IT (Sail),23649807,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_gemma_b
+extension16,B,exact,Gemma 4 31B IT (Sail),24040423,1,2,13,0.3333,0.0714,0.1176,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,exact,Gemma 4 31B IT (Sail),26675724,2,5,13,0.2857,0.1333,0.1818,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,exact,Gemma 4 31B IT (Sail),27541139,0,5,14,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,exact,Gemma 4 31B IT (Sail),32934238,3,10,8,0.2308,0.2727,0.25,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,exact,Gemma 4 31B IT (Sail),34824371,1,5,8,0.1667,0.1111,0.1333,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),10402470,2,5,5,0.2857,0.2857,0.2857,False,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),12847081,2,3,13,0.4,0.1333,0.2,True,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),19593383,0,0,53,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen36_b
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),20829795,0,7,10,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),20929849,2,7,28,0.2222,0.0667,0.1026,False,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),21238927,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen36_b
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),22342749,0,0,16,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen36_b
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),22810588,0,9,5,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),22859820,0,0,6,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen36_b
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),22908315,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen36_b
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),23649807,2,9,10,0.1818,0.1667,0.1739,False,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),24040423,0,3,14,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen36_b
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),27541139,0,4,14,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),32934238,2,7,9,0.2222,0.1818,0.2,False,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),34824371,1,7,8,0.125,0.1111,0.1176,False,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,fact_reviewed,Qwen3.5-2B,10402470,4,11,3,0.2667,0.5714,0.3636,False,False,False,20261117_gold24_completion_qwen_b
+extension16,B,fact_reviewed,Qwen3.5-2B,12847081,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,fact_reviewed,Qwen3.5-2B,19593383,0,0,53,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,fact_reviewed,Qwen3.5-2B,20829795,0,5,10,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_qwen_b
+extension16,B,fact_reviewed,Qwen3.5-2B,20929849,0,8,30,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_qwen_b
+extension16,B,fact_reviewed,Qwen3.5-2B,21238927,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,fact_reviewed,Qwen3.5-2B,22342749,0,0,16,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,fact_reviewed,Qwen3.5-2B,22810588,0,0,5,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,fact_reviewed,Qwen3.5-2B,22859820,0,0,6,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,fact_reviewed,Qwen3.5-2B,22908315,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,fact_reviewed,Qwen3.5-2B,23649807,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,fact_reviewed,Qwen3.5-2B,24040423,2,5,12,0.2857,0.1429,0.1905,False,False,False,20261117_gold24_completion_qwen_b
+extension16,B,fact_reviewed,Qwen3.5-2B,26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,fact_reviewed,Qwen3.5-2B,27541139,1,8,13,0.1111,0.0714,0.087,False,False,False,20261117_gold24_completion_qwen_b
+extension16,B,fact_reviewed,Qwen3.5-2B,32934238,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_b
+extension16,B,fact_reviewed,Qwen3.5-2B,34824371,2,7,7,0.2222,0.2222,0.2222,False,False,False,20261117_gold24_completion_qwen_b
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),10402470,4,2,3,0.6667,0.5714,0.6154,True,False,,20261117_gold24_completion_codex_b
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),12847081,3,10,12,0.2308,0.2,0.2143,True,False,,20261117_gold24_completion_codex_b
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),19593383,9,17,44,0.3462,0.1698,0.2278,True,False,,20261117_gold24_completion_codex_b
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),20829795,0,6,10,0.0,0.0,0.0,True,False,,20261117_gold24_completion_codex_b
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),20929849,4,5,26,0.4444,0.1333,0.2051,True,False,,20261117_gold24_completion_codex_b
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),21238927,3,15,9,0.1667,0.25,0.2,True,False,,20261117_gold24_completion_codex_b
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),22342749,0,29,16,0.0,0.0,0.0,True,False,,20261117_gold24_completion_codex_b
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),22810588,1,17,4,0.0556,0.2,0.087,True,False,,20261117_gold24_completion_codex_b
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),22859820,1,12,5,0.0769,0.1667,0.1053,True,False,,20261117_gold24_completion_codex_b
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),22908315,4,34,7,0.1053,0.3636,0.1633,True,False,,20261117_gold24_completion_codex_b
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),23649807,3,17,9,0.15,0.25,0.1875,True,False,,20261117_gold24_completion_codex_b
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),24040423,4,5,10,0.4444,0.2857,0.3478,True,False,,20261117_gold24_completion_codex_b
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),26675724,6,30,9,0.1667,0.4,0.2353,True,False,,20261117_gold24_completion_codex_b
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),27541139,3,18,11,0.1429,0.2143,0.1714,True,False,,20261117_gold24_completion_codex_b
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),32934238,4,9,7,0.3077,0.3636,0.3333,True,False,,20261117_gold24_completion_codex_b
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),34824371,1,29,8,0.0333,0.1111,0.0513,True,False,,20261117_gold24_completion_codex_b
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),10402470,4,2,3,0.6667,0.5714,0.6154,True,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),12847081,1,2,14,0.3333,0.0667,0.1111,False,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),19593383,7,9,46,0.4375,0.1321,0.2029,False,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),20829795,0,6,10,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),20929849,3,8,27,0.2727,0.1,0.1463,False,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),21238927,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glmflash_b
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),22342749,0,0,16,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glmflash_b
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),22810588,2,6,3,0.25,0.4,0.3077,True,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),22859820,0,0,6,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glmflash_b
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),22908315,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glmflash_b
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),23649807,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glmflash_b
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),24040423,1,2,13,0.3333,0.0714,0.1176,True,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glmflash_b
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),27541139,1,3,13,0.25,0.0714,0.1111,False,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),32934238,1,7,10,0.125,0.0909,0.1053,False,False,False,20261117_gold24_completion_glmflash_b
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),34824371,0,0,9,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glmflash_b
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),10402470,4,1,3,0.8,0.5714,0.6667,False,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),12847081,1,3,14,0.25,0.0667,0.1053,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),19593383,9,7,44,0.5625,0.1698,0.2609,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),20829795,0,6,10,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),20929849,3,9,27,0.25,0.1,0.1429,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),21238927,1,3,11,0.25,0.0833,0.125,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),22342749,0,0,16,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_deepseek_b
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),22810588,1,11,4,0.0833,0.2,0.1176,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),22859820,0,6,6,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),22908315,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_deepseek_b
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),23649807,0,7,12,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),24040423,4,3,10,0.5714,0.2857,0.381,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),26675724,3,5,12,0.375,0.2,0.2609,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),27541139,0,3,14,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),32934238,1,6,10,0.1429,0.0909,0.1111,False,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),34824371,2,5,7,0.2857,0.2222,0.25,False,False,False,20261117_gold24_completion_deepseek_b
+extension16,B,fact_reviewed,GLM-5.3 (Sail),10402470,4,1,3,0.8,0.5714,0.6667,True,False,False,20261117_gold24_completion_glm_b
+extension16,B,fact_reviewed,GLM-5.3 (Sail),12847081,1,3,14,0.25,0.0667,0.1053,False,False,False,20261117_gold24_completion_glm_b
+extension16,B,fact_reviewed,GLM-5.3 (Sail),19593383,9,10,44,0.4737,0.1698,0.25,True,False,False,20261117_gold24_completion_glm_b
+extension16,B,fact_reviewed,GLM-5.3 (Sail),20829795,1,4,9,0.2,0.1,0.1333,False,False,False,20261117_gold24_completion_glm_b
+extension16,B,fact_reviewed,GLM-5.3 (Sail),20929849,0,0,30,0.0,0.0,0.0,False,True,False,20261117_gold24_completion_glm_b
+extension16,B,fact_reviewed,GLM-5.3 (Sail),21238927,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glm_b
+extension16,B,fact_reviewed,GLM-5.3 (Sail),22342749,0,0,16,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glm_b
+extension16,B,fact_reviewed,GLM-5.3 (Sail),22810588,0,0,5,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glm_b
+extension16,B,fact_reviewed,GLM-5.3 (Sail),22859820,0,0,6,0.0,0.0,0.0,False,True,False,20261117_gold24_completion_glm_b
+extension16,B,fact_reviewed,GLM-5.3 (Sail),22908315,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glm_b
+extension16,B,fact_reviewed,GLM-5.3 (Sail),23649807,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glm_b
+extension16,B,fact_reviewed,GLM-5.3 (Sail),24040423,2,1,12,0.6667,0.1429,0.2353,False,False,False,20261117_gold24_completion_glm_b
+extension16,B,fact_reviewed,GLM-5.3 (Sail),26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glm_b
+extension16,B,fact_reviewed,GLM-5.3 (Sail),27541139,2,3,12,0.4,0.1429,0.2105,False,False,False,20261117_gold24_completion_glm_b
+extension16,B,fact_reviewed,GLM-5.3 (Sail),32934238,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glm_b
+extension16,B,fact_reviewed,GLM-5.3 (Sail),34824371,0,0,9,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_glm_b
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),10402470,4,1,3,0.8,0.5714,0.6667,True,False,False,20261117_gold24_completion_kimi_fixed_b
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),12847081,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),19593383,0,0,53,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),20829795,0,0,10,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),20929849,0,0,30,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),21238927,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),22342749,0,0,16,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),22810588,0,0,5,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),22859820,0,0,6,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),22908315,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),23649807,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),24040423,2,1,12,0.6667,0.1429,0.2353,True,False,False,20261117_gold24_completion_kimi_fixed_b
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),27541139,1,3,13,0.25,0.0714,0.1111,True,False,False,20261117_gold24_completion_kimi_fixed_b
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),32934238,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),34824371,0,0,9,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_b
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),10402470,4,1,3,0.8,0.5714,0.6667,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),12847081,1,6,14,0.1429,0.0667,0.0909,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),19593383,5,7,48,0.4167,0.0943,0.1538,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),20829795,0,4,10,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),20929849,3,7,27,0.3,0.1,0.15,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),21238927,1,8,11,0.1111,0.0833,0.0952,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),22342749,4,5,12,0.4444,0.25,0.32,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),22810588,2,4,3,0.3333,0.4,0.3636,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),22859820,0,9,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),22908315,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_gemma_b
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),23649807,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_gemma_b
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),24040423,2,1,12,0.6667,0.1429,0.2353,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),26675724,2,5,13,0.2857,0.1333,0.1818,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),27541139,0,5,14,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),32934238,3,10,8,0.2308,0.2727,0.25,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),34824371,2,4,7,0.3333,0.2222,0.2667,False,False,False,20261117_gold24_completion_gemma_b
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),10402470,4,3,3,0.5714,0.5714,0.5714,False,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),12847081,2,3,13,0.4,0.1333,0.2,True,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),19593383,0,0,53,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen36_b
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),20829795,0,7,10,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),20929849,2,7,28,0.2222,0.0667,0.1026,False,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),21238927,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen36_b
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),22342749,0,0,16,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen36_b
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),22810588,1,8,4,0.1111,0.2,0.1429,False,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),22859820,0,0,6,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen36_b
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),22908315,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen36_b
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),23649807,3,8,9,0.2727,0.25,0.2609,False,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),24040423,0,3,14,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen36_b
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),27541139,0,4,14,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),32934238,2,7,9,0.2222,0.1818,0.2,False,False,False,20261117_gold24_completion_qwen36_b
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),34824371,2,6,7,0.25,0.2222,0.2353,False,False,False,20261117_gold24_completion_qwen36_b
+extension16,A1,exact,Qwen3.5-2B,10402470,1,19,6,0.05,0.1429,0.0741,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,12847081,0,0,15,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,19593383,0,0,53,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,20829795,0,8,10,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,20929849,0,0,30,0.0,0.0,0.0,True,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,22342749,0,3,16,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,22810588,0,0,5,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,22859820,0,0,6,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,22908315,0,1,11,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,23649807,0,8,12,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,24040423,0,5,14,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,27541139,0,10,14,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,32934238,0,0,11,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,Qwen3.5-2B,34824371,1,5,8,0.1667,0.1111,0.1333,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,exact,GPT-6.2-Sol (Codex),10402470,2,4,5,0.3333,0.2857,0.3077,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),12847081,2,12,13,0.1429,0.1333,0.1379,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),19593383,10,11,43,0.4762,0.1887,0.2703,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),20829795,0,4,10,0.0,0.0,0.0,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),20929849,4,5,26,0.4444,0.1333,0.2051,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),21238927,0,0,12,0.0,0.0,0.0,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),22342749,0,7,16,0.0,0.0,0.0,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),22810588,1,5,4,0.1667,0.2,0.1818,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),22859820,1,5,5,0.1667,0.1667,0.1667,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),22908315,0,3,11,0.0,0.0,0.0,False,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),23649807,3,9,9,0.25,0.25,0.25,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),24040423,3,5,11,0.375,0.2143,0.2727,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),26675724,6,14,9,0.3,0.4,0.3429,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),27541139,2,7,12,0.2222,0.1429,0.1739,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),32934238,3,6,8,0.3333,0.2727,0.3,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GPT-6.2-Sol (Codex),34824371,1,8,8,0.1111,0.1111,0.1111,True,False,,codex_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),10402470,2,4,5,0.3333,0.2857,0.3077,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),12847081,0,6,15,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),19593383,0,0,53,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),20829795,0,5,10,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),20929849,2,9,28,0.1818,0.0667,0.0976,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),22342749,0,4,16,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),22810588,1,6,4,0.1429,0.2,0.1667,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),22859820,1,7,5,0.125,0.1667,0.1429,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),22908315,0,1,11,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),23649807,3,6,9,0.3333,0.25,0.2857,False,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),24040423,1,2,13,0.3333,0.0714,0.1176,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),26675724,4,11,11,0.2667,0.2667,0.2667,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),27541139,1,2,13,0.3333,0.0714,0.1176,False,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),32934238,3,6,8,0.3333,0.2727,0.3,False,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 Flash (Sail),34824371,1,7,8,0.125,0.1111,0.1176,False,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),10402470,2,3,5,0.4,0.2857,0.3333,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),12847081,1,6,14,0.1429,0.0667,0.0909,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),19593383,11,13,42,0.4583,0.2075,0.2857,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),20829795,0,4,10,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),20929849,2,9,28,0.1818,0.0667,0.0976,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),22342749,1,3,15,0.25,0.0625,0.1,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),22810588,0,4,5,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),22859820,0,5,6,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),22908315,0,0,11,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),23649807,0,4,12,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),24040423,1,2,13,0.3333,0.0714,0.1176,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),26675724,1,6,14,0.1429,0.0667,0.0909,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),27541139,0,3,14,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),32934238,2,6,9,0.25,0.1818,0.2105,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),34824371,1,3,8,0.25,0.1111,0.1538,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),10402470,1,2,6,0.3333,0.1429,0.2,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),12847081,0,0,15,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),19593383,9,6,44,0.6,0.1698,0.2647,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),20829795,1,5,9,0.1667,0.1,0.125,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),20929849,0,0,30,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),22342749,0,4,16,0.0,0.0,0.0,False,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),22810588,2,4,3,0.3333,0.4,0.3636,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),22859820,2,6,4,0.25,0.3333,0.2857,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),22908315,0,2,11,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),23649807,2,5,10,0.2857,0.1667,0.2105,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),24040423,0,0,14,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),26675724,0,0,15,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),27541139,0,0,14,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),32934238,3,4,8,0.4286,0.2727,0.3333,False,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,GLM-5.3 (Sail),34824371,2,2,7,0.5,0.2222,0.3077,False,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,exact,Kimi K3.1 Pro (Sail),10402470,2,3,5,0.4,0.2857,0.3333,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,exact,Kimi K3.1 Pro (Sail),12847081,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,exact,Kimi K3.1 Pro (Sail),19593383,5,2,48,0.7143,0.0943,0.1667,False,False,True,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,exact,Kimi K3.1 Pro (Sail),20829795,1,3,9,0.25,0.1,0.1429,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,exact,Kimi K3.1 Pro (Sail),20929849,0,0,30,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,exact,Kimi K3.1 Pro (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,exact,Kimi K3.1 Pro (Sail),22342749,0,0,16,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,exact,Kimi K3.1 Pro (Sail),22810588,0,6,5,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,exact,Kimi K3.1 Pro (Sail),22859820,0,0,6,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,exact,Kimi K3.1 Pro (Sail),22908315,0,1,11,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,exact,Kimi K3.1 Pro (Sail),23649807,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,exact,Kimi K3.1 Pro (Sail),24040423,1,1,13,0.5,0.0714,0.125,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,exact,Kimi K3.1 Pro (Sail),26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,exact,Kimi K3.1 Pro (Sail),27541139,1,3,13,0.25,0.0714,0.1111,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,exact,Kimi K3.1 Pro (Sail),32934238,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,exact,Kimi K3.1 Pro (Sail),34824371,2,2,7,0.5,0.2222,0.3077,False,False,False,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,exact,Gemma 4 31B IT (Sail),10402470,2,3,5,0.4,0.2857,0.3333,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,exact,Gemma 4 31B IT (Sail),12847081,0,7,15,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,exact,Gemma 4 31B IT (Sail),19593383,7,7,46,0.5,0.1321,0.209,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,exact,Gemma 4 31B IT (Sail),20829795,0,3,10,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,exact,Gemma 4 31B IT (Sail),20929849,3,6,27,0.3333,0.1,0.1538,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,exact,Gemma 4 31B IT (Sail),21238927,0,0,12,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,exact,Gemma 4 31B IT (Sail),22342749,1,3,15,0.25,0.0625,0.1,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,exact,Gemma 4 31B IT (Sail),22810588,1,3,4,0.25,0.2,0.2222,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,exact,Gemma 4 31B IT (Sail),22859820,0,6,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,exact,Gemma 4 31B IT (Sail),22908315,0,2,11,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,exact,Gemma 4 31B IT (Sail),23649807,2,4,10,0.3333,0.1667,0.2222,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,exact,Gemma 4 31B IT (Sail),24040423,1,1,13,0.5,0.0714,0.125,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,exact,Gemma 4 31B IT (Sail),26675724,2,6,13,0.25,0.1333,0.1739,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,exact,Gemma 4 31B IT (Sail),27541139,1,2,13,0.3333,0.0714,0.1176,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,exact,Gemma 4 31B IT (Sail),32934238,2,10,9,0.1667,0.1818,0.1739,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,exact,Gemma 4 31B IT (Sail),34824371,1,3,8,0.25,0.1111,0.1538,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),10402470,2,5,5,0.2857,0.2857,0.2857,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),12847081,0,8,15,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),19593383,7,17,46,0.2917,0.1321,0.1818,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),20829795,0,4,10,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),20929849,3,5,27,0.375,0.1,0.1579,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),22342749,1,3,15,0.25,0.0625,0.1,True,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),22810588,0,6,5,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),22859820,1,9,5,0.1,0.1667,0.125,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),22908315,0,1,11,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),23649807,2,8,10,0.2,0.1667,0.1818,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),24040423,1,2,13,0.3333,0.0714,0.1176,True,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),26675724,2,9,13,0.1818,0.1333,0.1538,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),27541139,1,3,13,0.25,0.0714,0.1111,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),32934238,1,9,10,0.1,0.0909,0.0952,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),34824371,1,8,8,0.1111,0.1111,0.1111,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,fact_reviewed,Qwen3.5-2B,10402470,4,16,3,0.2,0.5714,0.2963,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,12847081,0,0,15,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,19593383,0,0,53,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,20829795,0,8,10,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,20929849,0,0,30,0.0,0.0,0.0,True,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,22342749,0,3,16,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,22810588,0,0,5,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,22859820,0,0,6,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,22908315,0,1,11,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,23649807,0,8,12,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,24040423,2,3,12,0.4,0.1429,0.2105,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,27541139,0,10,14,0.0,0.0,0.0,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,32934238,0,0,11,0.0,0.0,0.0,False,True,True,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,Qwen3.5-2B,34824371,2,4,7,0.3333,0.2222,0.2667,False,False,False,20261117T221156171652Z_task1-multimodel-extension16-qwen
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),10402470,4,2,3,0.6667,0.5714,0.6154,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),12847081,2,12,13,0.1429,0.1333,0.1379,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),19593383,10,11,43,0.4762,0.1887,0.2703,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),20829795,0,4,10,0.0,0.0,0.0,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),20929849,4,5,26,0.4444,0.1333,0.2051,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),21238927,0,0,12,0.0,0.0,0.0,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),22342749,0,7,16,0.0,0.0,0.0,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),22810588,1,5,4,0.1667,0.2,0.1818,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),22859820,1,5,5,0.1667,0.1667,0.1667,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),22908315,0,3,11,0.0,0.0,0.0,False,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),23649807,3,9,9,0.25,0.25,0.25,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),24040423,3,5,11,0.375,0.2143,0.2727,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),26675724,6,14,9,0.3,0.4,0.3429,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),27541139,2,7,12,0.2222,0.1429,0.1739,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),32934238,3,6,8,0.3333,0.2727,0.3,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),34824371,1,8,8,0.1111,0.1111,0.1111,True,False,,codex_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),10402470,4,2,3,0.6667,0.5714,0.6154,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),12847081,1,5,14,0.1667,0.0667,0.0952,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),19593383,0,0,53,0.0,0.0,0.0,False,True,True,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),20829795,1,4,9,0.2,0.1,0.1333,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),20929849,2,9,28,0.1818,0.0667,0.0976,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),22342749,0,4,16,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),22810588,1,6,4,0.1429,0.2,0.1667,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),22859820,1,7,5,0.125,0.1667,0.1429,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),22908315,0,1,11,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),23649807,3,6,9,0.3333,0.25,0.2857,False,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),24040423,2,1,12,0.6667,0.1429,0.2353,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),26675724,4,11,11,0.2667,0.2667,0.2667,True,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),27541139,1,2,13,0.3333,0.0714,0.1176,False,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),32934238,3,6,8,0.3333,0.2727,0.3,False,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),34824371,2,6,7,0.25,0.2222,0.2353,False,False,False,sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),10402470,4,1,3,0.8,0.5714,0.6667,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),12847081,1,6,14,0.1429,0.0667,0.0909,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),19593383,11,13,42,0.4583,0.2075,0.2857,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),20829795,1,3,9,0.25,0.1,0.1429,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),20929849,3,8,27,0.2727,0.1,0.1463,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),22342749,1,3,15,0.25,0.0625,0.1,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),22810588,1,3,4,0.25,0.2,0.2222,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),22859820,0,5,6,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),22908315,0,0,11,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),23649807,0,4,12,0.0,0.0,0.0,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),24040423,1,2,13,0.3333,0.0714,0.1176,True,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),26675724,2,5,13,0.2857,0.1333,0.1818,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),27541139,0,3,14,0.0,0.0,0.0,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),32934238,2,6,9,0.25,0.1818,0.2105,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),34824371,2,2,7,0.5,0.2222,0.3077,False,False,False,sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),10402470,2,1,5,0.6667,0.2857,0.4,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),12847081,0,0,15,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),19593383,9,6,44,0.6,0.1698,0.2647,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),20829795,1,5,9,0.1667,0.1,0.125,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),20929849,0,0,30,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),22342749,0,4,16,0.0,0.0,0.0,False,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),22810588,2,4,3,0.3333,0.4,0.3636,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),22859820,2,6,4,0.25,0.3333,0.2857,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),22908315,0,2,11,0.0,0.0,0.0,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),23649807,3,4,9,0.4286,0.25,0.3158,True,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),24040423,0,0,14,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),26675724,0,0,15,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),27541139,0,0,14,0.0,0.0,0.0,False,True,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),32934238,3,4,8,0.4286,0.2727,0.3333,False,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),34824371,3,1,6,0.75,0.3333,0.4615,False,False,False,sail_zai-org_GLM-5.3_extension16_multimodel_a1
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),10402470,4,1,3,0.8,0.5714,0.6667,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),12847081,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),19593383,5,2,48,0.7143,0.0943,0.1667,False,False,True,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),20829795,1,3,9,0.25,0.1,0.1429,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),20929849,0,0,30,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),22342749,0,0,16,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),22810588,0,6,5,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),22859820,0,0,6,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),22908315,0,1,11,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),23649807,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),24040423,1,1,13,0.5,0.0714,0.125,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),27541139,1,3,13,0.25,0.0714,0.1111,True,False,False,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),32934238,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),34824371,2,2,7,0.5,0.2222,0.3077,False,False,False,20261117_gold24_completion_kimi_fixed_a1
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),10402470,4,1,3,0.8,0.5714,0.6667,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),12847081,1,6,14,0.1429,0.0667,0.0909,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),19593383,7,7,46,0.5,0.1321,0.209,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),20829795,1,2,9,0.3333,0.1,0.1538,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),20929849,3,6,27,0.3333,0.1,0.1538,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),21238927,0,0,12,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),22342749,1,3,15,0.25,0.0625,0.1,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),22810588,1,3,4,0.25,0.2,0.2222,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),22859820,0,6,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),22908315,0,2,11,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),23649807,2,4,10,0.3333,0.1667,0.2222,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),24040423,1,1,13,0.5,0.0714,0.125,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),26675724,3,5,12,0.375,0.2,0.2609,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),27541139,1,2,13,0.3333,0.0714,0.1176,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),32934238,2,10,9,0.1667,0.1818,0.1739,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),34824371,2,2,7,0.5,0.2222,0.3077,False,False,False,20261117_gold24_completion_gemma_a1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),10402470,4,3,3,0.5714,0.5714,0.5714,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),12847081,1,7,14,0.125,0.0667,0.087,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),19593383,7,17,46,0.2917,0.1321,0.1818,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),20829795,1,3,9,0.25,0.1,0.1429,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),20929849,3,5,27,0.375,0.1,0.1579,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),22342749,1,3,15,0.25,0.0625,0.1,True,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),22810588,1,5,4,0.1667,0.2,0.1818,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),22859820,1,9,5,0.1,0.1667,0.125,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),22908315,0,1,11,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),23649807,2,8,10,0.2,0.1667,0.1818,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),24040423,1,2,13,0.3333,0.0714,0.1176,True,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),26675724,2,9,13,0.1818,0.1333,0.1538,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),27541139,1,3,13,0.25,0.0714,0.1111,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),32934238,1,9,10,0.1,0.0909,0.0952,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),34824371,2,7,7,0.2222,0.2222,0.2222,False,False,False,20261117_gold24_completion_qwen36_a1
+extension16,A2,exact,Qwen3.5-2B,10402470,1,19,6,0.05,0.1429,0.0741,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,exact,Qwen3.5-2B,12847081,0,13,15,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,exact,Qwen3.5-2B,19593383,2,11,51,0.1538,0.0377,0.0606,False,True,True,20261117_gold24_completion_qwen_a2
+extension16,A2,exact,Qwen3.5-2B,20829795,0,10,10,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,exact,Qwen3.5-2B,20929849,0,5,30,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,exact,Qwen3.5-2B,21238927,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_a2
+extension16,A2,exact,Qwen3.5-2B,22342749,0,7,16,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,exact,Qwen3.5-2B,22810588,0,0,5,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_a2
+extension16,A2,exact,Qwen3.5-2B,22859820,0,17,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,exact,Qwen3.5-2B,22908315,0,1,11,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,exact,Qwen3.5-2B,23649807,1,7,11,0.125,0.0833,0.1,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,exact,Qwen3.5-2B,24040423,0,5,14,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,exact,Qwen3.5-2B,26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_a2
+extension16,A2,exact,Qwen3.5-2B,27541139,0,10,14,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,exact,Qwen3.5-2B,32934238,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_a2
+extension16,A2,exact,Qwen3.5-2B,34824371,1,5,8,0.1667,0.1111,0.1333,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,exact,GPT-6.2-Sol (Codex),10402470,2,4,5,0.3333,0.2857,0.3077,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,exact,GPT-6.2-Sol (Codex),12847081,3,10,12,0.2308,0.2,0.2143,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,exact,GPT-6.2-Sol (Codex),19593383,9,16,44,0.36,0.1698,0.2308,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,exact,GPT-6.2-Sol (Codex),20829795,0,5,10,0.0,0.0,0.0,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,exact,GPT-6.2-Sol (Codex),20929849,3,5,27,0.375,0.1,0.1579,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,exact,GPT-6.2-Sol (Codex),21238927,0,0,12,0.0,0.0,0.0,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,exact,GPT-6.2-Sol (Codex),22342749,1,8,15,0.1111,0.0625,0.08,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,exact,GPT-6.2-Sol (Codex),22810588,1,5,4,0.1667,0.2,0.1818,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,exact,GPT-6.2-Sol (Codex),22859820,1,9,5,0.1,0.1667,0.125,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,exact,GPT-6.2-Sol (Codex),22908315,0,2,11,0.0,0.0,0.0,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,exact,GPT-6.2-Sol (Codex),23649807,3,10,9,0.2308,0.25,0.24,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,exact,GPT-6.2-Sol (Codex),24040423,3,4,11,0.4286,0.2143,0.2857,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,exact,GPT-6.2-Sol (Codex),26675724,6,15,9,0.2857,0.4,0.3333,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,exact,GPT-6.2-Sol (Codex),27541139,3,6,11,0.3333,0.2143,0.2609,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,exact,GPT-6.2-Sol (Codex),32934238,4,7,7,0.3636,0.3636,0.3636,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,exact,GPT-6.2-Sol (Codex),34824371,1,9,8,0.1,0.1111,0.1053,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,exact,GLM-5.3 Flash (Sail),10402470,2,4,5,0.3333,0.2857,0.3077,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,exact,GLM-5.3 Flash (Sail),12847081,1,7,14,0.125,0.0667,0.087,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,exact,GLM-5.3 Flash (Sail),19593383,6,6,47,0.5,0.1132,0.1846,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,exact,GLM-5.3 Flash (Sail),20829795,0,6,10,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,exact,GLM-5.3 Flash (Sail),20929849,1,9,29,0.1,0.0333,0.05,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,exact,GLM-5.3 Flash (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,exact,GLM-5.3 Flash (Sail),22342749,0,4,16,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,exact,GLM-5.3 Flash (Sail),22810588,1,5,4,0.1667,0.2,0.1818,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,exact,GLM-5.3 Flash (Sail),22859820,0,7,6,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,exact,GLM-5.3 Flash (Sail),22908315,0,2,11,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,exact,GLM-5.3 Flash (Sail),23649807,2,5,10,0.2857,0.1667,0.2105,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,exact,GLM-5.3 Flash (Sail),24040423,1,4,13,0.2,0.0714,0.1053,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,exact,GLM-5.3 Flash (Sail),26675724,3,6,12,0.3333,0.2,0.25,False,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,exact,GLM-5.3 Flash (Sail),27541139,1,2,13,0.3333,0.0714,0.1176,False,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,exact,GLM-5.3 Flash (Sail),32934238,2,7,9,0.2222,0.1818,0.2,False,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,exact,GLM-5.3 Flash (Sail),34824371,1,3,8,0.25,0.1111,0.1538,False,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),10402470,2,3,5,0.4,0.2857,0.3333,False,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),12847081,0,6,15,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),19593383,9,10,44,0.4737,0.1698,0.25,False,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),20829795,0,3,10,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),20929849,2,9,28,0.1818,0.0667,0.0976,False,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),22342749,1,4,15,0.2,0.0625,0.0952,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),22810588,0,4,5,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),22859820,0,5,6,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),22908315,0,0,11,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),23649807,0,5,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),24040423,1,2,13,0.3333,0.0714,0.1176,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),26675724,2,7,13,0.2222,0.1333,0.1667,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),27541139,0,4,14,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),32934238,1,8,10,0.1111,0.0909,0.1,False,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),34824371,1,4,8,0.2,0.1111,0.1429,False,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,exact,GLM-5.3 (Sail),10402470,2,4,5,0.3333,0.2857,0.3077,True,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,exact,GLM-5.3 (Sail),12847081,1,7,14,0.125,0.0667,0.087,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,exact,GLM-5.3 (Sail),19593383,7,8,46,0.4667,0.1321,0.2059,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,exact,GLM-5.3 (Sail),20829795,0,5,10,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,exact,GLM-5.3 (Sail),20929849,2,5,28,0.2857,0.0667,0.1081,True,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,exact,GLM-5.3 (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,exact,GLM-5.3 (Sail),22342749,1,3,15,0.25,0.0625,0.1,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,exact,GLM-5.3 (Sail),22810588,0,7,5,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,exact,GLM-5.3 (Sail),22859820,0,6,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,exact,GLM-5.3 (Sail),22908315,0,2,11,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,exact,GLM-5.3 (Sail),23649807,0,2,12,0.0,0.0,0.0,False,True,False,20261117_gold24_completion_glm_a2
+extension16,A2,exact,GLM-5.3 (Sail),24040423,2,4,12,0.3333,0.1429,0.2,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,exact,GLM-5.3 (Sail),26675724,1,14,14,0.0667,0.0667,0.0667,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,exact,GLM-5.3 (Sail),27541139,1,3,13,0.25,0.0714,0.1111,True,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,exact,GLM-5.3 (Sail),32934238,3,7,8,0.3,0.2727,0.2857,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,exact,GLM-5.3 (Sail),34824371,2,3,7,0.4,0.2222,0.2857,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,exact,Kimi K3.1 Pro (Sail),10402470,2,4,5,0.3333,0.2857,0.3077,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,exact,Kimi K3.1 Pro (Sail),12847081,1,5,14,0.1667,0.0667,0.0952,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,exact,Kimi K3.1 Pro (Sail),19593383,0,0,53,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,exact,Kimi K3.1 Pro (Sail),20829795,0,5,10,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,exact,Kimi K3.1 Pro (Sail),20929849,3,5,27,0.375,0.1,0.1579,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,exact,Kimi K3.1 Pro (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,exact,Kimi K3.1 Pro (Sail),22342749,0,4,16,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,exact,Kimi K3.1 Pro (Sail),22810588,1,5,4,0.1667,0.2,0.1818,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,exact,Kimi K3.1 Pro (Sail),22859820,0,8,6,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,exact,Kimi K3.1 Pro (Sail),22908315,0,2,11,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,exact,Kimi K3.1 Pro (Sail),23649807,3,4,9,0.4286,0.25,0.3158,False,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,exact,Kimi K3.1 Pro (Sail),24040423,2,1,12,0.6667,0.1429,0.2353,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,exact,Kimi K3.1 Pro (Sail),26675724,7,6,8,0.5385,0.4667,0.5,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,exact,Kimi K3.1 Pro (Sail),27541139,1,2,13,0.3333,0.0714,0.1176,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,exact,Kimi K3.1 Pro (Sail),32934238,3,2,8,0.6,0.2727,0.375,False,True,True,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,exact,Kimi K3.1 Pro (Sail),34824371,2,1,7,0.6667,0.2222,0.3333,False,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,exact,Gemma 4 31B IT (Sail),10402470,2,3,5,0.4,0.2857,0.3333,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,exact,Gemma 4 31B IT (Sail),12847081,0,7,15,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,exact,Gemma 4 31B IT (Sail),19593383,5,6,48,0.4545,0.0943,0.1562,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,exact,Gemma 4 31B IT (Sail),20829795,0,5,10,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,exact,Gemma 4 31B IT (Sail),20929849,2,11,28,0.1538,0.0667,0.093,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,exact,Gemma 4 31B IT (Sail),21238927,0,0,12,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,exact,Gemma 4 31B IT (Sail),22342749,1,3,15,0.25,0.0625,0.1,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,exact,Gemma 4 31B IT (Sail),22810588,1,3,4,0.25,0.2,0.2222,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,exact,Gemma 4 31B IT (Sail),22859820,0,6,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,exact,Gemma 4 31B IT (Sail),22908315,0,2,11,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,exact,Gemma 4 31B IT (Sail),23649807,2,5,10,0.2857,0.1667,0.2105,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,exact,Gemma 4 31B IT (Sail),24040423,1,1,13,0.5,0.0714,0.125,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,exact,Gemma 4 31B IT (Sail),26675724,2,9,13,0.1818,0.1333,0.1538,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,exact,Gemma 4 31B IT (Sail),27541139,0,3,14,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,exact,Gemma 4 31B IT (Sail),32934238,3,11,8,0.2143,0.2727,0.24,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,exact,Gemma 4 31B IT (Sail),34824371,1,3,8,0.25,0.1111,0.1538,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),10402470,2,5,5,0.2857,0.2857,0.2857,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),12847081,1,9,14,0.1,0.0667,0.08,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),19593383,8,21,45,0.2759,0.1509,0.1951,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),20829795,0,5,10,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),20929849,2,10,28,0.1667,0.0667,0.0952,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),22342749,1,7,15,0.125,0.0625,0.0833,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),22810588,0,7,5,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),22859820,1,13,5,0.0714,0.1667,0.1,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),22908315,0,1,11,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),23649807,2,9,10,0.1818,0.1667,0.1739,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),24040423,1,2,13,0.3333,0.0714,0.1176,True,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),26675724,2,13,13,0.1333,0.1333,0.1333,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),27541139,1,3,13,0.25,0.0714,0.1111,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),32934238,2,9,9,0.1818,0.1818,0.1818,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),34824371,1,8,8,0.1111,0.1111,0.1111,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,fact_reviewed,Qwen3.5-2B,10402470,4,16,3,0.2,0.5714,0.2963,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,fact_reviewed,Qwen3.5-2B,12847081,0,13,15,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,fact_reviewed,Qwen3.5-2B,19593383,4,9,49,0.3077,0.0755,0.1212,False,True,True,20261117_gold24_completion_qwen_a2
+extension16,A2,fact_reviewed,Qwen3.5-2B,20829795,0,10,10,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,fact_reviewed,Qwen3.5-2B,20929849,0,5,30,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,fact_reviewed,Qwen3.5-2B,21238927,0,0,12,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_a2
+extension16,A2,fact_reviewed,Qwen3.5-2B,22342749,0,7,16,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,fact_reviewed,Qwen3.5-2B,22810588,0,0,5,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_a2
+extension16,A2,fact_reviewed,Qwen3.5-2B,22859820,2,15,4,0.1176,0.3333,0.1739,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,fact_reviewed,Qwen3.5-2B,22908315,0,1,11,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,fact_reviewed,Qwen3.5-2B,23649807,1,7,11,0.125,0.0833,0.1,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,fact_reviewed,Qwen3.5-2B,24040423,2,3,12,0.4,0.1429,0.2105,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,fact_reviewed,Qwen3.5-2B,26675724,0,0,15,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_a2
+extension16,A2,fact_reviewed,Qwen3.5-2B,27541139,0,10,14,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,fact_reviewed,Qwen3.5-2B,32934238,0,0,11,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_qwen_a2
+extension16,A2,fact_reviewed,Qwen3.5-2B,34824371,2,4,7,0.3333,0.2222,0.2667,False,False,False,20261117_gold24_completion_qwen_a2
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),10402470,4,2,3,0.6667,0.5714,0.6154,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),12847081,3,10,12,0.2308,0.2,0.2143,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),19593383,10,15,43,0.4,0.1887,0.2564,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),20829795,0,5,10,0.0,0.0,0.0,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),20929849,3,5,27,0.375,0.1,0.1579,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),21238927,0,0,12,0.0,0.0,0.0,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),22342749,1,8,15,0.1111,0.0625,0.08,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),22810588,1,5,4,0.1667,0.2,0.1818,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),22859820,1,9,5,0.1,0.1667,0.125,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),22908315,0,2,11,0.0,0.0,0.0,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),23649807,3,10,9,0.2308,0.25,0.24,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),24040423,3,4,11,0.4286,0.2143,0.2857,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),26675724,6,15,9,0.2857,0.4,0.3333,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),27541139,3,6,11,0.3333,0.2143,0.2609,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),32934238,4,7,7,0.3636,0.3636,0.3636,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),34824371,2,8,7,0.2,0.2222,0.2105,True,False,,20261117_gold24_completion_codex_a2
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),10402470,4,2,3,0.6667,0.5714,0.6154,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),12847081,1,7,14,0.125,0.0667,0.087,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),19593383,6,6,47,0.5,0.1132,0.1846,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),20829795,0,6,10,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),20929849,1,9,29,0.1,0.0333,0.05,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),22342749,0,4,16,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),22810588,1,5,4,0.1667,0.2,0.1818,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),22859820,0,7,6,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),22908315,0,2,11,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),23649807,2,5,10,0.2857,0.1667,0.2105,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),24040423,1,4,13,0.2,0.0714,0.1053,True,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),26675724,4,5,11,0.4444,0.2667,0.3333,False,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),27541139,1,2,13,0.3333,0.0714,0.1176,False,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),32934238,2,7,9,0.2222,0.1818,0.2,False,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),34824371,2,2,7,0.5,0.2222,0.3077,False,False,False,20261117_gold24_completion_glmflash_a2
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),10402470,4,1,3,0.8,0.5714,0.6667,False,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),12847081,1,5,14,0.1667,0.0667,0.0952,False,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),19593383,9,10,44,0.4737,0.1698,0.25,False,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),20829795,0,3,10,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),20929849,3,8,27,0.2727,0.1,0.1463,False,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),22342749,1,4,15,0.2,0.0625,0.0952,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),22810588,1,3,4,0.25,0.2,0.2222,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),22859820,0,5,6,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),22908315,0,0,11,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),23649807,0,5,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),24040423,1,2,13,0.3333,0.0714,0.1176,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),26675724,2,7,13,0.2222,0.1333,0.1667,True,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),27541139,0,4,14,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),32934238,1,8,10,0.1111,0.0909,0.1,False,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),34824371,2,3,7,0.4,0.2222,0.2857,False,False,False,20261117_gold24_completion_deepseek_a2
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),10402470,4,2,3,0.6667,0.5714,0.6154,True,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),12847081,1,7,14,0.125,0.0667,0.087,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),19593383,7,8,46,0.4667,0.1321,0.2059,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),20829795,1,4,9,0.2,0.1,0.1333,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),20929849,2,5,28,0.2857,0.0667,0.1081,True,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),22342749,1,3,15,0.25,0.0625,0.1,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),22810588,1,6,4,0.1429,0.2,0.1667,True,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),22859820,0,6,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),22908315,0,2,11,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),23649807,0,2,12,0.0,0.0,0.0,False,True,False,20261117_gold24_completion_glm_a2
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),24040423,4,2,10,0.6667,0.2857,0.4,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),26675724,2,13,13,0.1333,0.1333,0.1333,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),27541139,1,3,13,0.25,0.0714,0.1111,True,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),32934238,3,7,8,0.3,0.2727,0.2857,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),34824371,3,2,6,0.6,0.3333,0.4286,False,False,False,20261117_gold24_completion_glm_a2
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),10402470,4,2,3,0.6667,0.5714,0.6154,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),12847081,1,5,14,0.1667,0.0667,0.0952,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),19593383,0,0,53,0.0,0.0,0.0,False,True,True,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),20829795,1,4,9,0.2,0.1,0.1333,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),20929849,3,5,27,0.375,0.1,0.1579,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),22342749,0,4,16,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),22810588,1,5,4,0.1667,0.2,0.1818,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),22859820,0,8,6,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),22908315,0,2,11,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),23649807,3,4,9,0.4286,0.25,0.3158,False,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),24040423,2,1,12,0.6667,0.1429,0.2353,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),26675724,7,6,8,0.5385,0.4667,0.5,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),27541139,1,2,13,0.3333,0.0714,0.1176,True,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),32934238,3,2,8,0.6,0.2727,0.375,False,True,True,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),34824371,2,1,7,0.6667,0.2222,0.3333,False,False,False,20261117_gold24_completion_kimi_fixed_a2
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),10402470,4,1,3,0.8,0.5714,0.6667,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),12847081,1,6,14,0.1429,0.0667,0.0909,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),19593383,5,6,48,0.4545,0.0943,0.1562,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),20829795,1,4,9,0.2,0.1,0.1333,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),20929849,3,10,27,0.2308,0.1,0.1395,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),21238927,0,0,12,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),22342749,1,3,15,0.25,0.0625,0.1,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),22810588,1,3,4,0.25,0.2,0.2222,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),22859820,0,6,6,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),22908315,0,2,11,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),23649807,2,5,10,0.2857,0.1667,0.2105,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),24040423,1,1,13,0.5,0.0714,0.125,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),26675724,3,8,12,0.2727,0.2,0.2308,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),27541139,0,3,14,0.0,0.0,0.0,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),32934238,3,11,8,0.2143,0.2727,0.24,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),34824371,2,2,7,0.5,0.2222,0.3077,False,False,False,20261117_gold24_completion_gemma_a2
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),10402470,4,3,3,0.5714,0.5714,0.5714,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),12847081,1,9,14,0.1,0.0667,0.08,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),19593383,8,21,45,0.2759,0.1509,0.1951,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),20829795,1,4,9,0.2,0.1,0.1333,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),20929849,3,9,27,0.25,0.1,0.1429,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),21238927,0,0,12,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),22342749,1,7,15,0.125,0.0625,0.0833,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),22810588,1,6,4,0.1429,0.2,0.1667,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),22859820,1,13,5,0.0714,0.1667,0.1,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),22908315,0,1,11,0.0,0.0,0.0,True,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),23649807,2,9,10,0.1818,0.1667,0.1739,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),24040423,1,2,13,0.3333,0.0714,0.1176,True,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),26675724,3,12,12,0.2,0.2,0.2,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),27541139,1,3,13,0.25,0.0714,0.1111,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),32934238,2,9,9,0.1818,0.1818,0.1818,False,False,False,20261117_gold24_completion_qwen36_a2
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),34824371,2,7,7,0.2222,0.2222,0.2222,False,False,False,20261117_gold24_completion_qwen36_a2

@@ -1,0 +1,721 @@
+cohort,track,stage,model,category,papers,TP,FP,FN,precision,recall,f1
+anchor8,B,exact,Qwen3.5-2B,biological_processes,8,0,9,34,0.0,0.0,0.0
+anchor8,B,exact,Qwen3.5-2B,molecular_functions,8,0,8,12,0.0,0.0,0.0
+anchor8,B,exact,Qwen3.5-2B,cellular_component,8,0,0,13,0.0,0.0,0.0
+anchor8,B,exact,Qwen3.5-2B,gene_expression,8,1,7,25,0.125,0.0385,0.0588
+anchor8,B,exact,Qwen3.5-2B,relevance_to_disease,8,0,1,4,0.0,0.0,0.0
+anchor8,B,exact,GPT-6.2-Sol (Codex),biological_processes,8,5,79,29,0.0595,0.1471,0.0847
+anchor8,B,exact,GPT-6.2-Sol (Codex),molecular_functions,8,2,3,10,0.4,0.1667,0.2353
+anchor8,B,exact,GPT-6.2-Sol (Codex),cellular_component,8,4,37,9,0.0976,0.3077,0.1481
+anchor8,B,exact,GPT-6.2-Sol (Codex),gene_expression,8,4,27,22,0.129,0.1538,0.1404
+anchor8,B,exact,GPT-6.2-Sol (Codex),relevance_to_disease,8,1,1,3,0.5,0.25,0.3333
+anchor8,B,exact,GLM-5.3 Flash (Sail),biological_processes,8,4,11,30,0.2667,0.1176,0.1633
+anchor8,B,exact,GLM-5.3 Flash (Sail),molecular_functions,8,4,2,8,0.6667,0.3333,0.4444
+anchor8,B,exact,GLM-5.3 Flash (Sail),cellular_component,8,2,5,11,0.2857,0.1538,0.2
+anchor8,B,exact,GLM-5.3 Flash (Sail),gene_expression,8,1,6,25,0.1429,0.0385,0.0606
+anchor8,B,exact,GLM-5.3 Flash (Sail),relevance_to_disease,8,3,1,1,0.75,0.75,0.75
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),biological_processes,8,3,25,31,0.1071,0.0882,0.0968
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),molecular_functions,8,1,7,11,0.125,0.0833,0.1
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),cellular_component,8,5,0,8,1.0,0.3846,0.5556
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),gene_expression,8,1,11,25,0.0833,0.0385,0.0526
+anchor8,B,exact,DeepSeek V4.1 Flash (Sail),relevance_to_disease,8,0,0,4,0.0,0.0,0.0
+anchor8,B,exact,GLM-5.3 (Sail),biological_processes,8,0,10,34,0.0,0.0,0.0
+anchor8,B,exact,GLM-5.3 (Sail),molecular_functions,8,0,1,12,0.0,0.0,0.0
+anchor8,B,exact,GLM-5.3 (Sail),cellular_component,8,2,2,11,0.5,0.1538,0.2353
+anchor8,B,exact,GLM-5.3 (Sail),gene_expression,8,0,1,26,0.0,0.0,0.0
+anchor8,B,exact,GLM-5.3 (Sail),relevance_to_disease,8,2,0,2,1.0,0.5,0.6667
+anchor8,B,exact,Kimi K3.1 Pro (Sail),biological_processes,8,1,6,33,0.1429,0.0294,0.0488
+anchor8,B,exact,Kimi K3.1 Pro (Sail),molecular_functions,8,0,0,12,0.0,0.0,0.0
+anchor8,B,exact,Kimi K3.1 Pro (Sail),cellular_component,8,0,3,13,0.0,0.0,0.0
+anchor8,B,exact,Kimi K3.1 Pro (Sail),gene_expression,8,1,1,25,0.5,0.0385,0.0714
+anchor8,B,exact,Kimi K3.1 Pro (Sail),relevance_to_disease,8,0,0,4,0.0,0.0,0.0
+anchor8,B,exact,Gemma 4 31B IT (Sail),biological_processes,8,0,24,34,0.0,0.0,0.0
+anchor8,B,exact,Gemma 4 31B IT (Sail),molecular_functions,8,0,4,12,0.0,0.0,0.0
+anchor8,B,exact,Gemma 4 31B IT (Sail),cellular_component,8,3,6,10,0.3333,0.2308,0.2727
+anchor8,B,exact,Gemma 4 31B IT (Sail),gene_expression,8,1,12,25,0.0769,0.0385,0.0513
+anchor8,B,exact,Gemma 4 31B IT (Sail),relevance_to_disease,8,1,1,3,0.5,0.25,0.3333
+anchor8,B,exact,Qwen3.6-35B-A3B (Sail),biological_processes,8,1,23,33,0.0417,0.0294,0.0345
+anchor8,B,exact,Qwen3.6-35B-A3B (Sail),molecular_functions,8,0,7,12,0.0,0.0,0.0
+anchor8,B,exact,Qwen3.6-35B-A3B (Sail),cellular_component,8,3,3,10,0.5,0.2308,0.3158
+anchor8,B,exact,Qwen3.6-35B-A3B (Sail),gene_expression,8,3,16,23,0.1579,0.1154,0.1333
+anchor8,B,exact,Qwen3.6-35B-A3B (Sail),relevance_to_disease,8,3,1,1,0.75,0.75,0.75
+anchor8,B,fact_reviewed,Qwen3.5-2B,biological_processes,8,0,9,34,0.0,0.0,0.0
+anchor8,B,fact_reviewed,Qwen3.5-2B,molecular_functions,8,0,8,12,0.0,0.0,0.0
+anchor8,B,fact_reviewed,Qwen3.5-2B,cellular_component,8,0,0,13,0.0,0.0,0.0
+anchor8,B,fact_reviewed,Qwen3.5-2B,gene_expression,8,1,7,25,0.125,0.0385,0.0588
+anchor8,B,fact_reviewed,Qwen3.5-2B,relevance_to_disease,8,0,1,4,0.0,0.0,0.0
+anchor8,B,fact_reviewed,GPT-6.2-Sol (Codex),biological_processes,8,14,70,20,0.1667,0.4118,0.2373
+anchor8,B,fact_reviewed,GPT-6.2-Sol (Codex),molecular_functions,8,2,3,10,0.4,0.1667,0.2353
+anchor8,B,fact_reviewed,GPT-6.2-Sol (Codex),cellular_component,8,4,37,9,0.0976,0.3077,0.1481
+anchor8,B,fact_reviewed,GPT-6.2-Sol (Codex),gene_expression,8,4,27,22,0.129,0.1538,0.1404
+anchor8,B,fact_reviewed,GPT-6.2-Sol (Codex),relevance_to_disease,8,1,1,3,0.5,0.25,0.3333
+anchor8,B,fact_reviewed,GLM-5.3 Flash (Sail),biological_processes,8,5,10,29,0.3333,0.1471,0.2041
+anchor8,B,fact_reviewed,GLM-5.3 Flash (Sail),molecular_functions,8,4,2,8,0.6667,0.3333,0.4444
+anchor8,B,fact_reviewed,GLM-5.3 Flash (Sail),cellular_component,8,2,5,11,0.2857,0.1538,0.2
+anchor8,B,fact_reviewed,GLM-5.3 Flash (Sail),gene_expression,8,2,5,24,0.2857,0.0769,0.1212
+anchor8,B,fact_reviewed,GLM-5.3 Flash (Sail),relevance_to_disease,8,3,1,1,0.75,0.75,0.75
+anchor8,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),biological_processes,8,4,24,30,0.1429,0.1176,0.129
+anchor8,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),molecular_functions,8,1,7,11,0.125,0.0833,0.1
+anchor8,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),cellular_component,8,5,0,8,1.0,0.3846,0.5556
+anchor8,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),gene_expression,8,2,10,24,0.1667,0.0769,0.1053
+anchor8,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),relevance_to_disease,8,0,0,4,0.0,0.0,0.0
+anchor8,B,fact_reviewed,GLM-5.3 (Sail),biological_processes,8,0,10,34,0.0,0.0,0.0
+anchor8,B,fact_reviewed,GLM-5.3 (Sail),molecular_functions,8,0,1,12,0.0,0.0,0.0
+anchor8,B,fact_reviewed,GLM-5.3 (Sail),cellular_component,8,2,2,11,0.5,0.1538,0.2353
+anchor8,B,fact_reviewed,GLM-5.3 (Sail),gene_expression,8,0,1,26,0.0,0.0,0.0
+anchor8,B,fact_reviewed,GLM-5.3 (Sail),relevance_to_disease,8,2,0,2,1.0,0.5,0.6667
+anchor8,B,fact_reviewed,Kimi K3.1 Pro (Sail),biological_processes,8,1,6,33,0.1429,0.0294,0.0488
+anchor8,B,fact_reviewed,Kimi K3.1 Pro (Sail),molecular_functions,8,0,0,12,0.0,0.0,0.0
+anchor8,B,fact_reviewed,Kimi K3.1 Pro (Sail),cellular_component,8,0,3,13,0.0,0.0,0.0
+anchor8,B,fact_reviewed,Kimi K3.1 Pro (Sail),gene_expression,8,1,1,25,0.5,0.0385,0.0714
+anchor8,B,fact_reviewed,Kimi K3.1 Pro (Sail),relevance_to_disease,8,0,0,4,0.0,0.0,0.0
+anchor8,B,fact_reviewed,Gemma 4 31B IT (Sail),biological_processes,8,0,24,34,0.0,0.0,0.0
+anchor8,B,fact_reviewed,Gemma 4 31B IT (Sail),molecular_functions,8,0,4,12,0.0,0.0,0.0
+anchor8,B,fact_reviewed,Gemma 4 31B IT (Sail),cellular_component,8,3,6,10,0.3333,0.2308,0.2727
+anchor8,B,fact_reviewed,Gemma 4 31B IT (Sail),gene_expression,8,3,10,23,0.2308,0.1154,0.1538
+anchor8,B,fact_reviewed,Gemma 4 31B IT (Sail),relevance_to_disease,8,1,1,3,0.5,0.25,0.3333
+anchor8,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),biological_processes,8,1,23,33,0.0417,0.0294,0.0345
+anchor8,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),molecular_functions,8,2,5,10,0.2857,0.1667,0.2105
+anchor8,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),cellular_component,8,3,3,10,0.5,0.2308,0.3158
+anchor8,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),gene_expression,8,4,15,22,0.2105,0.1538,0.1778
+anchor8,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),relevance_to_disease,8,3,1,1,0.75,0.75,0.75
+anchor8,A1,exact,Qwen3.5-2B,biological_processes,8,0,6,34,0.0,0.0,0.0
+anchor8,A1,exact,Qwen3.5-2B,molecular_functions,8,0,1,12,0.0,0.0,0.0
+anchor8,A1,exact,Qwen3.5-2B,cellular_component,8,0,0,13,0.0,0.0,0.0
+anchor8,A1,exact,Qwen3.5-2B,gene_expression,8,1,5,25,0.1667,0.0385,0.0625
+anchor8,A1,exact,Qwen3.5-2B,relevance_to_disease,8,0,0,4,0.0,0.0,0.0
+anchor8,A1,exact,GPT-6.2-Sol (Codex),biological_processes,8,4,26,30,0.1333,0.1176,0.125
+anchor8,A1,exact,GPT-6.2-Sol (Codex),molecular_functions,8,2,3,10,0.4,0.1667,0.2353
+anchor8,A1,exact,GPT-6.2-Sol (Codex),cellular_component,8,5,9,8,0.3571,0.3846,0.3704
+anchor8,A1,exact,GPT-6.2-Sol (Codex),gene_expression,8,5,12,21,0.2941,0.1923,0.2326
+anchor8,A1,exact,GPT-6.2-Sol (Codex),relevance_to_disease,8,1,0,3,1.0,0.25,0.4
+anchor8,A1,exact,GLM-5.3 Flash (Sail),biological_processes,8,2,25,32,0.0741,0.0588,0.0656
+anchor8,A1,exact,GLM-5.3 Flash (Sail),molecular_functions,8,2,8,10,0.2,0.1667,0.1818
+anchor8,A1,exact,GLM-5.3 Flash (Sail),cellular_component,8,4,7,9,0.3636,0.3077,0.3333
+anchor8,A1,exact,GLM-5.3 Flash (Sail),gene_expression,8,2,11,24,0.1538,0.0769,0.1026
+anchor8,A1,exact,GLM-5.3 Flash (Sail),relevance_to_disease,8,3,0,1,1.0,0.75,0.8571
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),biological_processes,8,3,17,31,0.15,0.0882,0.1111
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),molecular_functions,8,2,2,10,0.5,0.1667,0.25
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),cellular_component,8,3,3,10,0.5,0.2308,0.3158
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),gene_expression,8,3,8,23,0.2727,0.1154,0.1622
+anchor8,A1,exact,DeepSeek V4.1 Flash (Sail),relevance_to_disease,8,0,0,4,0.0,0.0,0.0
+anchor8,A1,exact,GLM-5.3 (Sail),biological_processes,8,1,18,33,0.0526,0.0294,0.0377
+anchor8,A1,exact,GLM-5.3 (Sail),molecular_functions,8,1,4,11,0.2,0.0833,0.1176
+anchor8,A1,exact,GLM-5.3 (Sail),cellular_component,8,1,3,12,0.25,0.0769,0.1176
+anchor8,A1,exact,GLM-5.3 (Sail),gene_expression,8,3,1,23,0.75,0.1154,0.2
+anchor8,A1,exact,GLM-5.3 (Sail),relevance_to_disease,8,3,1,1,0.75,0.75,0.75
+anchor8,A1,exact,Kimi K3.1 Pro (Sail),biological_processes,8,2,16,32,0.1111,0.0588,0.0769
+anchor8,A1,exact,Kimi K3.1 Pro (Sail),molecular_functions,8,0,2,12,0.0,0.0,0.0
+anchor8,A1,exact,Kimi K3.1 Pro (Sail),cellular_component,8,4,4,9,0.5,0.3077,0.381
+anchor8,A1,exact,Kimi K3.1 Pro (Sail),gene_expression,8,3,3,23,0.5,0.1154,0.1875
+anchor8,A1,exact,Kimi K3.1 Pro (Sail),relevance_to_disease,8,2,0,2,1.0,0.5,0.6667
+anchor8,A1,exact,Gemma 4 31B IT (Sail),biological_processes,8,0,23,34,0.0,0.0,0.0
+anchor8,A1,exact,Gemma 4 31B IT (Sail),molecular_functions,8,0,7,12,0.0,0.0,0.0
+anchor8,A1,exact,Gemma 4 31B IT (Sail),cellular_component,8,1,7,12,0.125,0.0769,0.0952
+anchor8,A1,exact,Gemma 4 31B IT (Sail),gene_expression,8,2,11,24,0.1538,0.0769,0.1026
+anchor8,A1,exact,Gemma 4 31B IT (Sail),relevance_to_disease,8,1,0,3,1.0,0.25,0.4
+anchor8,A1,exact,Qwen3.6-35B-A3B (Sail),biological_processes,8,1,31,33,0.0312,0.0294,0.0303
+anchor8,A1,exact,Qwen3.6-35B-A3B (Sail),molecular_functions,8,0,10,12,0.0,0.0,0.0
+anchor8,A1,exact,Qwen3.6-35B-A3B (Sail),cellular_component,8,0,6,13,0.0,0.0,0.0
+anchor8,A1,exact,Qwen3.6-35B-A3B (Sail),gene_expression,8,5,12,21,0.2941,0.1923,0.2326
+anchor8,A1,exact,Qwen3.6-35B-A3B (Sail),relevance_to_disease,8,3,1,1,0.75,0.75,0.75
+anchor8,A1,fact_reviewed,Qwen3.5-2B,biological_processes,8,0,6,34,0.0,0.0,0.0
+anchor8,A1,fact_reviewed,Qwen3.5-2B,molecular_functions,8,0,1,12,0.0,0.0,0.0
+anchor8,A1,fact_reviewed,Qwen3.5-2B,cellular_component,8,0,0,13,0.0,0.0,0.0
+anchor8,A1,fact_reviewed,Qwen3.5-2B,gene_expression,8,2,4,24,0.3333,0.0769,0.125
+anchor8,A1,fact_reviewed,Qwen3.5-2B,relevance_to_disease,8,0,0,4,0.0,0.0,0.0
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),biological_processes,8,7,23,27,0.2333,0.2059,0.2187
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),molecular_functions,8,2,3,10,0.4,0.1667,0.2353
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),cellular_component,8,5,9,8,0.3571,0.3846,0.3704
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),gene_expression,8,5,12,21,0.2941,0.1923,0.2326
+anchor8,A1,fact_reviewed,GPT-6.2-Sol (Codex),relevance_to_disease,8,1,0,3,1.0,0.25,0.4
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),biological_processes,8,5,22,29,0.1852,0.1471,0.1639
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),molecular_functions,8,3,7,9,0.3,0.25,0.2727
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),cellular_component,8,4,7,9,0.3636,0.3077,0.3333
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),gene_expression,8,4,9,22,0.3077,0.1538,0.2051
+anchor8,A1,fact_reviewed,GLM-5.3 Flash (Sail),relevance_to_disease,8,3,0,1,1.0,0.75,0.8571
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),biological_processes,8,3,17,31,0.15,0.0882,0.1111
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),molecular_functions,8,3,1,9,0.75,0.25,0.375
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),cellular_component,8,3,3,10,0.5,0.2308,0.3158
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),gene_expression,8,4,7,22,0.3636,0.1538,0.2162
+anchor8,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),relevance_to_disease,8,0,0,4,0.0,0.0,0.0
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),biological_processes,8,3,16,31,0.1579,0.0882,0.1132
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),molecular_functions,8,4,1,8,0.8,0.3333,0.4706
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),cellular_component,8,1,3,12,0.25,0.0769,0.1176
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),gene_expression,8,3,1,23,0.75,0.1154,0.2
+anchor8,A1,fact_reviewed,GLM-5.3 (Sail),relevance_to_disease,8,3,1,1,0.75,0.75,0.75
+anchor8,A1,fact_reviewed,Kimi K3.1 Pro (Sail),biological_processes,8,2,16,32,0.1111,0.0588,0.0769
+anchor8,A1,fact_reviewed,Kimi K3.1 Pro (Sail),molecular_functions,8,0,2,12,0.0,0.0,0.0
+anchor8,A1,fact_reviewed,Kimi K3.1 Pro (Sail),cellular_component,8,4,4,9,0.5,0.3077,0.381
+anchor8,A1,fact_reviewed,Kimi K3.1 Pro (Sail),gene_expression,8,3,3,23,0.5,0.1154,0.1875
+anchor8,A1,fact_reviewed,Kimi K3.1 Pro (Sail),relevance_to_disease,8,2,0,2,1.0,0.5,0.6667
+anchor8,A1,fact_reviewed,Gemma 4 31B IT (Sail),biological_processes,8,2,21,32,0.087,0.0588,0.0702
+anchor8,A1,fact_reviewed,Gemma 4 31B IT (Sail),molecular_functions,8,1,6,11,0.1429,0.0833,0.1053
+anchor8,A1,fact_reviewed,Gemma 4 31B IT (Sail),cellular_component,8,3,5,10,0.375,0.2308,0.2857
+anchor8,A1,fact_reviewed,Gemma 4 31B IT (Sail),gene_expression,8,4,9,22,0.3077,0.1538,0.2051
+anchor8,A1,fact_reviewed,Gemma 4 31B IT (Sail),relevance_to_disease,8,1,0,3,1.0,0.25,0.4
+anchor8,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),biological_processes,8,3,29,31,0.0938,0.0882,0.0909
+anchor8,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),molecular_functions,8,1,9,11,0.1,0.0833,0.0909
+anchor8,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),cellular_component,8,2,4,11,0.3333,0.1538,0.2105
+anchor8,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),gene_expression,8,8,9,18,0.4706,0.3077,0.3721
+anchor8,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),relevance_to_disease,8,3,1,1,0.75,0.75,0.75
+anchor8,A2,exact,Qwen3.5-2B,biological_processes,8,0,22,34,0.0,0.0,0.0
+anchor8,A2,exact,Qwen3.5-2B,molecular_functions,8,0,3,12,0.0,0.0,0.0
+anchor8,A2,exact,Qwen3.5-2B,cellular_component,8,0,3,13,0.0,0.0,0.0
+anchor8,A2,exact,Qwen3.5-2B,gene_expression,8,1,8,25,0.1111,0.0385,0.0571
+anchor8,A2,exact,Qwen3.5-2B,relevance_to_disease,8,0,2,4,0.0,0.0,0.0
+anchor8,A2,exact,GPT-6.2-Sol (Codex),biological_processes,8,8,34,26,0.1905,0.2353,0.2105
+anchor8,A2,exact,GPT-6.2-Sol (Codex),molecular_functions,8,2,4,10,0.3333,0.1667,0.2222
+anchor8,A2,exact,GPT-6.2-Sol (Codex),cellular_component,8,5,9,8,0.3571,0.3846,0.3704
+anchor8,A2,exact,GPT-6.2-Sol (Codex),gene_expression,8,5,16,21,0.2381,0.1923,0.2128
+anchor8,A2,exact,GPT-6.2-Sol (Codex),relevance_to_disease,8,1,1,3,0.5,0.25,0.3333
+anchor8,A2,exact,GLM-5.3 Flash (Sail),biological_processes,8,4,22,30,0.1538,0.1176,0.1333
+anchor8,A2,exact,GLM-5.3 Flash (Sail),molecular_functions,8,3,8,9,0.2727,0.25,0.2609
+anchor8,A2,exact,GLM-5.3 Flash (Sail),cellular_component,8,3,6,10,0.3333,0.2308,0.2727
+anchor8,A2,exact,GLM-5.3 Flash (Sail),gene_expression,8,3,12,23,0.2,0.1154,0.1463
+anchor8,A2,exact,GLM-5.3 Flash (Sail),relevance_to_disease,8,3,2,1,0.6,0.75,0.6667
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),biological_processes,8,4,20,30,0.1667,0.1176,0.1379
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),molecular_functions,8,2,5,10,0.2857,0.1667,0.2105
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),cellular_component,8,4,2,9,0.6667,0.3077,0.4211
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),gene_expression,8,2,10,24,0.1667,0.0769,0.1053
+anchor8,A2,exact,DeepSeek V4.1 Flash (Sail),relevance_to_disease,8,0,0,4,0.0,0.0,0.0
+anchor8,A2,exact,GLM-5.3 (Sail),biological_processes,8,0,31,34,0.0,0.0,0.0
+anchor8,A2,exact,GLM-5.3 (Sail),molecular_functions,8,2,8,10,0.2,0.1667,0.1818
+anchor8,A2,exact,GLM-5.3 (Sail),cellular_component,8,3,3,10,0.5,0.2308,0.3158
+anchor8,A2,exact,GLM-5.3 (Sail),gene_expression,8,3,7,23,0.3,0.1154,0.1667
+anchor8,A2,exact,GLM-5.3 (Sail),relevance_to_disease,8,3,1,1,0.75,0.75,0.75
+anchor8,A2,exact,Kimi K3.1 Pro (Sail),biological_processes,8,3,20,31,0.1304,0.0882,0.1053
+anchor8,A2,exact,Kimi K3.1 Pro (Sail),molecular_functions,8,2,5,10,0.2857,0.1667,0.2105
+anchor8,A2,exact,Kimi K3.1 Pro (Sail),cellular_component,8,4,4,9,0.5,0.3077,0.381
+anchor8,A2,exact,Kimi K3.1 Pro (Sail),gene_expression,8,7,6,19,0.5385,0.2692,0.359
+anchor8,A2,exact,Kimi K3.1 Pro (Sail),relevance_to_disease,8,3,0,1,1.0,0.75,0.8571
+anchor8,A2,exact,Gemma 4 31B IT (Sail),biological_processes,8,0,23,34,0.0,0.0,0.0
+anchor8,A2,exact,Gemma 4 31B IT (Sail),molecular_functions,8,1,7,11,0.125,0.0833,0.1
+anchor8,A2,exact,Gemma 4 31B IT (Sail),cellular_component,8,2,7,11,0.2222,0.1538,0.1818
+anchor8,A2,exact,Gemma 4 31B IT (Sail),gene_expression,8,3,12,23,0.2,0.1154,0.1463
+anchor8,A2,exact,Gemma 4 31B IT (Sail),relevance_to_disease,8,1,1,3,0.5,0.25,0.3333
+anchor8,A2,exact,Qwen3.6-35B-A3B (Sail),biological_processes,8,1,34,33,0.0286,0.0294,0.029
+anchor8,A2,exact,Qwen3.6-35B-A3B (Sail),molecular_functions,8,0,11,12,0.0,0.0,0.0
+anchor8,A2,exact,Qwen3.6-35B-A3B (Sail),cellular_component,8,2,3,11,0.4,0.1538,0.2222
+anchor8,A2,exact,Qwen3.6-35B-A3B (Sail),gene_expression,8,5,14,21,0.2632,0.1923,0.2222
+anchor8,A2,exact,Qwen3.6-35B-A3B (Sail),relevance_to_disease,8,3,2,1,0.6,0.75,0.6667
+anchor8,A2,fact_reviewed,Qwen3.5-2B,biological_processes,8,0,22,34,0.0,0.0,0.0
+anchor8,A2,fact_reviewed,Qwen3.5-2B,molecular_functions,8,0,3,12,0.0,0.0,0.0
+anchor8,A2,fact_reviewed,Qwen3.5-2B,cellular_component,8,1,2,12,0.3333,0.0769,0.125
+anchor8,A2,fact_reviewed,Qwen3.5-2B,gene_expression,8,1,8,25,0.1111,0.0385,0.0571
+anchor8,A2,fact_reviewed,Qwen3.5-2B,relevance_to_disease,8,0,2,4,0.0,0.0,0.0
+anchor8,A2,fact_reviewed,GPT-6.2-Sol (Codex),biological_processes,8,9,33,25,0.2143,0.2647,0.2368
+anchor8,A2,fact_reviewed,GPT-6.2-Sol (Codex),molecular_functions,8,2,4,10,0.3333,0.1667,0.2222
+anchor8,A2,fact_reviewed,GPT-6.2-Sol (Codex),cellular_component,8,5,9,8,0.3571,0.3846,0.3704
+anchor8,A2,fact_reviewed,GPT-6.2-Sol (Codex),gene_expression,8,5,16,21,0.2381,0.1923,0.2128
+anchor8,A2,fact_reviewed,GPT-6.2-Sol (Codex),relevance_to_disease,8,1,1,3,0.5,0.25,0.3333
+anchor8,A2,fact_reviewed,GLM-5.3 Flash (Sail),biological_processes,8,6,20,28,0.2308,0.1765,0.2
+anchor8,A2,fact_reviewed,GLM-5.3 Flash (Sail),molecular_functions,8,5,6,7,0.4545,0.4167,0.4348
+anchor8,A2,fact_reviewed,GLM-5.3 Flash (Sail),cellular_component,8,3,6,10,0.3333,0.2308,0.2727
+anchor8,A2,fact_reviewed,GLM-5.3 Flash (Sail),gene_expression,8,5,10,21,0.3333,0.1923,0.2439
+anchor8,A2,fact_reviewed,GLM-5.3 Flash (Sail),relevance_to_disease,8,3,2,1,0.6,0.75,0.6667
+anchor8,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),biological_processes,8,4,20,30,0.1667,0.1176,0.1379
+anchor8,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),molecular_functions,8,3,4,9,0.4286,0.25,0.3158
+anchor8,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),cellular_component,8,4,2,9,0.6667,0.3077,0.4211
+anchor8,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),gene_expression,8,4,8,22,0.3333,0.1538,0.2105
+anchor8,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),relevance_to_disease,8,0,0,4,0.0,0.0,0.0
+anchor8,A2,fact_reviewed,GLM-5.3 (Sail),biological_processes,8,3,28,31,0.0968,0.0882,0.0923
+anchor8,A2,fact_reviewed,GLM-5.3 (Sail),molecular_functions,8,4,6,8,0.4,0.3333,0.3636
+anchor8,A2,fact_reviewed,GLM-5.3 (Sail),cellular_component,8,3,3,10,0.5,0.2308,0.3158
+anchor8,A2,fact_reviewed,GLM-5.3 (Sail),gene_expression,8,4,6,22,0.4,0.1538,0.2222
+anchor8,A2,fact_reviewed,GLM-5.3 (Sail),relevance_to_disease,8,3,1,1,0.75,0.75,0.75
+anchor8,A2,fact_reviewed,Kimi K3.1 Pro (Sail),biological_processes,8,4,19,30,0.1739,0.1176,0.1404
+anchor8,A2,fact_reviewed,Kimi K3.1 Pro (Sail),molecular_functions,8,3,4,9,0.4286,0.25,0.3158
+anchor8,A2,fact_reviewed,Kimi K3.1 Pro (Sail),cellular_component,8,4,4,9,0.5,0.3077,0.381
+anchor8,A2,fact_reviewed,Kimi K3.1 Pro (Sail),gene_expression,8,8,5,18,0.6154,0.3077,0.4103
+anchor8,A2,fact_reviewed,Kimi K3.1 Pro (Sail),relevance_to_disease,8,3,0,1,1.0,0.75,0.8571
+anchor8,A2,fact_reviewed,Gemma 4 31B IT (Sail),biological_processes,8,2,21,32,0.087,0.0588,0.0702
+anchor8,A2,fact_reviewed,Gemma 4 31B IT (Sail),molecular_functions,8,2,6,10,0.25,0.1667,0.2
+anchor8,A2,fact_reviewed,Gemma 4 31B IT (Sail),cellular_component,8,3,6,10,0.3333,0.2308,0.2727
+anchor8,A2,fact_reviewed,Gemma 4 31B IT (Sail),gene_expression,8,6,9,20,0.4,0.2308,0.2927
+anchor8,A2,fact_reviewed,Gemma 4 31B IT (Sail),relevance_to_disease,8,1,1,3,0.5,0.25,0.3333
+anchor8,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),biological_processes,8,3,32,31,0.0857,0.0882,0.087
+anchor8,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),molecular_functions,8,2,9,10,0.1818,0.1667,0.1739
+anchor8,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),cellular_component,8,2,3,11,0.4,0.1538,0.2222
+anchor8,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),gene_expression,8,7,12,19,0.3684,0.2692,0.3111
+anchor8,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),relevance_to_disease,8,3,2,1,0.6,0.75,0.6667
+extension16,B,exact,Qwen3.5-2B,biological_processes,16,0,14,77,0.0,0.0,0.0
+extension16,B,exact,Qwen3.5-2B,molecular_functions,16,0,5,29,0.0,0.0,0.0
+extension16,B,exact,Qwen3.5-2B,cellular_component,16,1,7,41,0.125,0.0238,0.04
+extension16,B,exact,Qwen3.5-2B,gene_expression,16,1,21,85,0.0455,0.0116,0.0185
+extension16,B,exact,Qwen3.5-2B,relevance_to_disease,16,1,3,5,0.25,0.1667,0.2
+extension16,B,exact,GPT-6.2-Sol (Codex),biological_processes,16,22,139,55,0.1366,0.2857,0.1849
+extension16,B,exact,GPT-6.2-Sol (Codex),molecular_functions,16,2,5,27,0.2857,0.069,0.1111
+extension16,B,exact,GPT-6.2-Sol (Codex),cellular_component,16,12,52,30,0.1875,0.2857,0.2264
+extension16,B,exact,GPT-6.2-Sol (Codex),gene_expression,16,11,61,75,0.1528,0.1279,0.1392
+extension16,B,exact,GPT-6.2-Sol (Codex),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,B,exact,GLM-5.3 Flash (Sail),biological_processes,16,7,29,70,0.1944,0.0909,0.1239
+extension16,B,exact,GLM-5.3 Flash (Sail),molecular_functions,16,1,5,28,0.1667,0.0345,0.0571
+extension16,B,exact,GLM-5.3 Flash (Sail),cellular_component,16,3,2,39,0.6,0.0714,0.1277
+extension16,B,exact,GLM-5.3 Flash (Sail),gene_expression,16,6,12,80,0.3333,0.0698,0.1154
+extension16,B,exact,GLM-5.3 Flash (Sail),relevance_to_disease,16,0,0,6,0.0,0.0,0.0
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),biological_processes,16,8,51,69,0.1356,0.1039,0.1176
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),molecular_functions,16,2,2,27,0.5,0.069,0.1212
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),cellular_component,16,4,3,38,0.5714,0.0952,0.1633
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),gene_expression,16,6,27,80,0.1818,0.0698,0.1008
+extension16,B,exact,DeepSeek V4.1 Flash (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,B,exact,GLM-5.3 (Sail),biological_processes,16,7,18,70,0.28,0.0909,0.1373
+extension16,B,exact,GLM-5.3 (Sail),molecular_functions,16,1,2,28,0.3333,0.0345,0.0625
+extension16,B,exact,GLM-5.3 (Sail),cellular_component,16,3,0,39,1.0,0.0714,0.1333
+extension16,B,exact,GLM-5.3 (Sail),gene_expression,16,5,5,81,0.5,0.0581,0.1042
+extension16,B,exact,GLM-5.3 (Sail),relevance_to_disease,16,0,0,6,0.0,0.0,0.0
+extension16,B,exact,Kimi K3.1 Pro (Sail),biological_processes,16,0,4,77,0.0,0.0,0.0
+extension16,B,exact,Kimi K3.1 Pro (Sail),molecular_functions,16,1,0,28,1.0,0.0345,0.0667
+extension16,B,exact,Kimi K3.1 Pro (Sail),cellular_component,16,1,1,41,0.5,0.0238,0.0455
+extension16,B,exact,Kimi K3.1 Pro (Sail),gene_expression,16,3,2,83,0.6,0.0349,0.0659
+extension16,B,exact,Kimi K3.1 Pro (Sail),relevance_to_disease,16,0,0,6,0.0,0.0,0.0
+extension16,B,exact,Gemma 4 31B IT (Sail),biological_processes,16,4,52,73,0.0714,0.0519,0.0602
+extension16,B,exact,Gemma 4 31B IT (Sail),molecular_functions,16,1,4,28,0.2,0.0345,0.0588
+extension16,B,exact,Gemma 4 31B IT (Sail),cellular_component,16,10,8,32,0.5556,0.2381,0.3333
+extension16,B,exact,Gemma 4 31B IT (Sail),gene_expression,16,7,18,79,0.28,0.0814,0.1261
+extension16,B,exact,Gemma 4 31B IT (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),biological_processes,16,1,32,76,0.0303,0.013,0.0182
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),molecular_functions,16,2,9,27,0.1818,0.069,0.1
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),cellular_component,16,5,5,37,0.5,0.119,0.1923
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),gene_expression,16,2,14,84,0.125,0.0233,0.0392
+extension16,B,exact,Qwen3.6-35B-A3B (Sail),relevance_to_disease,16,1,1,5,0.5,0.1667,0.25
+extension16,B,fact_reviewed,Qwen3.5-2B,biological_processes,16,1,13,76,0.0714,0.013,0.022
+extension16,B,fact_reviewed,Qwen3.5-2B,molecular_functions,16,1,4,28,0.2,0.0345,0.0588
+extension16,B,fact_reviewed,Qwen3.5-2B,cellular_component,16,1,7,41,0.125,0.0238,0.04
+extension16,B,fact_reviewed,Qwen3.5-2B,gene_expression,16,5,17,81,0.2273,0.0581,0.0926
+extension16,B,fact_reviewed,Qwen3.5-2B,relevance_to_disease,16,1,3,5,0.25,0.1667,0.2
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),biological_processes,16,22,139,55,0.1366,0.2857,0.1849
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),molecular_functions,16,2,5,27,0.2857,0.069,0.1111
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),cellular_component,16,12,52,30,0.1875,0.2857,0.2264
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),gene_expression,16,13,59,73,0.1806,0.1512,0.1646
+extension16,B,fact_reviewed,GPT-6.2-Sol (Codex),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),biological_processes,16,8,28,69,0.2222,0.1039,0.1416
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),molecular_functions,16,1,5,28,0.1667,0.0345,0.0571
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),cellular_component,16,3,2,39,0.6,0.0714,0.1277
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),gene_expression,16,8,10,78,0.4444,0.093,0.1538
+extension16,B,fact_reviewed,GLM-5.3 Flash (Sail),relevance_to_disease,16,0,0,6,0.0,0.0,0.0
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),biological_processes,16,9,50,68,0.1525,0.1169,0.1324
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),molecular_functions,16,2,2,27,0.5,0.069,0.1212
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),cellular_component,16,4,3,38,0.5714,0.0952,0.1633
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),gene_expression,16,13,20,73,0.3939,0.1512,0.2185
+extension16,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,B,fact_reviewed,GLM-5.3 (Sail),biological_processes,16,7,18,70,0.28,0.0909,0.1373
+extension16,B,fact_reviewed,GLM-5.3 (Sail),molecular_functions,16,2,1,27,0.6667,0.069,0.125
+extension16,B,fact_reviewed,GLM-5.3 (Sail),cellular_component,16,3,0,39,1.0,0.0714,0.1333
+extension16,B,fact_reviewed,GLM-5.3 (Sail),gene_expression,16,7,3,79,0.7,0.0814,0.1458
+extension16,B,fact_reviewed,GLM-5.3 (Sail),relevance_to_disease,16,0,0,6,0.0,0.0,0.0
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),biological_processes,16,0,4,77,0.0,0.0,0.0
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),molecular_functions,16,1,0,28,1.0,0.0345,0.0667
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),cellular_component,16,1,1,41,0.5,0.0238,0.0455
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),gene_expression,16,5,0,81,1.0,0.0581,0.1099
+extension16,B,fact_reviewed,Kimi K3.1 Pro (Sail),relevance_to_disease,16,0,0,6,0.0,0.0,0.0
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),biological_processes,16,6,50,71,0.1071,0.0779,0.0902
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),molecular_functions,16,1,4,28,0.2,0.0345,0.0588
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),cellular_component,16,10,8,32,0.5556,0.2381,0.3333
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),gene_expression,16,11,14,75,0.44,0.1279,0.1982
+extension16,B,fact_reviewed,Gemma 4 31B IT (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),biological_processes,16,3,30,74,0.0909,0.039,0.0545
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),molecular_functions,16,2,9,27,0.1818,0.069,0.1
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),cellular_component,16,5,5,37,0.5,0.119,0.1923
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),gene_expression,16,5,11,81,0.3125,0.0581,0.098
+extension16,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),relevance_to_disease,16,1,1,5,0.5,0.1667,0.25
+extension16,A1,exact,Qwen3.5-2B,biological_processes,16,0,18,77,0.0,0.0,0.0
+extension16,A1,exact,Qwen3.5-2B,molecular_functions,16,0,7,29,0.0,0.0,0.0
+extension16,A1,exact,Qwen3.5-2B,cellular_component,16,0,11,42,0.0,0.0,0.0
+extension16,A1,exact,Qwen3.5-2B,gene_expression,16,1,17,85,0.0556,0.0116,0.0192
+extension16,A1,exact,Qwen3.5-2B,relevance_to_disease,16,1,6,5,0.1429,0.1667,0.1538
+extension16,A1,exact,GPT-6.2-Sol (Codex),biological_processes,16,14,59,63,0.1918,0.1818,0.1867
+extension16,A1,exact,GPT-6.2-Sol (Codex),molecular_functions,16,3,3,26,0.5,0.1034,0.1714
+extension16,A1,exact,GPT-6.2-Sol (Codex),cellular_component,16,10,18,32,0.3571,0.2381,0.2857
+extension16,A1,exact,GPT-6.2-Sol (Codex),gene_expression,16,10,25,76,0.2857,0.1163,0.1653
+extension16,A1,exact,GPT-6.2-Sol (Codex),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A1,exact,GLM-5.3 Flash (Sail),biological_processes,16,4,38,73,0.0952,0.0519,0.0672
+extension16,A1,exact,GLM-5.3 Flash (Sail),molecular_functions,16,2,7,27,0.2222,0.069,0.1053
+extension16,A1,exact,GLM-5.3 Flash (Sail),cellular_component,16,6,9,36,0.4,0.1429,0.2105
+extension16,A1,exact,GLM-5.3 Flash (Sail),gene_expression,16,5,21,81,0.1923,0.0581,0.0893
+extension16,A1,exact,GLM-5.3 Flash (Sail),relevance_to_disease,16,2,1,4,0.6667,0.3333,0.4444
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),biological_processes,16,8,33,69,0.1951,0.1039,0.1356
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),molecular_functions,16,2,2,27,0.5,0.069,0.1212
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),cellular_component,16,5,4,37,0.5556,0.119,0.1961
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),gene_expression,16,6,32,80,0.1579,0.0698,0.0968
+extension16,A1,exact,DeepSeek V4.1 Flash (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A1,exact,GLM-5.3 (Sail),biological_processes,16,10,24,67,0.2941,0.1299,0.1802
+extension16,A1,exact,GLM-5.3 (Sail),molecular_functions,16,2,1,27,0.6667,0.069,0.125
+extension16,A1,exact,GLM-5.3 (Sail),cellular_component,16,4,5,38,0.4444,0.0952,0.1569
+extension16,A1,exact,GLM-5.3 (Sail),gene_expression,16,4,9,82,0.3077,0.0465,0.0808
+extension16,A1,exact,GLM-5.3 (Sail),relevance_to_disease,16,2,1,4,0.6667,0.3333,0.4444
+extension16,A1,exact,Kimi K3.1 Pro (Sail),biological_processes,16,4,13,73,0.2353,0.0519,0.0851
+extension16,A1,exact,Kimi K3.1 Pro (Sail),molecular_functions,16,2,1,27,0.6667,0.069,0.125
+extension16,A1,exact,Kimi K3.1 Pro (Sail),cellular_component,16,2,3,40,0.4,0.0476,0.0851
+extension16,A1,exact,Kimi K3.1 Pro (Sail),gene_expression,16,3,4,83,0.4286,0.0349,0.0645
+extension16,A1,exact,Kimi K3.1 Pro (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A1,exact,Gemma 4 31B IT (Sail),biological_processes,16,4,36,73,0.1,0.0519,0.0684
+extension16,A1,exact,Gemma 4 31B IT (Sail),molecular_functions,16,1,4,28,0.2,0.0345,0.0588
+extension16,A1,exact,Gemma 4 31B IT (Sail),cellular_component,16,8,9,34,0.4706,0.1905,0.2712
+extension16,A1,exact,Gemma 4 31B IT (Sail),gene_expression,16,9,17,77,0.3462,0.1047,0.1607
+extension16,A1,exact,Gemma 4 31B IT (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),biological_processes,16,4,55,73,0.0678,0.0519,0.0588
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),molecular_functions,16,1,10,28,0.0909,0.0345,0.05
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),cellular_component,16,7,6,35,0.5385,0.1667,0.2545
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),gene_expression,16,8,25,78,0.2424,0.093,0.1345
+extension16,A1,exact,Qwen3.6-35B-A3B (Sail),relevance_to_disease,16,2,1,4,0.6667,0.3333,0.4444
+extension16,A1,fact_reviewed,Qwen3.5-2B,biological_processes,16,1,17,76,0.0556,0.013,0.0211
+extension16,A1,fact_reviewed,Qwen3.5-2B,molecular_functions,16,1,6,28,0.1429,0.0345,0.0556
+extension16,A1,fact_reviewed,Qwen3.5-2B,cellular_component,16,0,11,42,0.0,0.0,0.0
+extension16,A1,fact_reviewed,Qwen3.5-2B,gene_expression,16,5,13,81,0.2778,0.0581,0.0962
+extension16,A1,fact_reviewed,Qwen3.5-2B,relevance_to_disease,16,1,6,5,0.1429,0.1667,0.1538
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),biological_processes,16,14,59,63,0.1918,0.1818,0.1867
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),molecular_functions,16,3,3,26,0.5,0.1034,0.1714
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),cellular_component,16,10,18,32,0.3571,0.2381,0.2857
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),gene_expression,16,12,23,74,0.3429,0.1395,0.1983
+extension16,A1,fact_reviewed,GPT-6.2-Sol (Codex),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),biological_processes,16,5,37,72,0.119,0.0649,0.084
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),molecular_functions,16,3,6,26,0.3333,0.1034,0.1579
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),cellular_component,16,7,8,35,0.4667,0.1667,0.2456
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),gene_expression,16,8,18,78,0.3077,0.093,0.1429
+extension16,A1,fact_reviewed,GLM-5.3 Flash (Sail),relevance_to_disease,16,2,1,4,0.6667,0.3333,0.4444
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),biological_processes,16,9,32,68,0.2195,0.1169,0.1525
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),molecular_functions,16,3,1,26,0.75,0.1034,0.1818
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),cellular_component,16,5,4,37,0.5556,0.119,0.1961
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),gene_expression,16,11,27,75,0.2895,0.1279,0.1774
+extension16,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),biological_processes,16,12,22,65,0.3529,0.1558,0.2162
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),molecular_functions,16,2,1,27,0.6667,0.069,0.125
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),cellular_component,16,4,5,38,0.4444,0.0952,0.1569
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),gene_expression,16,5,8,81,0.3846,0.0581,0.101
+extension16,A1,fact_reviewed,GLM-5.3 (Sail),relevance_to_disease,16,2,1,4,0.6667,0.3333,0.4444
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),biological_processes,16,4,13,73,0.2353,0.0519,0.0851
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),molecular_functions,16,2,1,27,0.6667,0.069,0.125
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),cellular_component,16,2,3,40,0.4,0.0476,0.0851
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),gene_expression,16,5,2,81,0.7143,0.0581,0.1075
+extension16,A1,fact_reviewed,Kimi K3.1 Pro (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),biological_processes,16,5,35,72,0.125,0.0649,0.0855
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),molecular_functions,16,2,3,27,0.4,0.069,0.1176
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),cellular_component,16,9,8,33,0.5294,0.2143,0.3051
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),gene_expression,16,12,14,74,0.4615,0.1395,0.2143
+extension16,A1,fact_reviewed,Gemma 4 31B IT (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),biological_processes,16,5,54,72,0.0847,0.0649,0.0735
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),molecular_functions,16,2,9,27,0.1818,0.069,0.1
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),cellular_component,16,8,5,34,0.6154,0.1905,0.2909
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),gene_expression,16,11,22,75,0.3333,0.1279,0.1849
+extension16,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),relevance_to_disease,16,2,1,4,0.6667,0.3333,0.4444
+extension16,A2,exact,Qwen3.5-2B,biological_processes,16,0,37,77,0.0,0.0,0.0
+extension16,A2,exact,Qwen3.5-2B,molecular_functions,16,0,14,29,0.0,0.0,0.0
+extension16,A2,exact,Qwen3.5-2B,cellular_component,16,1,11,41,0.0833,0.0238,0.037
+extension16,A2,exact,Qwen3.5-2B,gene_expression,16,3,36,83,0.0769,0.0349,0.048
+extension16,A2,exact,Qwen3.5-2B,relevance_to_disease,16,1,12,5,0.0769,0.1667,0.1053
+extension16,A2,exact,GPT-6.2-Sol (Codex),biological_processes,16,16,64,61,0.2,0.2078,0.2038
+extension16,A2,exact,GPT-6.2-Sol (Codex),molecular_functions,16,3,3,26,0.5,0.1034,0.1714
+extension16,A2,exact,GPT-6.2-Sol (Codex),cellular_component,16,11,18,31,0.3793,0.2619,0.3099
+extension16,A2,exact,GPT-6.2-Sol (Codex),gene_expression,16,9,30,77,0.2308,0.1047,0.144
+extension16,A2,exact,GPT-6.2-Sol (Codex),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A2,exact,GLM-5.3 Flash (Sail),biological_processes,16,6,40,71,0.1304,0.0779,0.0976
+extension16,A2,exact,GLM-5.3 Flash (Sail),molecular_functions,16,1,8,28,0.1111,0.0345,0.0526
+extension16,A2,exact,GLM-5.3 Flash (Sail),cellular_component,16,8,6,34,0.5714,0.1905,0.2857
+extension16,A2,exact,GLM-5.3 Flash (Sail),gene_expression,16,5,23,81,0.1786,0.0581,0.0877
+extension16,A2,exact,GLM-5.3 Flash (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),biological_processes,16,8,42,69,0.16,0.1039,0.126
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),molecular_functions,16,2,2,27,0.5,0.069,0.1212
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),cellular_component,16,3,4,39,0.4286,0.0714,0.1224
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),gene_expression,16,5,26,81,0.1613,0.0581,0.0855
+extension16,A2,exact,DeepSeek V4.1 Flash (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A2,exact,GLM-5.3 (Sail),biological_processes,16,8,48,69,0.1429,0.1039,0.1203
+extension16,A2,exact,GLM-5.3 (Sail),molecular_functions,16,1,6,28,0.1429,0.0345,0.0556
+extension16,A2,exact,GLM-5.3 (Sail),cellular_component,16,6,7,36,0.4615,0.1429,0.2182
+extension16,A2,exact,GLM-5.3 (Sail),gene_expression,16,6,19,80,0.24,0.0698,0.1081
+extension16,A2,exact,GLM-5.3 (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A2,exact,Kimi K3.1 Pro (Sail),biological_processes,16,10,29,67,0.2564,0.1299,0.1724
+extension16,A2,exact,Kimi K3.1 Pro (Sail),molecular_functions,16,1,4,28,0.2,0.0345,0.0588
+extension16,A2,exact,Kimi K3.1 Pro (Sail),cellular_component,16,7,10,35,0.4118,0.1667,0.2373
+extension16,A2,exact,Kimi K3.1 Pro (Sail),gene_expression,16,6,11,80,0.3529,0.0698,0.1165
+extension16,A2,exact,Kimi K3.1 Pro (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A2,exact,Gemma 4 31B IT (Sail),biological_processes,16,4,42,73,0.087,0.0519,0.065
+extension16,A2,exact,Gemma 4 31B IT (Sail),molecular_functions,16,1,4,28,0.2,0.0345,0.0588
+extension16,A2,exact,Gemma 4 31B IT (Sail),cellular_component,16,8,9,34,0.4706,0.1905,0.2712
+extension16,A2,exact,Gemma 4 31B IT (Sail),gene_expression,16,6,23,80,0.2069,0.0698,0.1043
+extension16,A2,exact,Gemma 4 31B IT (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),biological_processes,16,5,63,72,0.0735,0.0649,0.069
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),molecular_functions,16,1,16,28,0.0588,0.0345,0.0435
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),cellular_component,16,9,11,33,0.45,0.2143,0.2903
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),gene_expression,16,7,30,79,0.1892,0.0814,0.1138
+extension16,A2,exact,Qwen3.6-35B-A3B (Sail),relevance_to_disease,16,2,2,4,0.5,0.3333,0.4
+extension16,A2,fact_reviewed,Qwen3.5-2B,biological_processes,16,3,34,74,0.0811,0.039,0.0526
+extension16,A2,fact_reviewed,Qwen3.5-2B,molecular_functions,16,1,13,28,0.0714,0.0345,0.0465
+extension16,A2,fact_reviewed,Qwen3.5-2B,cellular_component,16,1,11,41,0.0833,0.0238,0.037
+extension16,A2,fact_reviewed,Qwen3.5-2B,gene_expression,16,7,32,79,0.1795,0.0814,0.112
+extension16,A2,fact_reviewed,Qwen3.5-2B,relevance_to_disease,16,3,10,3,0.2308,0.5,0.3158
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),biological_processes,16,18,62,59,0.225,0.2338,0.2293
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),molecular_functions,16,3,3,26,0.5,0.1034,0.1714
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),cellular_component,16,11,18,31,0.3793,0.2619,0.3099
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),gene_expression,16,11,28,75,0.2821,0.1279,0.176
+extension16,A2,fact_reviewed,GPT-6.2-Sol (Codex),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),biological_processes,16,7,39,70,0.1522,0.0909,0.1138
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),molecular_functions,16,1,8,28,0.1111,0.0345,0.0526
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),cellular_component,16,8,6,34,0.5714,0.1905,0.2857
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),gene_expression,16,8,20,78,0.2857,0.093,0.1404
+extension16,A2,fact_reviewed,GLM-5.3 Flash (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),biological_processes,16,9,41,68,0.18,0.1169,0.1417
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),molecular_functions,16,2,2,27,0.5,0.069,0.1212
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),cellular_component,16,4,3,38,0.5714,0.0952,0.1633
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),gene_expression,16,9,22,77,0.2903,0.1047,0.1538
+extension16,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),biological_processes,16,10,46,67,0.1786,0.1299,0.1504
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),molecular_functions,16,2,5,27,0.2857,0.069,0.1111
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),cellular_component,16,6,7,36,0.4615,0.1429,0.2182
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),gene_expression,16,11,14,75,0.44,0.1279,0.1982
+extension16,A2,fact_reviewed,GLM-5.3 (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),biological_processes,16,10,29,67,0.2564,0.1299,0.1724
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),molecular_functions,16,2,3,27,0.4,0.069,0.1176
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),cellular_component,16,7,10,35,0.4118,0.1667,0.2373
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),gene_expression,16,8,9,78,0.4706,0.093,0.1553
+extension16,A2,fact_reviewed,Kimi K3.1 Pro (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),biological_processes,16,5,41,72,0.1087,0.0649,0.0813
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),molecular_functions,16,2,3,27,0.4,0.069,0.1176
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),cellular_component,16,9,8,33,0.5294,0.2143,0.3051
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),gene_expression,16,10,19,76,0.3448,0.1163,0.1739
+extension16,A2,fact_reviewed,Gemma 4 31B IT (Sail),relevance_to_disease,16,1,0,5,1.0,0.1667,0.2857
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),biological_processes,16,6,62,71,0.0882,0.0779,0.0828
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),molecular_functions,16,2,15,27,0.1176,0.069,0.087
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),cellular_component,16,9,11,33,0.45,0.2143,0.2903
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),gene_expression,16,12,25,74,0.3243,0.1395,0.1951
+extension16,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),relevance_to_disease,16,2,2,4,0.5,0.3333,0.4
+pooled,B,exact,Qwen3.5-2B,biological_processes,24,0,23,111,0.0,0.0,0.0
+pooled,B,exact,Qwen3.5-2B,molecular_functions,24,0,13,41,0.0,0.0,0.0
+pooled,B,exact,Qwen3.5-2B,cellular_component,24,1,7,54,0.125,0.0182,0.0317
+pooled,B,exact,Qwen3.5-2B,gene_expression,24,2,28,110,0.0667,0.0179,0.0282
+pooled,B,exact,Qwen3.5-2B,relevance_to_disease,24,1,4,9,0.2,0.1,0.1333
+pooled,B,exact,GPT-6.2-Sol (Codex),biological_processes,24,27,218,84,0.1102,0.2432,0.1517
+pooled,B,exact,GPT-6.2-Sol (Codex),molecular_functions,24,4,8,37,0.3333,0.0976,0.1509
+pooled,B,exact,GPT-6.2-Sol (Codex),cellular_component,24,16,89,39,0.1524,0.2909,0.2
+pooled,B,exact,GPT-6.2-Sol (Codex),gene_expression,24,15,88,97,0.1456,0.1339,0.1395
+pooled,B,exact,GPT-6.2-Sol (Codex),relevance_to_disease,24,2,1,8,0.6667,0.2,0.3077
+pooled,B,exact,GLM-5.3 Flash (Sail),biological_processes,24,11,40,100,0.2157,0.0991,0.1358
+pooled,B,exact,GLM-5.3 Flash (Sail),molecular_functions,24,5,7,36,0.4167,0.122,0.1887
+pooled,B,exact,GLM-5.3 Flash (Sail),cellular_component,24,5,7,50,0.4167,0.0909,0.1493
+pooled,B,exact,GLM-5.3 Flash (Sail),gene_expression,24,7,18,105,0.28,0.0625,0.1022
+pooled,B,exact,GLM-5.3 Flash (Sail),relevance_to_disease,24,3,1,7,0.75,0.3,0.4286
+pooled,B,exact,DeepSeek V4.1 Flash (Sail),biological_processes,24,11,76,100,0.1264,0.0991,0.1111
+pooled,B,exact,DeepSeek V4.1 Flash (Sail),molecular_functions,24,3,9,38,0.25,0.0732,0.1132
+pooled,B,exact,DeepSeek V4.1 Flash (Sail),cellular_component,24,9,3,46,0.75,0.1636,0.2687
+pooled,B,exact,DeepSeek V4.1 Flash (Sail),gene_expression,24,7,38,105,0.1556,0.0625,0.0892
+pooled,B,exact,DeepSeek V4.1 Flash (Sail),relevance_to_disease,24,1,0,9,1.0,0.1,0.1818
+pooled,B,exact,GLM-5.3 (Sail),biological_processes,24,7,28,104,0.2,0.0631,0.0959
+pooled,B,exact,GLM-5.3 (Sail),molecular_functions,24,1,3,40,0.25,0.0244,0.0444
+pooled,B,exact,GLM-5.3 (Sail),cellular_component,24,5,2,50,0.7143,0.0909,0.1613
+pooled,B,exact,GLM-5.3 (Sail),gene_expression,24,5,6,107,0.4545,0.0446,0.0813
+pooled,B,exact,GLM-5.3 (Sail),relevance_to_disease,24,2,0,8,1.0,0.2,0.3333
+pooled,B,exact,Kimi K3.1 Pro (Sail),biological_processes,24,1,10,110,0.0909,0.009,0.0164
+pooled,B,exact,Kimi K3.1 Pro (Sail),molecular_functions,24,1,0,40,1.0,0.0244,0.0476
+pooled,B,exact,Kimi K3.1 Pro (Sail),cellular_component,24,1,4,54,0.2,0.0182,0.0333
+pooled,B,exact,Kimi K3.1 Pro (Sail),gene_expression,24,4,3,108,0.5714,0.0357,0.0672
+pooled,B,exact,Kimi K3.1 Pro (Sail),relevance_to_disease,24,0,0,10,0.0,0.0,0.0
+pooled,B,exact,Gemma 4 31B IT (Sail),biological_processes,24,4,76,107,0.05,0.036,0.0419
+pooled,B,exact,Gemma 4 31B IT (Sail),molecular_functions,24,1,8,40,0.1111,0.0244,0.04
+pooled,B,exact,Gemma 4 31B IT (Sail),cellular_component,24,13,14,42,0.4815,0.2364,0.3171
+pooled,B,exact,Gemma 4 31B IT (Sail),gene_expression,24,8,30,104,0.2105,0.0714,0.1067
+pooled,B,exact,Gemma 4 31B IT (Sail),relevance_to_disease,24,2,1,8,0.6667,0.2,0.3077
+pooled,B,exact,Qwen3.6-35B-A3B (Sail),biological_processes,24,2,55,109,0.0351,0.018,0.0238
+pooled,B,exact,Qwen3.6-35B-A3B (Sail),molecular_functions,24,2,16,39,0.1111,0.0488,0.0678
+pooled,B,exact,Qwen3.6-35B-A3B (Sail),cellular_component,24,8,8,47,0.5,0.1455,0.2254
+pooled,B,exact,Qwen3.6-35B-A3B (Sail),gene_expression,24,5,30,107,0.1429,0.0446,0.068
+pooled,B,exact,Qwen3.6-35B-A3B (Sail),relevance_to_disease,24,4,2,6,0.6667,0.4,0.5
+pooled,B,fact_reviewed,Qwen3.5-2B,biological_processes,24,1,22,110,0.0435,0.009,0.0149
+pooled,B,fact_reviewed,Qwen3.5-2B,molecular_functions,24,1,12,40,0.0769,0.0244,0.037
+pooled,B,fact_reviewed,Qwen3.5-2B,cellular_component,24,1,7,54,0.125,0.0182,0.0317
+pooled,B,fact_reviewed,Qwen3.5-2B,gene_expression,24,6,24,106,0.2,0.0536,0.0845
+pooled,B,fact_reviewed,Qwen3.5-2B,relevance_to_disease,24,1,4,9,0.2,0.1,0.1333
+pooled,B,fact_reviewed,GPT-6.2-Sol (Codex),biological_processes,24,36,209,75,0.1469,0.3243,0.2022
+pooled,B,fact_reviewed,GPT-6.2-Sol (Codex),molecular_functions,24,4,8,37,0.3333,0.0976,0.1509
+pooled,B,fact_reviewed,GPT-6.2-Sol (Codex),cellular_component,24,16,89,39,0.1524,0.2909,0.2
+pooled,B,fact_reviewed,GPT-6.2-Sol (Codex),gene_expression,24,17,86,95,0.165,0.1518,0.1581
+pooled,B,fact_reviewed,GPT-6.2-Sol (Codex),relevance_to_disease,24,2,1,8,0.6667,0.2,0.3077
+pooled,B,fact_reviewed,GLM-5.3 Flash (Sail),biological_processes,24,13,38,98,0.2549,0.1171,0.1605
+pooled,B,fact_reviewed,GLM-5.3 Flash (Sail),molecular_functions,24,5,7,36,0.4167,0.122,0.1887
+pooled,B,fact_reviewed,GLM-5.3 Flash (Sail),cellular_component,24,5,7,50,0.4167,0.0909,0.1493
+pooled,B,fact_reviewed,GLM-5.3 Flash (Sail),gene_expression,24,10,15,102,0.4,0.0893,0.146
+pooled,B,fact_reviewed,GLM-5.3 Flash (Sail),relevance_to_disease,24,3,1,7,0.75,0.3,0.4286
+pooled,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),biological_processes,24,13,74,98,0.1494,0.1171,0.1313
+pooled,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),molecular_functions,24,3,9,38,0.25,0.0732,0.1132
+pooled,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),cellular_component,24,9,3,46,0.75,0.1636,0.2687
+pooled,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),gene_expression,24,15,30,97,0.3333,0.1339,0.1911
+pooled,B,fact_reviewed,DeepSeek V4.1 Flash (Sail),relevance_to_disease,24,1,0,9,1.0,0.1,0.1818
+pooled,B,fact_reviewed,GLM-5.3 (Sail),biological_processes,24,7,28,104,0.2,0.0631,0.0959
+pooled,B,fact_reviewed,GLM-5.3 (Sail),molecular_functions,24,2,2,39,0.5,0.0488,0.0889
+pooled,B,fact_reviewed,GLM-5.3 (Sail),cellular_component,24,5,2,50,0.7143,0.0909,0.1613
+pooled,B,fact_reviewed,GLM-5.3 (Sail),gene_expression,24,7,4,105,0.6364,0.0625,0.1138
+pooled,B,fact_reviewed,GLM-5.3 (Sail),relevance_to_disease,24,2,0,8,1.0,0.2,0.3333
+pooled,B,fact_reviewed,Kimi K3.1 Pro (Sail),biological_processes,24,1,10,110,0.0909,0.009,0.0164
+pooled,B,fact_reviewed,Kimi K3.1 Pro (Sail),molecular_functions,24,1,0,40,1.0,0.0244,0.0476
+pooled,B,fact_reviewed,Kimi K3.1 Pro (Sail),cellular_component,24,1,4,54,0.2,0.0182,0.0333
+pooled,B,fact_reviewed,Kimi K3.1 Pro (Sail),gene_expression,24,6,1,106,0.8571,0.0536,0.1008
+pooled,B,fact_reviewed,Kimi K3.1 Pro (Sail),relevance_to_disease,24,0,0,10,0.0,0.0,0.0
+pooled,B,fact_reviewed,Gemma 4 31B IT (Sail),biological_processes,24,6,74,105,0.075,0.0541,0.0628
+pooled,B,fact_reviewed,Gemma 4 31B IT (Sail),molecular_functions,24,1,8,40,0.1111,0.0244,0.04
+pooled,B,fact_reviewed,Gemma 4 31B IT (Sail),cellular_component,24,13,14,42,0.4815,0.2364,0.3171
+pooled,B,fact_reviewed,Gemma 4 31B IT (Sail),gene_expression,24,14,24,98,0.3684,0.125,0.1867
+pooled,B,fact_reviewed,Gemma 4 31B IT (Sail),relevance_to_disease,24,2,1,8,0.6667,0.2,0.3077
+pooled,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),biological_processes,24,4,53,107,0.0702,0.036,0.0476
+pooled,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),molecular_functions,24,4,14,37,0.2222,0.0976,0.1356
+pooled,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),cellular_component,24,8,8,47,0.5,0.1455,0.2254
+pooled,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),gene_expression,24,9,26,103,0.2571,0.0804,0.1224
+pooled,B,fact_reviewed,Qwen3.6-35B-A3B (Sail),relevance_to_disease,24,4,2,6,0.6667,0.4,0.5
+pooled,A1,exact,Qwen3.5-2B,biological_processes,24,0,24,111,0.0,0.0,0.0
+pooled,A1,exact,Qwen3.5-2B,molecular_functions,24,0,8,41,0.0,0.0,0.0
+pooled,A1,exact,Qwen3.5-2B,cellular_component,24,0,11,55,0.0,0.0,0.0
+pooled,A1,exact,Qwen3.5-2B,gene_expression,24,2,22,110,0.0833,0.0179,0.0294
+pooled,A1,exact,Qwen3.5-2B,relevance_to_disease,24,1,6,9,0.1429,0.1,0.1176
+pooled,A1,exact,GPT-6.2-Sol (Codex),biological_processes,24,18,85,93,0.1748,0.1622,0.1682
+pooled,A1,exact,GPT-6.2-Sol (Codex),molecular_functions,24,5,6,36,0.4545,0.122,0.1923
+pooled,A1,exact,GPT-6.2-Sol (Codex),cellular_component,24,15,27,40,0.3571,0.2727,0.3093
+pooled,A1,exact,GPT-6.2-Sol (Codex),gene_expression,24,15,37,97,0.2885,0.1339,0.1829
+pooled,A1,exact,GPT-6.2-Sol (Codex),relevance_to_disease,24,2,0,8,1.0,0.2,0.3333
+pooled,A1,exact,GLM-5.3 Flash (Sail),biological_processes,24,6,63,105,0.087,0.0541,0.0667
+pooled,A1,exact,GLM-5.3 Flash (Sail),molecular_functions,24,4,15,37,0.2105,0.0976,0.1333
+pooled,A1,exact,GLM-5.3 Flash (Sail),cellular_component,24,10,16,45,0.3846,0.1818,0.2469
+pooled,A1,exact,GLM-5.3 Flash (Sail),gene_expression,24,7,32,105,0.1795,0.0625,0.0927
+pooled,A1,exact,GLM-5.3 Flash (Sail),relevance_to_disease,24,5,1,5,0.8333,0.5,0.625
+pooled,A1,exact,DeepSeek V4.1 Flash (Sail),biological_processes,24,11,50,100,0.1803,0.0991,0.1279
+pooled,A1,exact,DeepSeek V4.1 Flash (Sail),molecular_functions,24,4,4,37,0.5,0.0976,0.1633
+pooled,A1,exact,DeepSeek V4.1 Flash (Sail),cellular_component,24,8,7,47,0.5333,0.1455,0.2286
+pooled,A1,exact,DeepSeek V4.1 Flash (Sail),gene_expression,24,9,40,103,0.1837,0.0804,0.1118
+pooled,A1,exact,DeepSeek V4.1 Flash (Sail),relevance_to_disease,24,1,0,9,1.0,0.1,0.1818
+pooled,A1,exact,GLM-5.3 (Sail),biological_processes,24,11,42,100,0.2075,0.0991,0.1341
+pooled,A1,exact,GLM-5.3 (Sail),molecular_functions,24,3,5,38,0.375,0.0732,0.1224
+pooled,A1,exact,GLM-5.3 (Sail),cellular_component,24,5,8,50,0.3846,0.0909,0.1471
+pooled,A1,exact,GLM-5.3 (Sail),gene_expression,24,7,10,105,0.4118,0.0625,0.1085
+pooled,A1,exact,GLM-5.3 (Sail),relevance_to_disease,24,5,2,5,0.7143,0.5,0.5882
+pooled,A1,exact,Kimi K3.1 Pro (Sail),biological_processes,24,6,29,105,0.1714,0.0541,0.0822
+pooled,A1,exact,Kimi K3.1 Pro (Sail),molecular_functions,24,2,3,39,0.4,0.0488,0.087
+pooled,A1,exact,Kimi K3.1 Pro (Sail),cellular_component,24,6,7,49,0.4615,0.1091,0.1765
+pooled,A1,exact,Kimi K3.1 Pro (Sail),gene_expression,24,6,7,106,0.4615,0.0536,0.096
+pooled,A1,exact,Kimi K3.1 Pro (Sail),relevance_to_disease,24,3,0,7,1.0,0.3,0.4615
+pooled,A1,exact,Gemma 4 31B IT (Sail),biological_processes,24,4,59,107,0.0635,0.036,0.046
+pooled,A1,exact,Gemma 4 31B IT (Sail),molecular_functions,24,1,11,40,0.0833,0.0244,0.0377
+pooled,A1,exact,Gemma 4 31B IT (Sail),cellular_component,24,9,16,46,0.36,0.1636,0.225
+pooled,A1,exact,Gemma 4 31B IT (Sail),gene_expression,24,11,28,101,0.2821,0.0982,0.1457
+pooled,A1,exact,Gemma 4 31B IT (Sail),relevance_to_disease,24,2,0,8,1.0,0.2,0.3333
+pooled,A1,exact,Qwen3.6-35B-A3B (Sail),biological_processes,24,5,86,106,0.0549,0.045,0.0495
+pooled,A1,exact,Qwen3.6-35B-A3B (Sail),molecular_functions,24,1,20,40,0.0476,0.0244,0.0323
+pooled,A1,exact,Qwen3.6-35B-A3B (Sail),cellular_component,24,7,12,48,0.3684,0.1273,0.1892
+pooled,A1,exact,Qwen3.6-35B-A3B (Sail),gene_expression,24,13,37,99,0.26,0.1161,0.1605
+pooled,A1,exact,Qwen3.6-35B-A3B (Sail),relevance_to_disease,24,5,2,5,0.7143,0.5,0.5882
+pooled,A1,fact_reviewed,Qwen3.5-2B,biological_processes,24,1,23,110,0.0417,0.009,0.0148
+pooled,A1,fact_reviewed,Qwen3.5-2B,molecular_functions,24,1,7,40,0.125,0.0244,0.0408
+pooled,A1,fact_reviewed,Qwen3.5-2B,cellular_component,24,0,11,55,0.0,0.0,0.0
+pooled,A1,fact_reviewed,Qwen3.5-2B,gene_expression,24,7,17,105,0.2917,0.0625,0.1029
+pooled,A1,fact_reviewed,Qwen3.5-2B,relevance_to_disease,24,1,6,9,0.1429,0.1,0.1176
+pooled,A1,fact_reviewed,GPT-6.2-Sol (Codex),biological_processes,24,21,82,90,0.2039,0.1892,0.1963
+pooled,A1,fact_reviewed,GPT-6.2-Sol (Codex),molecular_functions,24,5,6,36,0.4545,0.122,0.1923
+pooled,A1,fact_reviewed,GPT-6.2-Sol (Codex),cellular_component,24,15,27,40,0.3571,0.2727,0.3093
+pooled,A1,fact_reviewed,GPT-6.2-Sol (Codex),gene_expression,24,17,35,95,0.3269,0.1518,0.2073
+pooled,A1,fact_reviewed,GPT-6.2-Sol (Codex),relevance_to_disease,24,2,0,8,1.0,0.2,0.3333
+pooled,A1,fact_reviewed,GLM-5.3 Flash (Sail),biological_processes,24,10,59,101,0.1449,0.0901,0.1111
+pooled,A1,fact_reviewed,GLM-5.3 Flash (Sail),molecular_functions,24,6,13,35,0.3158,0.1463,0.2
+pooled,A1,fact_reviewed,GLM-5.3 Flash (Sail),cellular_component,24,11,15,44,0.4231,0.2,0.2716
+pooled,A1,fact_reviewed,GLM-5.3 Flash (Sail),gene_expression,24,12,27,100,0.3077,0.1071,0.1589
+pooled,A1,fact_reviewed,GLM-5.3 Flash (Sail),relevance_to_disease,24,5,1,5,0.8333,0.5,0.625
+pooled,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),biological_processes,24,12,49,99,0.1967,0.1081,0.1395
+pooled,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),molecular_functions,24,6,2,35,0.75,0.1463,0.2449
+pooled,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),cellular_component,24,8,7,47,0.5333,0.1455,0.2286
+pooled,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),gene_expression,24,15,34,97,0.3061,0.1339,0.1863
+pooled,A1,fact_reviewed,DeepSeek V4.1 Flash (Sail),relevance_to_disease,24,1,0,9,1.0,0.1,0.1818
+pooled,A1,fact_reviewed,GLM-5.3 (Sail),biological_processes,24,15,38,96,0.283,0.1351,0.1829
+pooled,A1,fact_reviewed,GLM-5.3 (Sail),molecular_functions,24,6,2,35,0.75,0.1463,0.2449
+pooled,A1,fact_reviewed,GLM-5.3 (Sail),cellular_component,24,5,8,50,0.3846,0.0909,0.1471
+pooled,A1,fact_reviewed,GLM-5.3 (Sail),gene_expression,24,8,9,104,0.4706,0.0714,0.124
+pooled,A1,fact_reviewed,GLM-5.3 (Sail),relevance_to_disease,24,5,2,5,0.7143,0.5,0.5882
+pooled,A1,fact_reviewed,Kimi K3.1 Pro (Sail),biological_processes,24,6,29,105,0.1714,0.0541,0.0822
+pooled,A1,fact_reviewed,Kimi K3.1 Pro (Sail),molecular_functions,24,2,3,39,0.4,0.0488,0.087
+pooled,A1,fact_reviewed,Kimi K3.1 Pro (Sail),cellular_component,24,6,7,49,0.4615,0.1091,0.1765
+pooled,A1,fact_reviewed,Kimi K3.1 Pro (Sail),gene_expression,24,8,5,104,0.6154,0.0714,0.128
+pooled,A1,fact_reviewed,Kimi K3.1 Pro (Sail),relevance_to_disease,24,3,0,7,1.0,0.3,0.4615
+pooled,A1,fact_reviewed,Gemma 4 31B IT (Sail),biological_processes,24,7,56,104,0.1111,0.0631,0.0805
+pooled,A1,fact_reviewed,Gemma 4 31B IT (Sail),molecular_functions,24,3,9,38,0.25,0.0732,0.1132
+pooled,A1,fact_reviewed,Gemma 4 31B IT (Sail),cellular_component,24,12,13,43,0.48,0.2182,0.3
+pooled,A1,fact_reviewed,Gemma 4 31B IT (Sail),gene_expression,24,16,23,96,0.4103,0.1429,0.2119
+pooled,A1,fact_reviewed,Gemma 4 31B IT (Sail),relevance_to_disease,24,2,0,8,1.0,0.2,0.3333
+pooled,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),biological_processes,24,8,83,103,0.0879,0.0721,0.0792
+pooled,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),molecular_functions,24,3,18,38,0.1429,0.0732,0.0968
+pooled,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),cellular_component,24,10,9,45,0.5263,0.1818,0.2703
+pooled,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),gene_expression,24,19,31,93,0.38,0.1696,0.2346
+pooled,A1,fact_reviewed,Qwen3.6-35B-A3B (Sail),relevance_to_disease,24,5,2,5,0.7143,0.5,0.5882
+pooled,A2,exact,Qwen3.5-2B,biological_processes,24,0,59,111,0.0,0.0,0.0
+pooled,A2,exact,Qwen3.5-2B,molecular_functions,24,0,17,41,0.0,0.0,0.0
+pooled,A2,exact,Qwen3.5-2B,cellular_component,24,1,14,54,0.0667,0.0182,0.0286
+pooled,A2,exact,Qwen3.5-2B,gene_expression,24,4,44,108,0.0833,0.0357,0.05
+pooled,A2,exact,Qwen3.5-2B,relevance_to_disease,24,1,14,9,0.0667,0.1,0.08
+pooled,A2,exact,GPT-6.2-Sol (Codex),biological_processes,24,24,98,87,0.1967,0.2162,0.206
+pooled,A2,exact,GPT-6.2-Sol (Codex),molecular_functions,24,5,7,36,0.4167,0.122,0.1887
+pooled,A2,exact,GPT-6.2-Sol (Codex),cellular_component,24,16,27,39,0.3721,0.2909,0.3265
+pooled,A2,exact,GPT-6.2-Sol (Codex),gene_expression,24,14,46,98,0.2333,0.125,0.1628
+pooled,A2,exact,GPT-6.2-Sol (Codex),relevance_to_disease,24,2,1,8,0.6667,0.2,0.3077
+pooled,A2,exact,GLM-5.3 Flash (Sail),biological_processes,24,10,62,101,0.1389,0.0901,0.1093
+pooled,A2,exact,GLM-5.3 Flash (Sail),molecular_functions,24,4,16,37,0.2,0.0976,0.1311
+pooled,A2,exact,GLM-5.3 Flash (Sail),cellular_component,24,11,12,44,0.4783,0.2,0.2821
+pooled,A2,exact,GLM-5.3 Flash (Sail),gene_expression,24,8,35,104,0.186,0.0714,0.1032
+pooled,A2,exact,GLM-5.3 Flash (Sail),relevance_to_disease,24,4,2,6,0.6667,0.4,0.5
+pooled,A2,exact,DeepSeek V4.1 Flash (Sail),biological_processes,24,12,62,99,0.1622,0.1081,0.1297
+pooled,A2,exact,DeepSeek V4.1 Flash (Sail),molecular_functions,24,4,7,37,0.3636,0.0976,0.1538
+pooled,A2,exact,DeepSeek V4.1 Flash (Sail),cellular_component,24,7,6,48,0.5385,0.1273,0.2059
+pooled,A2,exact,DeepSeek V4.1 Flash (Sail),gene_expression,24,7,36,105,0.1628,0.0625,0.0903
+pooled,A2,exact,DeepSeek V4.1 Flash (Sail),relevance_to_disease,24,1,0,9,1.0,0.1,0.1818
+pooled,A2,exact,GLM-5.3 (Sail),biological_processes,24,8,79,103,0.092,0.0721,0.0808
+pooled,A2,exact,GLM-5.3 (Sail),molecular_functions,24,3,14,38,0.1765,0.0732,0.1034
+pooled,A2,exact,GLM-5.3 (Sail),cellular_component,24,9,10,46,0.4737,0.1636,0.2432
+pooled,A2,exact,GLM-5.3 (Sail),gene_expression,24,9,26,103,0.2571,0.0804,0.1224
+pooled,A2,exact,GLM-5.3 (Sail),relevance_to_disease,24,4,1,6,0.8,0.4,0.5333
+pooled,A2,exact,Kimi K3.1 Pro (Sail),biological_processes,24,13,49,98,0.2097,0.1171,0.1503
+pooled,A2,exact,Kimi K3.1 Pro (Sail),molecular_functions,24,3,9,38,0.25,0.0732,0.1132
+pooled,A2,exact,Kimi K3.1 Pro (Sail),cellular_component,24,11,14,44,0.44,0.2,0.275
+pooled,A2,exact,Kimi K3.1 Pro (Sail),gene_expression,24,13,17,99,0.4333,0.1161,0.1831
+pooled,A2,exact,Kimi K3.1 Pro (Sail),relevance_to_disease,24,4,0,6,1.0,0.4,0.5714
+pooled,A2,exact,Gemma 4 31B IT (Sail),biological_processes,24,4,65,107,0.058,0.036,0.0444
+pooled,A2,exact,Gemma 4 31B IT (Sail),molecular_functions,24,2,11,39,0.1538,0.0488,0.0741
+pooled,A2,exact,Gemma 4 31B IT (Sail),cellular_component,24,10,16,45,0.3846,0.1818,0.2469
+pooled,A2,exact,Gemma 4 31B IT (Sail),gene_expression,24,9,35,103,0.2045,0.0804,0.1154
+pooled,A2,exact,Gemma 4 31B IT (Sail),relevance_to_disease,24,2,1,8,0.6667,0.2,0.3077
+pooled,A2,exact,Qwen3.6-35B-A3B (Sail),biological_processes,24,6,97,105,0.0583,0.0541,0.0561
+pooled,A2,exact,Qwen3.6-35B-A3B (Sail),molecular_functions,24,1,27,40,0.0357,0.0244,0.029
+pooled,A2,exact,Qwen3.6-35B-A3B (Sail),cellular_component,24,11,14,44,0.44,0.2,0.275
+pooled,A2,exact,Qwen3.6-35B-A3B (Sail),gene_expression,24,12,44,100,0.2143,0.1071,0.1429
+pooled,A2,exact,Qwen3.6-35B-A3B (Sail),relevance_to_disease,24,5,4,5,0.5556,0.5,0.5263
+pooled,A2,fact_reviewed,Qwen3.5-2B,biological_processes,24,3,56,108,0.0508,0.027,0.0353
+pooled,A2,fact_reviewed,Qwen3.5-2B,molecular_functions,24,1,16,40,0.0588,0.0244,0.0345
+pooled,A2,fact_reviewed,Qwen3.5-2B,cellular_component,24,2,13,53,0.1333,0.0364,0.0571
+pooled,A2,fact_reviewed,Qwen3.5-2B,gene_expression,24,8,40,104,0.1667,0.0714,0.1
+pooled,A2,fact_reviewed,Qwen3.5-2B,relevance_to_disease,24,3,12,7,0.2,0.3,0.24
+pooled,A2,fact_reviewed,GPT-6.2-Sol (Codex),biological_processes,24,27,95,84,0.2213,0.2432,0.2318
+pooled,A2,fact_reviewed,GPT-6.2-Sol (Codex),molecular_functions,24,5,7,36,0.4167,0.122,0.1887
+pooled,A2,fact_reviewed,GPT-6.2-Sol (Codex),cellular_component,24,16,27,39,0.3721,0.2909,0.3265
+pooled,A2,fact_reviewed,GPT-6.2-Sol (Codex),gene_expression,24,16,44,96,0.2667,0.1429,0.186
+pooled,A2,fact_reviewed,GPT-6.2-Sol (Codex),relevance_to_disease,24,2,1,8,0.6667,0.2,0.3077
+pooled,A2,fact_reviewed,GLM-5.3 Flash (Sail),biological_processes,24,13,59,98,0.1806,0.1171,0.1421
+pooled,A2,fact_reviewed,GLM-5.3 Flash (Sail),molecular_functions,24,6,14,35,0.3,0.1463,0.1967
+pooled,A2,fact_reviewed,GLM-5.3 Flash (Sail),cellular_component,24,11,12,44,0.4783,0.2,0.2821
+pooled,A2,fact_reviewed,GLM-5.3 Flash (Sail),gene_expression,24,13,30,99,0.3023,0.1161,0.1677
+pooled,A2,fact_reviewed,GLM-5.3 Flash (Sail),relevance_to_disease,24,4,2,6,0.6667,0.4,0.5
+pooled,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),biological_processes,24,13,61,98,0.1757,0.1171,0.1405
+pooled,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),molecular_functions,24,5,6,36,0.4545,0.122,0.1923
+pooled,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),cellular_component,24,8,5,47,0.6154,0.1455,0.2353
+pooled,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),gene_expression,24,13,30,99,0.3023,0.1161,0.1677
+pooled,A2,fact_reviewed,DeepSeek V4.1 Flash (Sail),relevance_to_disease,24,1,0,9,1.0,0.1,0.1818
+pooled,A2,fact_reviewed,GLM-5.3 (Sail),biological_processes,24,13,74,98,0.1494,0.1171,0.1313
+pooled,A2,fact_reviewed,GLM-5.3 (Sail),molecular_functions,24,6,11,35,0.3529,0.1463,0.2069
+pooled,A2,fact_reviewed,GLM-5.3 (Sail),cellular_component,24,9,10,46,0.4737,0.1636,0.2432
+pooled,A2,fact_reviewed,GLM-5.3 (Sail),gene_expression,24,15,20,97,0.4286,0.1339,0.2041
+pooled,A2,fact_reviewed,GLM-5.3 (Sail),relevance_to_disease,24,4,1,6,0.8,0.4,0.5333
+pooled,A2,fact_reviewed,Kimi K3.1 Pro (Sail),biological_processes,24,14,48,97,0.2258,0.1261,0.1618
+pooled,A2,fact_reviewed,Kimi K3.1 Pro (Sail),molecular_functions,24,5,7,36,0.4167,0.122,0.1887
+pooled,A2,fact_reviewed,Kimi K3.1 Pro (Sail),cellular_component,24,11,14,44,0.44,0.2,0.275
+pooled,A2,fact_reviewed,Kimi K3.1 Pro (Sail),gene_expression,24,16,14,96,0.5333,0.1429,0.2254
+pooled,A2,fact_reviewed,Kimi K3.1 Pro (Sail),relevance_to_disease,24,4,0,6,1.0,0.4,0.5714
+pooled,A2,fact_reviewed,Gemma 4 31B IT (Sail),biological_processes,24,7,62,104,0.1014,0.0631,0.0778
+pooled,A2,fact_reviewed,Gemma 4 31B IT (Sail),molecular_functions,24,4,9,37,0.3077,0.0976,0.1481
+pooled,A2,fact_reviewed,Gemma 4 31B IT (Sail),cellular_component,24,12,14,43,0.4615,0.2182,0.2963
+pooled,A2,fact_reviewed,Gemma 4 31B IT (Sail),gene_expression,24,16,28,96,0.3636,0.1429,0.2051
+pooled,A2,fact_reviewed,Gemma 4 31B IT (Sail),relevance_to_disease,24,2,1,8,0.6667,0.2,0.3077
+pooled,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),biological_processes,24,9,94,102,0.0874,0.0811,0.0841
+pooled,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),molecular_functions,24,4,24,37,0.1429,0.0976,0.1159
+pooled,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),cellular_component,24,11,14,44,0.44,0.2,0.275
+pooled,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),gene_expression,24,19,37,93,0.3393,0.1696,0.2262
+pooled,A2,fact_reviewed,Qwen3.6-35B-A3B (Sail),relevance_to_disease,24,5,4,5,0.5556,0.5,0.5263

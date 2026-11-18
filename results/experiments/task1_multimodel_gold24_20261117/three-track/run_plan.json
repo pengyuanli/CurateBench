@@ -1,0 +1,189 @@
+{
+  "dataset": "outputs/benchmark_inputs/task1_multimodel_gold24_20261117/gold24.jsonl",
+  "models": {
+    "qwen": {
+      "label": "Qwen3.5-2B",
+      "id": "Qwen/Qwen3.5-2B",
+      "completion_cap": 2048
+    },
+    "codex": {
+      "label": "GPT-6.2-Sol (Codex)",
+      "id": "gpt-6.2-sol",
+      "completion_cap": null
+    },
+    "glmflash": {
+      "label": "GLM-5.3 Flash (Sail)",
+      "id": "zai-org/GLM-5.3-Flash",
+      "completion_cap": 2048
+    },
+    "deepseek": {
+      "label": "DeepSeek V4.1 Flash (Sail)",
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "completion_cap": 2048
+    },
+    "glm": {
+      "label": "GLM-5.3 (Sail)",
+      "id": "zai-org/GLM-5.3",
+      "completion_cap": 2048
+    },
+    "kimi": {
+      "label": "Kimi K3.1 Pro (Sail)",
+      "id": "moonshotai/Kimi-K3.1-Pro",
+      "completion_cap": 2048
+    },
+    "gemma": {
+      "label": "Gemma 4 31B IT (Sail)",
+      "id": "google/gemma-4-31B-it",
+      "completion_cap": 2048
+    },
+    "qwen36": {
+      "label": "Qwen3.6-35B-A3B (Sail)",
+      "id": "Qwen/Qwen3.6-35B-A3B",
+      "completion_cap": 2048
+    }
+  },
+  "cohorts": {
+    "anchor8": {
+      "selection": "data/selection/task1_gold8_budgeted_20261016.json",
+      "review_directory": "outputs/evaluation/task1_gold24_three_track_review/anchor8",
+      "evaluations": {
+        "B": {
+          "qwen": "results/experiments/task1_gold8_budgeted_20261016/bundle/evaluation/B",
+          "codex": "outputs/evaluation/20261117_codex_gold8_v12_b",
+          "glmflash": "outputs/evaluation/sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b",
+          "deepseek": "outputs/evaluation/sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b",
+          "glm": "outputs/evaluation/sail_zai-org_GLM-5.3_gold8_multimodel_b",
+          "kimi": "outputs/evaluation/20261117_gold24_completion_kimi_fixed_b_anchor8",
+          "gemma": "outputs/evaluation/20261117_gold24_completion_gemma_b_anchor8",
+          "qwen36": "outputs/evaluation/20261117_gold24_completion_qwen36_b_anchor8"
+        },
+        "A1": {
+          "qwen": "results/experiments/task1_gold8_budgeted_20261016/bundle/evaluation/A1",
+          "codex": "outputs/evaluation/20261117_codex_gold8_v12_a1",
+          "glmflash": "outputs/evaluation/sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1",
+          "deepseek": "outputs/evaluation/sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1",
+          "glm": "outputs/evaluation/sail_zai-org_GLM-5.3_gold8_multimodel_a1",
+          "kimi": "outputs/evaluation/20261117_gold24_completion_kimi_fixed_a1_anchor8",
+          "gemma": "outputs/evaluation/20261117_gold24_completion_gemma_a1_anchor8",
+          "qwen36": "outputs/evaluation/20261117_gold24_completion_qwen36_a1_anchor8"
+        },
+        "A2": {
+          "qwen": "results/experiments/task1_gold8_budgeted_20261016/bundle/evaluation/A2",
+          "codex": "outputs/evaluation/20261117_codex_gold8_v12_a2",
+          "glmflash": "outputs/evaluation/sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2",
+          "deepseek": "outputs/evaluation/sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2",
+          "glm": "outputs/evaluation/sail_zai-org_GLM-5.3_gold8_multimodel_a2",
+          "kimi": "outputs/evaluation/20261117_gold24_completion_kimi_fixed_a2_anchor8",
+          "gemma": "outputs/evaluation/20261117_gold24_completion_gemma_a2_anchor8",
+          "qwen36": "outputs/evaluation/20261117_gold24_completion_qwen36_a2_anchor8"
+        }
+      },
+      "review_locations": {
+        "B": {
+          "qwen": "outputs/evaluation/task1_gold24_three_track_review/anchor8/local_b",
+          "codex": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_b",
+          "glmflash": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_b",
+          "deepseek": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_b",
+          "glm": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_b",
+          "kimi": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_b",
+          "gemma": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_b",
+          "qwen36": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_b"
+        },
+        "A1": {
+          "qwen": "outputs/evaluation/task1_multimodel_gold24_review_anchor8",
+          "codex": "outputs/evaluation/task1_multimodel_gold24_review_anchor8",
+          "glmflash": "outputs/evaluation/task1_multimodel_gold24_review_anchor8",
+          "deepseek": "outputs/evaluation/task1_multimodel_gold24_review_anchor8",
+          "glm": "outputs/evaluation/task1_multimodel_gold24_review_anchor8",
+          "kimi": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_a1",
+          "gemma": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_a1",
+          "qwen36": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_a1"
+        },
+        "A2": {
+          "qwen": "outputs/evaluation/task1_gold24_three_track_review/anchor8/local_a2",
+          "codex": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_a2",
+          "glmflash": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_a2",
+          "deepseek": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_a2",
+          "glm": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_a2",
+          "kimi": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_a2",
+          "gemma": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_a2",
+          "qwen36": "outputs/evaluation/task1_gold24_three_track_review/anchor8/core_a2"
+        }
+      }
+    },
+    "extension16": {
+      "selection": "results/experiments/task1_multimodel_gold24_20261117/extension_selection.json",
+      "review_directory": "outputs/evaluation/task1_gold24_three_track_review/extension16",
+      "evaluations": {
+        "B": {
+          "qwen": "outputs/evaluation/20261117_gold24_completion_qwen_b_extension16",
+          "codex": "outputs/evaluation/20261117_gold24_completion_codex_b_extension16",
+          "glmflash": "outputs/evaluation/20261117_gold24_completion_glmflash_b_extension16",
+          "deepseek": "outputs/evaluation/20261117_gold24_completion_deepseek_b_extension16",
+          "glm": "outputs/evaluation/20261117_gold24_completion_glm_b_extension16",
+          "kimi": "outputs/evaluation/20261117_gold24_completion_kimi_fixed_b_extension16",
+          "gemma": "outputs/evaluation/20261117_gold24_completion_gemma_b_extension16",
+          "qwen36": "outputs/evaluation/20261117_gold24_completion_qwen36_b_extension16"
+        },
+        "A1": {
+          "qwen": "outputs/evaluation/qwen_extension16_multimodel_a1",
+          "codex": "outputs/evaluation/codex_extension16_multimodel_a1",
+          "glmflash": "outputs/evaluation/sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1",
+          "deepseek": "outputs/evaluation/sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1",
+          "glm": "outputs/evaluation/sail_zai-org_GLM-5.3_extension16_multimodel_a1",
+          "kimi": "outputs/evaluation/20261117_gold24_completion_kimi_fixed_a1_extension16",
+          "gemma": "outputs/evaluation/20261117_gold24_completion_gemma_a1_extension16",
+          "qwen36": "outputs/evaluation/20261117_gold24_completion_qwen36_a1_extension16"
+        },
+        "A2": {
+          "qwen": "outputs/evaluation/20261117_gold24_completion_qwen_a2_extension16",
+          "codex": "outputs/evaluation/20261117_gold24_completion_codex_a2_extension16",
+          "glmflash": "outputs/evaluation/20261117_gold24_completion_glmflash_a2_extension16",
+          "deepseek": "outputs/evaluation/20261117_gold24_completion_deepseek_a2_extension16",
+          "glm": "outputs/evaluation/20261117_gold24_completion_glm_a2_extension16",
+          "kimi": "outputs/evaluation/20261117_gold24_completion_kimi_fixed_a2_extension16",
+          "gemma": "outputs/evaluation/20261117_gold24_completion_gemma_a2_extension16",
+          "qwen36": "outputs/evaluation/20261117_gold24_completion_qwen36_a2_extension16"
+        }
+      },
+      "review_locations": {
+        "B": {
+          "qwen": "outputs/evaluation/task1_gold24_three_track_review/extension16/local_b",
+          "codex": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_b",
+          "glmflash": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_b",
+          "deepseek": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_b",
+          "glm": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_b",
+          "kimi": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_b",
+          "gemma": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_b",
+          "qwen36": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_b"
+        },
+        "A1": {
+          "qwen": "outputs/evaluation/task1_multimodel_gold24_review_extension16",
+          "codex": "outputs/evaluation/task1_multimodel_gold24_review_extension16",
+          "glmflash": "outputs/evaluation/task1_multimodel_gold24_review_extension16",
+          "deepseek": "outputs/evaluation/task1_multimodel_gold24_review_extension16",
+          "glm": "outputs/evaluation/task1_multimodel_gold24_review_extension16",
+          "kimi": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_a1",
+          "gemma": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_a1",
+          "qwen36": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_a1"
+        },
+        "A2": {
+          "qwen": "outputs/evaluation/task1_gold24_three_track_review/extension16/local_a2",
+          "codex": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_a2",
+          "glmflash": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_a2",
+          "deepseek": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_a2",
+          "glm": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_a2",
+          "kimi": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_a2",
+          "gemma": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_a2",
+          "qwen36": "outputs/evaluation/task1_gold24_three_track_review/extension16/core_a2"
+        }
+      }
+    }
+  },
+  "pooled_tracks": [
+    "B",
+    "A1",
+    "A2"
+  ],
+  "score_gene_discovery": true
+}

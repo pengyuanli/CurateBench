@@ -1,0 +1,16 @@
+cohort,model,reviewed_evidence_sentences,direct_experimental,judge_flagged_hallucination,mean_faithfulness_1_to_10
+anchor8,Qwen3.5-2B,13,11,0,7.3077
+anchor8,GPT-6.2-Sol (Codex),68,62,0,9.7941
+anchor8,GLM-5.3 Flash (Sail),70,45,0,8.8571
+anchor8,DeepSeek V4.1 Flash (Sail),45,34,0,9.4444
+anchor8,GLM-5.3 (Sail),40,30,0,8.8
+extension16,Qwen3.5-2B,86,50,0,6.6744
+extension16,GPT-6.2-Sol (Codex),175,151,0,9.4114
+extension16,GLM-5.3 Flash (Sail),122,88,0,8.5246
+extension16,DeepSeek V4.1 Flash (Sail),113,101,0,9.3097
+extension16,GLM-5.3 (Sail),74,62,0,8.8514
+pooled,Qwen3.5-2B,99,61,0,6.7576
+pooled,GPT-6.2-Sol (Codex),243,213,0,9.5185
+pooled,GLM-5.3 Flash (Sail),192,133,0,8.6458
+pooled,DeepSeek V4.1 Flash (Sail),158,135,0,9.3481
+pooled,GLM-5.3 (Sail),114,92,0,8.8333

@@ -1,0 +1,143 @@
+{
+  "seed": "curatebench-task1-multimodel-gold24-v1",
+  "eligibility": "Gold; title/abstract gene labels; 1–3 targets; four full-text length strata",
+  "sampling": "4 lowest SHA256(seed:PMID) per stratum; no annotations or model outputs used for selection",
+  "anchors": [
+    "18316409",
+    "22822152",
+    "21906946",
+    "9606208",
+    "19323996",
+    "19809494",
+    "21253570",
+    "24625979"
+  ],
+  "extension": [
+    "12847081",
+    "22810588",
+    "22859820",
+    "20929849",
+    "10402470",
+    "20829795",
+    "26675724",
+    "22342749",
+    "24040423",
+    "34824371",
+    "21238927",
+    "32934238",
+    "19593383",
+    "23649807",
+    "27541139",
+    "22908315"
+  ],
+  "strata": [
+    {
+      "minimum_characters": 9000,
+      "maximum_characters_exclusive": 25000,
+      "eligible": 14,
+      "selected": [
+        {
+          "pmid": "12847081",
+          "paper_characters": 24978,
+          "target_gene_count": 3
+        },
+        {
+          "pmid": "22810588",
+          "paper_characters": 19604,
+          "target_gene_count": 1
+        },
+        {
+          "pmid": "22859820",
+          "paper_characters": 15021,
+          "target_gene_count": 3
+        },
+        {
+          "pmid": "20929849",
+          "paper_characters": 13045,
+          "target_gene_count": 2
+        }
+      ]
+    },
+    {
+      "minimum_characters": 25000,
+      "maximum_characters_exclusive": 38000,
+      "eligible": 40,
+      "selected": [
+        {
+          "pmid": "10402470",
+          "paper_characters": 36460,
+          "target_gene_count": 1
+        },
+        {
+          "pmid": "20829795",
+          "paper_characters": 34811,
+          "target_gene_count": 2
+        },
+        {
+          "pmid": "26675724",
+          "paper_characters": 28637,
+          "target_gene_count": 3
+        },
+        {
+          "pmid": "22342749",
+          "paper_characters": 37438,
+          "target_gene_count": 3
+        }
+      ]
+    },
+    {
+      "minimum_characters": 38000,
+      "maximum_characters_exclusive": 50000,
+      "eligible": 113,
+      "selected": [
+        {
+          "pmid": "24040423",
+          "paper_characters": 43182,
+          "target_gene_count": 1
+        },
+        {
+          "pmid": "34824371",
+          "paper_characters": 46786,
+          "target_gene_count": 1
+        },
+        {
+          "pmid": "21238927",
+          "paper_characters": 47533,
+          "target_gene_count": 2
+        },
+        {
+          "pmid": "32934238",
+          "paper_characters": 48446,
+          "target_gene_count": 2
+        }
+      ]
+    },
+    {
+      "minimum_characters": 50000,
+      "maximum_characters_exclusive": 64000,
+      "eligible": 91,
+      "selected": [
+        {
+          "pmid": "19593383",
+          "paper_characters": 52420,
+          "target_gene_count": 2
+        },
+        {
+          "pmid": "23649807",
+          "paper_characters": 58831,
+          "target_gene_count": 2
+        },
+        {
+          "pmid": "27541139",
+          "paper_characters": 52805,
+          "target_gene_count": 1
+        },
+        {
+          "pmid": "22908315",
+          "paper_characters": 61401,
+          "target_gene_count": 1
+        }
+      ]
+    }
+  ]
+}

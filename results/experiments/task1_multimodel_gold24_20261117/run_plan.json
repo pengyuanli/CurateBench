@@ -1,0 +1,75 @@
+{
+  "dataset": "outputs/benchmark_inputs/task1_multimodel_gold24_20261117/gold24.jsonl",
+  "models": {
+    "qwen": {
+      "label": "Qwen3.5-2B",
+      "id": "Qwen/Qwen3.5-2B",
+      "completion_cap": 2048
+    },
+    "codex": {
+      "label": "GPT-6.2-Sol (Codex)",
+      "id": "gpt-6.2-sol",
+      "completion_cap": null
+    },
+    "glmflash": {
+      "label": "GLM-5.3 Flash (Sail)",
+      "id": "zai-org/GLM-5.3-Flash",
+      "completion_cap": 2048
+    },
+    "deepseek": {
+      "label": "DeepSeek V4.1 Flash (Sail)",
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "completion_cap": 2048
+    },
+    "glm": {
+      "label": "GLM-5.3 (Sail)",
+      "id": "zai-org/GLM-5.3",
+      "completion_cap": 2048
+    }
+  },
+  "cohorts": {
+    "anchor8": {
+      "selection": "data/selection/task1_gold8_budgeted_20261016.json",
+      "review_directory": "outputs/evaluation/task1_multimodel_gold24_review_anchor8",
+      "evaluations": {
+        "A1": {
+          "qwen": "results/experiments/task1_gold8_budgeted_20261016/bundle/evaluation/A1",
+          "codex": "outputs/evaluation/20261117_codex_gold8_v12_a1",
+          "glmflash": "outputs/evaluation/sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a1",
+          "deepseek": "outputs/evaluation/sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a1",
+          "glm": "outputs/evaluation/sail_zai-org_GLM-5.3_gold8_multimodel_a1"
+        },
+        "A2": {
+          "qwen": "results/experiments/task1_gold8_budgeted_20261016/bundle/evaluation/A2",
+          "codex": "outputs/evaluation/20261117_codex_gold8_v12_a2",
+          "glmflash": "outputs/evaluation/sail_zai-org_GLM-5.3-Flash_gold8_multimodel_a2",
+          "deepseek": "outputs/evaluation/sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_a2",
+          "glm": "outputs/evaluation/sail_zai-org_GLM-5.3_gold8_multimodel_a2"
+        },
+        "B": {
+          "qwen": "results/experiments/task1_gold8_budgeted_20261016/bundle/evaluation/B",
+          "codex": "outputs/evaluation/20261117_codex_gold8_v12_b",
+          "glmflash": "outputs/evaluation/sail_zai-org_GLM-5.3-Flash_gold8_multimodel_b",
+          "deepseek": "outputs/evaluation/sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_gold8_multimodel_b",
+          "glm": "outputs/evaluation/sail_zai-org_GLM-5.3_gold8_multimodel_b"
+        }
+      }
+    },
+    "extension16": {
+      "selection": "results/experiments/task1_multimodel_gold24_20261117/extension_selection.json",
+      "review_directory": "outputs/evaluation/task1_multimodel_gold24_review_extension16",
+      "evaluations": {
+        "A1": {
+          "qwen": "outputs/evaluation/qwen_extension16_multimodel_a1",
+          "codex": "outputs/evaluation/codex_extension16_multimodel_a1",
+          "glmflash": "outputs/evaluation/sail_zai-org_GLM-5.3-Flash_extension16_multimodel_a1",
+          "deepseek": "outputs/evaluation/sail_deepseek-ai_DeepSeek-V4.1-Flash-1017_extension16_multimodel_a1",
+          "glm": "outputs/evaluation/sail_zai-org_GLM-5.3_extension16_multimodel_a1"
+        }
+      }
+    }
+  },
+  "pooled_tracks": [
+    "A1"
+  ]
+}

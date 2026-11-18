@@ -51,6 +51,10 @@ for the audited outputs and exact numbers.
 
 ## Current experiment status
 
+The [24-paper Gold report](../results/experiments/task1_multimodel_gold24_20261117/three-track/README.md)
+shows B gene discovery and fact scores together with the matched A1/A2
+comparisons. Each model and track has an explicit coverage record.
+
 The main planned comparison is B versus A1: no gene hints versus the supplied
 target list. Both conditions use the shared task contract, source papers, model,
 decoding settings, and evaluation policy; their scope instruction records

@@ -158,7 +158,16 @@ evaluation notebooks are under [`notebooks/legacy/`](notebooks/legacy/);
 [`local_model_benchmark.py`](local_model_benchmark.py) supports that earlier
 Ollama workflow. New experiments use the numbered notebooks and tracked runners.
 
-### Budgeted eight-paper A1/A2/B pilot
+### Task 1 Gold comparisons
+
+The [24-paper three-track comparison](results/experiments/task1_multimodel_gold24_20261117/three-track/README.md)
+reports blind gene discovery and fact extraction alongside A1 and A2. The
+[initial five-model pilot](results/experiments/task1_multimodel_gold24_20261117/README.md)
+also includes A1 citation review.
+
+The [Codex–Qwen comparison](results/experiments/task1_codex_vs_qwen_20261117/README.md)
+replays the same 33 Task 1 prompts with GPT-6.2-Sol through Codex. It reports
+paired scores and documents the generation settings of each backend.
 
 The [eight-paper report](results/experiments/task1_gold8_budgeted_20261016/README.md)
 documents 33 Qwen3.5-2B calls on a frozen, purposively selected Gold subset:

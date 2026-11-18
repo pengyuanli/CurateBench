@@ -156,3 +156,39 @@ mode, and comparison design fixed; change `--model`, compatible
 `--model-kind`, `--revision`, and `--device`. Record decoding changes as
 new experiments. Use new run IDs, inspect a dry-run prompt, and test one real
 paper before all eight.
+
+## Run the same sample on Sail Research
+
+Copy `.env.example` to `.env` if needed, then fill in `SAIL_API_KEY` in `.env`.
+The runner reads it automatically. A `SAIL_API_KEY` already exported in the
+shell takes precedence. `.env` is excluded by Git.
+
+In [notebook 02](../notebooks/02_run_inference.ipynb), set `BACKEND = "sail"`
+and `RUN_INFERENCE = True` to run the default one-paper A1 test. The runner
+prints an evaluation directory you can open in notebook 03. To run all eight
+papers with notebooks, set `PAPER_IDS = []` and `LIMIT = 0`, then run each track.
+Alternatively, run the same entry point from the repository root:
+
+```bash
+source .venv/bin/activate
+python -m curatebench.sail_inference --list-models
+python -m curatebench.sail_inference --tracks A1 --paper-id 22822152 --execute
+python -m curatebench.sail_inference --execute
+```
+
+The first extraction command makes one request. The second makes 33 requests
+on the full eight-paper sample and uses a separate run ID. The default model
+is `zai-org/GLM-5.3-Flash`. To run another model, add `--model` with its Sail
+model ID. Repeat an identical command to resume an interrupted run.
+
+Sail receives the archived system and user text in separate roles, with
+temperature 0.2, top-p 0.8, and a maximum of 2,048 completion tokens. The CLI
+requests `reasoning_effort=minimal` by default, the lowest setting Sail
+accepts for GLM-5.3 Flash. For a model that rejects that option, use
+`--reasoning-effort default` with a new `--label` and record the change.
+`top_k` and `seed` remain unset for Sail. See the
+[API support matrix](https://docs.sailresearch.com/support#chat-completions-api).
+
+The command prints exact scores and writes the same review queue as a local
+run. Its output path is printed after each track. A command without
+`--execute` previews the request count and requires no key.

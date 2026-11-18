@@ -23,6 +23,9 @@ a 468-paper benchmark result.
 
 | Experiment | Report | Compact metrics |
 |---|---|---|
+| 2026-11-17 Task 1 Gold three-track comparison | [Report and reproduction](experiments/task1_multimodel_gold24_20261117/three-track/README.md) | [Fact scores](experiments/task1_multimodel_gold24_20261117/three-track/scores.csv) · [Gene discovery](experiments/task1_multimodel_gold24_20261117/three-track/gene_discovery.csv) |
+| 2026-11-17 five-model Task 1 Gold pilot | [Initial report](experiments/task1_multimodel_gold24_20261117/README.md) | [Scores](experiments/task1_multimodel_gold24_20261117/scores.csv) · [Per-paper scores](experiments/task1_multimodel_gold24_20261117/per_paper.csv) |
+| 2026-11-17 Codex and Qwen on the same eight Gold papers | [Task 1 comparison](experiments/task1_codex_vs_qwen_20261117/README.md) | [Scores](experiments/task1_codex_vs_qwen_20261117/scores.csv) · [Per-paper scores](experiments/task1_codex_vs_qwen_20261117/per_paper.csv) |
 | 2026-10-16 eight-paper Gold A1/A2/B Task 1 pilot with Codex-assisted semantic review | [Report and reproducibility guide](experiments/task1_gold8_budgeted_20261016/README.md) | [Exact](experiments/task1_gold8_budgeted_20261016/bundle/comparison/exact/report.md) · [Reviewed](experiments/task1_gold8_budgeted_20261016/bundle/comparison/report.md) |
 | 2026-10-16 two-paper A1/A2/B Task 1 pilot with Codex-assisted semantic review | [Report and reproducibility guide](experiments/task1_two_paper_pilot_20261016/README.md) | [Exact](experiments/task1_two_paper_pilot_20261016/bundle/comparison/exact/report.md) · [Reviewed](experiments/task1_two_paper_pilot_20261016/bundle/comparison/report.md) |
 | 2026-09-30 Qwen3.5-2B targeted pilot, 67 attempted papers | [Inference and failure analysis](experiments/2026-09-30_qwen35-2b_pilot.md) | See evaluation below |

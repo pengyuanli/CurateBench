@@ -146,8 +146,8 @@ def _gene_discovery(states, pmids, curated_genes):
     """Return micro counts and per-paper sets on the common attempted papers."""
     per_paper = {pmid: {} for pmid in pmids}
     summaries = {}
-    for label in TRACKS:
-        runs = _rows_by_pmid(states[label]["run_rows"])
+    for label, state in states.items():
+        runs = _rows_by_pmid(state["run_rows"])
         scored = []
         unavailable = 0
         for pmid in pmids:

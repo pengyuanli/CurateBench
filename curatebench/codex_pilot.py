@@ -1,0 +1,297 @@
+"""Replay frozen Task 1 samples with the shared tracked inference format."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable
+
+from curatebench_evaluation import evaluate_tracked_run, load_prepared_papers
+
+from .experiment import (
+    atomic_json,
+    atomic_text,
+    git_snapshot,
+    sha256_file,
+    sha256_text,
+    utc_now,
+    validate_task1_response,
+)
+from .export_subset import _selection_pmids
+from .hf_inference import model_slug, normalize_response, parse_json_response, prompt_transcript
+from .per_gene_inference import MERGE_POLICY, _call_dir, merge_paper_calls
+from .prompts import (
+    build_task1_prompt,
+    build_task1_single_gene_prompt,
+    prompt_contract_sha256,
+)
+
+
+BASELINE = Path("results/experiments/task1_gold8_budgeted_20261016/bundle/inference")
+DATASET = Path("data/samples/task1_gold8_budgeted_20261016.jsonl")
+TRACKS = ("B", "A1", "A2")
+VERSION = "task1-contract-v1.2"
+EFFORT = "low"
+
+
+@dataclass(frozen=True)
+class ReplayBackend:
+    name: str
+    output_slug: str
+    extract: Callable[[str, str], tuple[str, dict]]
+    generation: dict
+    transport: str
+    provenance: dict
+
+
+def _codex_extract(prompt: str, model: str) -> tuple[str, dict]:
+    started_at = utc_now()
+    start = time.monotonic()
+    with tempfile.TemporaryDirectory(prefix="curatebench-extractor-") as directory:
+        command = [
+            "codex", "-a", "never", "exec", "--ephemeral", "--skip-git-repo-check",
+            "--ignore-user-config", "--ignore-rules", "--sandbox", "read-only",
+            "--model", model, "-c", f'model_reasoning_effort="{EFFORT}"',
+            "-c", 'web_search="disabled"', "--json", "-",
+        ]
+        for feature in ("shell_tool", "unified_exec", "apps", "plugins", "memories", "multi_agent"):
+            command.extend(["--disable", feature])
+        result = subprocess.run(
+            command, cwd=directory, input=prompt, capture_output=True,
+            text=True, encoding="utf-8", timeout=360,
+        )
+    events = [json.loads(line) for line in result.stdout.splitlines() if line.startswith("{")]
+    if result.returncode:
+        errors = [
+            event.get("message") or event.get("error") for event in events
+            if event["type"] in {"error", "turn.failed"}
+        ]
+        raise RuntimeError(f"Codex CLI exit {result.returncode}: {errors or result.stderr[-700:]}")
+    items = [event["item"] for event in events if event["type"] == "item.completed"]
+    item_types = [item["type"] for item in items]
+    unexpected = set(item_types) - {"reasoning", "agent_message"}
+    if unexpected:
+        raise RuntimeError(f"Extractor attempted to use tools: {sorted(unexpected)}")
+    responses = [item["text"] for item in items if item["type"] == "agent_message"]
+    if len(responses) != 1:
+        raise RuntimeError(f"Expected one final model response, got {len(responses)}")
+    usage = next(event["usage"] for event in events if event["type"] == "turn.completed")
+    thread = next(event["thread_id"] for event in events if event["type"] == "thread.started")
+    return responses[0], {
+        "codex_thread_id": thread, "completed_item_types": item_types,
+        "started_at": started_at, "completed_at": utc_now(),
+        "elapsed_seconds": round(time.monotonic() - start, 3),
+        "hit_output_token_limit": None, "prompt_truncated": None,
+        **usage,
+    }
+
+
+def _run_call(
+    extract, run_dir, run_id, model, test, record, prompt, source,
+    prompt_path, raw_path, parsed_path, metadata_path,
+):
+    prompt_hash = sha256_text(prompt)
+    if metadata_path.is_file():
+        saved = json.loads(metadata_path.read_text(encoding="utf-8"))
+        if (saved["prompt_sha256"] != prompt_hash or saved["model"] != model
+                or not all(path.is_file() for path in (raw_path, parsed_path, prompt_path))):
+            raise ValueError(f"Existing artifacts do not match the run: {metadata_path}")
+        return saved
+    atomic_text(prompt_path, prompt)
+    raw, generation = extract(prompt, model)
+    payload = parse_json_response(raw)
+    normalized = normalize_response(payload)
+    validation = validate_task1_response(payload, record, test=test, raw_text=raw)
+    metadata = {
+        "run_id": run_id, "model": model, "test": test, "pmid": str(record["pmid"]),
+        "status": "valid" if validation["valid"] else "invalid", "validation": validation,
+        "parse_error": isinstance(payload, dict) and payload.get("_parse_error", False),
+        "prompt_version": VERSION, "prompt_contract_sha256": prompt_contract_sha256(VERSION),
+        "prompt_sha256": prompt_hash, "baseline_prompt_file": source.as_posix() if source else None,
+        "prompt_file": prompt_path.relative_to(run_dir).as_posix(),
+        "raw_file": raw_path.relative_to(run_dir).as_posix(),
+        "parsed_file": parsed_path.relative_to(run_dir).as_posix(),
+        **generation,
+    }
+    atomic_text(raw_path, raw)
+    atomic_json(parsed_path, {model: normalized})
+    atomic_json(metadata_path, metadata)
+    return metadata
+
+
+def _codex_backend() -> ReplayBackend:
+    return ReplayBackend(
+        name="Codex CLI",
+        output_slug="CodexCLI",
+        extract=_codex_extract,
+        generation={
+            "reasoning_effort": EFFORT, "max_new_tokens": None,
+            "temperature": None, "top_p": None, "top_k": None, "seed": None,
+        },
+        transport=(
+            "Frozen Qwen system/user transcript passed as one message to a fresh, "
+            "ephemeral Codex CLI session in an empty temporary directory."
+        ),
+        provenance={"codex_cli_version": subprocess.check_output(["codex", "--version"], text=True).strip()},
+    )
+
+
+def run_track(
+    track: str, model: str, label: str, workers: int, *,
+    backend: ReplayBackend | None = None, paper_ids: tuple[str, ...] = (),
+    dataset: Path = DATASET, selection: Path | None = None,
+) -> None:
+    backend = backend or _codex_backend()
+    source = BASELINE / track
+    baseline = json.loads((source / "manifest.json").read_text(encoding="utf-8"))
+    records = load_prepared_papers(dataset)
+    data = dict(baseline["data"])
+    archived_pmids = set(data["selected_pmids"])
+    if dataset != DATASET and selection is None:
+        raise ValueError("A custom prepared dataset requires a frozen --selection file")
+    pmids = _selection_pmids(selection) if selection else data["selected_pmids"]
+    requested = set(paper_ids)
+    if requested - set(pmids):
+        raise ValueError(f"PMIDs are outside the selected sample: {sorted(requested - set(pmids))}")
+    if requested:
+        pmids = [pmid for pmid in pmids if pmid in requested]
+    if set(pmids) - records.keys():
+        raise ValueError("The prepared dataset does not contain every selected paper")
+    dataset_hash = sha256_file(dataset)
+    if selection:
+        data.update(dataset=str(dataset), dataset_sha256=dataset_hash,
+                    selection=str(selection), selection_sha256=sha256_file(selection))
+    if selection or paper_ids:
+        data.update(selected_pmids=pmids, record_count=len(pmids))
+        if track == "A2":
+            data["expected_gene_calls"] = sum(len(records[pmid]["target_genes"]) for pmid in pmids)
+    test = "B" if track == "B" else "A"
+    run_id = f"{label}_{track.lower()}"
+    run_dir = Path("outputs/inference") / backend.output_slug / "runs" / run_id
+    manifest_path = run_dir / "manifest.json"
+    generation = backend.generation
+    contract = prompt_contract_sha256(VERSION)
+    if baseline["prompt"]["contract_sha256"] != contract or (
+        selection is None and baseline["data"]["dataset_sha256"] != dataset_hash
+    ):
+        raise ValueError("Frozen prompt contract or prepared sample differs from the Qwen baseline")
+
+    def check_source(path: Path, metadata: Path, expected: str) -> None:
+        saved_hash = json.loads(metadata.read_text(encoding="utf-8"))["prompt_sha256"]
+        if path.read_bytes() != expected.encode("utf-8") or sha256_file(path) != saved_hash:
+            raise ValueError(f"Archived transcript mismatch: {path}")
+
+    prompts = {}
+    for pmid in pmids:
+        record = records[pmid]
+        if track == "A2":
+            for index, gene in enumerate(record["target_genes"], 1):
+                folder = _call_dir(source, pmid, index, gene)
+                expected = prompt_transcript(build_task1_single_gene_prompt(record, gene, prompt_version=VERSION))
+                origin = folder / "prompt.txt" if pmid in archived_pmids else None
+                if origin:
+                    check_source(origin, folder / "metadata.json", expected)
+                prompts[pmid, index] = expected, origin
+        else:
+            expected = prompt_transcript(build_task1_prompt(record, test=test, prompt_version=VERSION))
+            origin = source / "prompts" / f"{pmid}.txt" if pmid in archived_pmids else None
+            if origin:
+                check_source(origin, source / "metadata" / f"{pmid}.json", expected)
+            prompts[pmid, None] = expected, origin
+
+    manifest = {
+        "schema_version": "1.0", "run_id": run_id, "status": "running", "test": test,
+        "task": "task1", "experiment_track": track,
+        "prompt": baseline["prompt"], "data": data, "generation": generation,
+        "model": {"id": model, "model_key": model, "backend": backend.name, "resolved_revision": None},
+        "baseline_run_id": baseline["run_id"], "started_at": utc_now(), "git": git_snapshot(),
+        "transport": backend.transport,
+        **backend.provenance,
+    }
+    if track == "A2":
+        manifest["merge_policy"] = MERGE_POLICY
+    if manifest_path.is_file():
+        previous = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for key in ("run_id", "model", "prompt", "data", "generation", "transport", *backend.provenance):
+            if manifest[key] != previous[key]:
+                raise ValueError(f"Cannot resume run with changed {key}: {run_id}")
+        manifest = {**previous, "status": "running"}
+    atomic_json(manifest_path, manifest)
+
+    def extract_paper(pmid):
+        record = records[pmid]
+        metadata = run_dir / "metadata" / f"{pmid}.json"
+        if track == "A2":
+            for index, gene in enumerate(record["target_genes"], 1):
+                prompt, origin = prompts[pmid, index]
+                target = _call_dir(run_dir, pmid, index, gene)
+                result = _run_call(
+                    backend.extract, run_dir, run_id, model, test, {**record, "target_genes": [gene]}, prompt, origin,
+                    target / "prompt.txt", target / "raw.txt", target / "parsed.json",
+                    target / "metadata.json",
+                )
+                print(f"{track} {pmid} gene={gene}: {result['status']}", flush=True)
+            _, result, _, _ = merge_paper_calls(
+                run_dir=run_dir, record=record, run_id=run_id, model_id=model, model_key=model,
+                prompt_version=VERSION, requested_revision=None, resolved_revision=None,
+                section_mode="full", generation_config=generation,
+            )
+            atomic_json(metadata, result)
+        else:
+            prompt, origin = prompts[pmid, None]
+            result = _run_call(
+                backend.extract, run_dir, run_id, model, test, record, prompt, origin,
+                run_dir / "prompts" / f"{pmid}.txt", run_dir / "raw" / f"{pmid}.txt",
+                run_dir / "parsed" / f"{pmid}.json", metadata,
+            )
+        print(f"{track} {pmid}: {result['status']}", flush=True)
+        return result
+
+    try:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            for _ in pool.map(extract_paper, pmids):
+                pass
+    except (Exception, KeyboardInterrupt) as error:
+        manifest.update(status="failed", failed_at=utc_now(), error_type=type(error).__name__)
+        atomic_json(manifest_path, manifest)
+        raise
+    manifest.update(status="completed", completed_at=utc_now())
+    atomic_json(manifest_path, manifest)
+    evaluation = evaluate_tracked_run(run_dir, dataset)
+    atomic_json(run_dir / "summary.json", evaluation["summary"]["run_quality"])
+    for score in evaluation["model_summary"]:
+        print(f"{track} exact: TP={score['TP']} FP={score['FP']} FN={score['FN']} F1={score['f1']:.4f}", flush=True)
+    print(f"{track} scored: {evaluation['output_dir']}", flush=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", default="gpt-6.2-sol")
+    parser.add_argument("--label")
+    parser.add_argument("--tracks", choices=TRACKS, nargs="+", default=TRACKS)
+    parser.add_argument("--workers", type=int, choices=range(1, 5), default=2)
+    parser.add_argument("--dataset", type=Path, default=DATASET)
+    parser.add_argument("--selection", type=Path)
+    parser.add_argument("--paper-id", action="append", default=[])
+    args = parser.parse_args()
+    if args.label is None:
+        if args.model == "gpt-6.2-sol" and args.selection is None and not args.paper_id:
+            args.label = "20261117_codex_gold8_v12"
+        else:
+            scope = "_".join(args.paper_id) if args.paper_id else (args.selection.stem if args.selection else "gold8")
+            args.label = f"codex_{model_slug(args.model)}_{scope}"
+    if Path(args.label).name != args.label or args.label in {"", ".", ".."}:
+        parser.error("--label must be a single filename component")
+    for track in args.tracks:
+        run_track(track, args.model, args.label, args.workers, dataset=args.dataset,
+                  selection=args.selection, paper_ids=tuple(args.paper_id))
+
+
+if __name__ == "__main__":
+    main()

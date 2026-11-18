@@ -1423,6 +1423,8 @@ def evaluate_tracked_run(
     gt_file="data/prepared/papers.jsonl",
     output_dir=None,
     fuzzy_threshold=0.92,
+    *,
+    paper_ids=None,
 ):
     """Evaluate one provenance-tracked inference run.
 
@@ -1440,6 +1442,9 @@ def evaluate_tracked_run(
     output_dir = Path(output_dir or Path("outputs/evaluation") / run_id)
     gt_file = Path(gt_file)
     papers = load_prepared_papers(gt_file)
+    selected = None if paper_ids is None else {str(pmid) for pmid in paper_ids}
+    if selected is not None and selected - papers.keys():
+        raise ValueError("The ground truth is missing selected PMIDs")
 
     fact_rows = []
     evidence_rows = []
@@ -1455,6 +1460,8 @@ def evaluate_tracked_run(
     for metadata_path in metadata_paths:
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
         pmid = str(metadata.get("pmid") or metadata_path.stem)
+        if selected is not None and pmid not in selected:
+            continue
         model = str(
             metadata.get("model")
             or run_manifest.get("model", {}).get("id", "unknown-model")
@@ -1654,6 +1661,8 @@ def evaluate_tracked_run(
         "outputs": output_files,
         "external_judge_called": False,
     }
+    if selected is not None:
+        evaluation_manifest["source"]["selected_pmids"] = sorted(selected, key=int)
 
     _write_csv(output_dir / output_files["fact_level"], fact_rows)
     _write_csv(output_dir / output_files["evidence_level"], evidence_rows)

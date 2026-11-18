@@ -1,0 +1,554 @@
+{
+  "completed_tracks": [
+    "A1",
+    "A2",
+    "B"
+  ],
+  "extraction_calls": 33,
+  "codex_runs": {
+    "A1": {
+      "schema_version": "1.0",
+      "run_id": "20261117_codex_gold8_v12_a1",
+      "status": "completed",
+      "test": "A",
+      "task": "task1",
+      "experiment_track": "A1",
+      "prompt": {
+        "version": "task1-contract-v1.2",
+        "contract_sha256": "d7393532ca7e32414b1163b79d32321deb5144260e55029972e8c5242f962abb",
+        "system_prompt": "You are a biomedical curator extracting structured C. elegans gene facts. Follow the supplied ontology and statement-template contract exactly. Return only valid JSON and never invent evidence sentences."
+      },
+      "data": {
+        "dataset": "data/samples/task1_gold8_budgeted_20261016.jsonl",
+        "dataset_sha256": "508ccda4f43dbeecea057588d920309e3ad026e73398545f7f78ca352a65772e",
+        "selection": "data/selection/task1_gold8_budgeted_20261016.json",
+        "selection_sha256": "6723b3c9145937fe897507114d0f8e738553b23424caac41089792b30c959a27",
+        "selected_pmids": [
+          "18316409",
+          "22822152",
+          "21906946",
+          "9606208",
+          "19323996",
+          "19809494",
+          "21253570",
+          "24625979"
+        ],
+        "record_count": 8,
+        "section_mode": "full"
+      },
+      "generation": {
+        "reasoning_effort": "low",
+        "max_new_tokens": null,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "seed": null
+      },
+      "model": {
+        "id": "gpt-6.2-sol",
+        "model_key": "gpt-6.2-sol",
+        "backend": "Codex CLI",
+        "resolved_revision": null
+      },
+      "codex_cli_version": "codex-cli 0.169.0-alpha.11.1",
+      "baseline_run_id": "20261017_qwen35_gold8_a1_v12",
+      "started_at": "2026-11-17T21:28:27.021979+00:00",
+      "git": {
+        "commit": "2409a6a8921125c345460d50ead013fc8feac331",
+        "dirty": true,
+        "status_porcelain": [
+          "?? curatebench/codex_pilot.py",
+          "?? curatebench/codex_pilot_review.py"
+        ]
+      },
+      "transport": "Frozen Qwen system/user transcript passed as one message to a fresh, ephemeral Codex CLI session in an empty temporary directory.",
+      "completed_at": "2026-11-17T21:30:25.717706+00:00"
+    },
+    "A2": {
+      "schema_version": "1.0",
+      "run_id": "20261117_codex_gold8_v12_a2",
+      "status": "completed",
+      "test": "A",
+      "task": "task1",
+      "experiment_track": "A2",
+      "prompt": {
+        "version": "task1-contract-v1.2",
+        "contract_sha256": "d7393532ca7e32414b1163b79d32321deb5144260e55029972e8c5242f962abb",
+        "system_prompt": "You are a biomedical curator extracting structured C. elegans gene facts. Follow the supplied ontology and statement-template contract exactly. Return only valid JSON and never invent evidence sentences."
+      },
+      "data": {
+        "dataset": "data/samples/task1_gold8_budgeted_20261016.jsonl",
+        "dataset_sha256": "508ccda4f43dbeecea057588d920309e3ad026e73398545f7f78ca352a65772e",
+        "selection": "data/selection/task1_gold8_budgeted_20261016.json",
+        "selection_sha256": "6723b3c9145937fe897507114d0f8e738553b23424caac41089792b30c959a27",
+        "selected_pmids": [
+          "18316409",
+          "22822152",
+          "21906946",
+          "9606208",
+          "19323996",
+          "19809494",
+          "21253570",
+          "24625979"
+        ],
+        "record_count": 8,
+        "expected_gene_calls": 17,
+        "section_mode": "full"
+      },
+      "generation": {
+        "reasoning_effort": "low",
+        "max_new_tokens": null,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "seed": null
+      },
+      "model": {
+        "id": "gpt-6.2-sol",
+        "model_key": "gpt-6.2-sol",
+        "backend": "Codex CLI",
+        "resolved_revision": null
+      },
+      "codex_cli_version": "codex-cli 0.169.0-alpha.11.1",
+      "baseline_run_id": "20261017_qwen35_gold8_a2_v12",
+      "started_at": "2026-11-17T21:30:25.791614+00:00",
+      "git": {
+        "commit": "2409a6a8921125c345460d50ead013fc8feac331",
+        "dirty": true,
+        "status_porcelain": [
+          "?? curatebench/codex_pilot.py",
+          "?? curatebench/codex_pilot_review.py",
+          "?? results/experiments/task1_codex_vs_qwen_20261117/"
+        ]
+      },
+      "transport": "Frozen Qwen system/user transcript passed as one message to a fresh, ephemeral Codex CLI session in an empty temporary directory.",
+      "merge_policy": "concatenate_normalized_calls_in_frozen_target_order_v1",
+      "completed_at": "2026-11-17T21:33:04.474246+00:00"
+    },
+    "B": {
+      "schema_version": "1.0",
+      "run_id": "20261117_codex_gold8_v12_b",
+      "status": "completed",
+      "test": "B",
+      "task": "task1",
+      "experiment_track": "B",
+      "prompt": {
+        "version": "task1-contract-v1.2",
+        "contract_sha256": "d7393532ca7e32414b1163b79d32321deb5144260e55029972e8c5242f962abb",
+        "system_prompt": "You are a biomedical curator extracting structured C. elegans gene facts. Follow the supplied ontology and statement-template contract exactly. Return only valid JSON and never invent evidence sentences."
+      },
+      "data": {
+        "dataset": "data/samples/task1_gold8_budgeted_20261016.jsonl",
+        "dataset_sha256": "508ccda4f43dbeecea057588d920309e3ad026e73398545f7f78ca352a65772e",
+        "selection": "data/selection/task1_gold8_budgeted_20261016.json",
+        "selection_sha256": "6723b3c9145937fe897507114d0f8e738553b23424caac41089792b30c959a27",
+        "selected_pmids": [
+          "18316409",
+          "22822152",
+          "21906946",
+          "9606208",
+          "19323996",
+          "19809494",
+          "21253570",
+          "24625979"
+        ],
+        "record_count": 8,
+        "section_mode": "full"
+      },
+      "generation": {
+        "reasoning_effort": "low",
+        "max_new_tokens": null,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "seed": null
+      },
+      "model": {
+        "id": "gpt-6.2-sol",
+        "model_key": "gpt-6.2-sol",
+        "backend": "Codex CLI",
+        "resolved_revision": null
+      },
+      "codex_cli_version": "codex-cli 0.169.0-alpha.11.1",
+      "baseline_run_id": "20261017_qwen35_gold8_b_v12",
+      "started_at": "2026-11-17T21:23:31.989645+00:00",
+      "git": {
+        "commit": "2409a6a8921125c345460d50ead013fc8feac331",
+        "dirty": true,
+        "status_porcelain": [
+          "?? curatebench/codex_pilot.py"
+        ]
+      },
+      "transport": "Frozen Qwen system/user transcript passed as one message to a fresh, ephemeral Codex CLI session in an empty temporary directory.",
+      "completed_at": "2026-11-17T21:28:26.904251+00:00"
+    }
+  },
+  "evaluation_sources": {
+    "qwen_A1": {
+      "path": "results/experiments/task1_gold8_budgeted_20261016/bundle/evaluation/A1/evaluation_state.json",
+      "sha256": "8d09e173c27d24b9d08796e3f4e32eec9ff11627c45f5608b5360630ffec3053"
+    },
+    "codex_A1": {
+      "path": "outputs/evaluation/20261117_codex_gold8_v12_a1/evaluation_state.json",
+      "sha256": "6df58b330f9ffb6024908e215512fca920e49e23e43722aaeda8655dc97af516"
+    },
+    "qwen_A2": {
+      "path": "results/experiments/task1_gold8_budgeted_20261016/bundle/evaluation/A2/evaluation_state.json",
+      "sha256": "578673f94fd6e2afad2ef889e5f2ad522f4161c3339c2d3356ac0423987b62f2"
+    },
+    "codex_A2": {
+      "path": "outputs/evaluation/20261117_codex_gold8_v12_a2/evaluation_state.json",
+      "sha256": "4bc5a295d4c8f810cdc8ce741b3e29bfdfb052388f5b7bf25ad0cbb128839ff6"
+    },
+    "qwen_B": {
+      "path": "results/experiments/task1_gold8_budgeted_20261016/bundle/evaluation/B/evaluation_state.json",
+      "sha256": "5c4f3e2d9a09bb9495a20a8242757b48922a8d1e6399b50f04a2b0b6974da037"
+    },
+    "codex_B": {
+      "path": "outputs/evaluation/20261117_codex_gold8_v12_b/evaluation_state.json",
+      "sha256": "1c835185a280e9dbaf988cfd9453f3744f8ddd6216c0ef117679b8780784975f"
+    }
+  },
+  "blind_gene_discovery": {
+    "qwen": {
+      "TP": 4,
+      "FP": 1,
+      "FN": 21,
+      "precision": 0.8,
+      "recall": 0.16,
+      "f1": 0.2667,
+      "paper_count": 8,
+      "curated_gene_count": 25,
+      "discovered_gene_count": 5,
+      "unavailable_parsed_gene_list_paper_count": 5
+    },
+    "codex": {
+      "TP": 25,
+      "FP": 66,
+      "FN": 0,
+      "precision": 0.2747,
+      "recall": 1.0,
+      "f1": 0.431,
+      "paper_count": 8,
+      "curated_gene_count": 25,
+      "discovered_gene_count": 91,
+      "unavailable_parsed_gene_list_paper_count": 0
+    }
+  },
+  "review": {
+    "judge_model": "gpt-6.2-astra",
+    "completed_at": "2026-11-17T21:44:40.835666+00:00",
+    "unique_batches": 27,
+    "policy": "Model-blind mixed batches of existing judge prompts with frozen article context for evidence.",
+    "states": {
+      "qwen_B": "results/experiments/task1_gold8_budgeted_20261016/bundle/evaluation/B/evaluation_state.json",
+      "codex_B": "outputs/evaluation/20261117_codex_gold8_v12_b/evaluation_state.json",
+      "qwen_A1": "results/experiments/task1_gold8_budgeted_20261016/bundle/evaluation/A1/evaluation_state.json",
+      "codex_A1": "outputs/evaluation/20261117_codex_gold8_v12_a1/evaluation_state.json",
+      "qwen_A2": "results/experiments/task1_gold8_budgeted_20261016/bundle/evaluation/A2/evaluation_state.json",
+      "codex_A2": "outputs/evaluation/20261117_codex_gold8_v12_a2/evaluation_state.json"
+    },
+    "judged": {
+      "qwen_B": {
+        "generated_at": "2026-11-17T21:44:40.809004+00:00",
+        "score_stage": "judge_adjusted_complete",
+        "request_count": 59,
+        "recognized_decision_count": 59,
+        "unknown_decision_count": 0,
+        "decision_counts_by_task": {
+          "task1_fact_equivalence": 16,
+          "task2_evidence_support": 43
+        },
+        "model_summary": [
+          {
+            "model": "Qwen/Qwen3.5-2B",
+            "test": "B",
+            "TP": 1,
+            "FP": 25,
+            "FN": 88,
+            "precision": 0.0385,
+            "recall": 0.0112,
+            "f1": 0.0174,
+            "evidence_count": 43,
+            "evidence_from_paper_rate": 0.7442,
+            "experimental_section_rate": 0.1628,
+            "background_only_rate": 0.1395,
+            "hallucinated_evidence_rate": 0.2558,
+            "missing_evidence_fact_count": 0,
+            "evidence_fact_count": 43,
+            "fact_with_any_supplied_evidence_rate": 1.0,
+            "fact_with_any_evidence_from_paper_rate": 0.7442,
+            "fact_with_any_experimental_section_evidence_rate": 0.1628,
+            "fact_with_any_background_evidence_rate": 0.1395,
+            "fact_with_any_hallucinated_evidence_rate": 0.2558,
+            "judge_evidence_count": 43,
+            "judge_fact_count": 43,
+            "avg_evidence_faithfulness": 5.8372,
+            "sentence_direct_experimental_rate": 0.6977,
+            "sentence_background_only_rate": 0.1628,
+            "sentence_interpretive_or_speculative_rate": 0.1395,
+            "sentence_hallucinated_rate": 0.0,
+            "fact_with_any_direct_experimental_evidence_rate": 0.6977,
+            "judge_fact_with_any_hallucinated_evidence_rate": 0.0,
+            "avg_best_evidence_faithfulness_per_fact": 5.8372,
+            "avg_best_evidence_faithfulness": 5.8372,
+            "any_experimental_evidence_rate": 0.6977,
+            "any_hallucinated_evidence_rate": 0.0,
+            "score_stage": "judge_adjusted_complete"
+          }
+        ]
+      },
+      "codex_B": {
+        "generated_at": "2026-11-17T21:44:40.820638+00:00",
+        "score_stage": "judge_adjusted_complete",
+        "request_count": 251,
+        "recognized_decision_count": 251,
+        "unknown_decision_count": 0,
+        "decision_counts_by_task": {
+          "task1_fact_equivalence": 64,
+          "task2_evidence_support": 187
+        },
+        "model_summary": [
+          {
+            "model": "gpt-6.2-sol",
+            "test": "B",
+            "TP": 25,
+            "FP": 138,
+            "FN": 64,
+            "precision": 0.1534,
+            "recall": 0.2809,
+            "f1": 0.1984,
+            "evidence_count": 187,
+            "evidence_from_paper_rate": 0.9947,
+            "experimental_section_rate": 0.7754,
+            "background_only_rate": 0.123,
+            "hallucinated_evidence_rate": 0.0053,
+            "missing_evidence_fact_count": 0,
+            "evidence_fact_count": 170,
+            "fact_with_any_supplied_evidence_rate": 1.0,
+            "fact_with_any_evidence_from_paper_rate": 1.0,
+            "fact_with_any_experimental_section_evidence_rate": 0.7824,
+            "fact_with_any_background_evidence_rate": 0.1353,
+            "fact_with_any_hallucinated_evidence_rate": 0.0059,
+            "judge_evidence_count": 187,
+            "judge_fact_count": 170,
+            "avg_evidence_faithfulness": 9.2299,
+            "sentence_direct_experimental_rate": 0.8342,
+            "sentence_background_only_rate": 0.0642,
+            "sentence_interpretive_or_speculative_rate": 0.0588,
+            "sentence_hallucinated_rate": 0.0,
+            "fact_with_any_direct_experimental_evidence_rate": 0.8882,
+            "judge_fact_with_any_hallucinated_evidence_rate": 0.0,
+            "avg_best_evidence_faithfulness_per_fact": 9.5353,
+            "avg_best_evidence_faithfulness": 9.5353,
+            "any_experimental_evidence_rate": 0.8882,
+            "any_hallucinated_evidence_rate": 0.0,
+            "score_stage": "judge_adjusted_complete"
+          }
+        ]
+      },
+      "qwen_A1": {
+        "generated_at": "2026-11-17T21:44:40.823206+00:00",
+        "score_stage": "judge_adjusted_complete",
+        "request_count": 23,
+        "recognized_decision_count": 23,
+        "unknown_decision_count": 0,
+        "decision_counts_by_task": {
+          "task1_fact_equivalence": 10,
+          "task2_evidence_support": 13
+        },
+        "model_summary": [
+          {
+            "model": "Qwen/Qwen3.5-2B",
+            "test": "A",
+            "TP": 2,
+            "FP": 11,
+            "FN": 87,
+            "precision": 0.1538,
+            "recall": 0.0225,
+            "f1": 0.0392,
+            "evidence_count": 13,
+            "evidence_from_paper_rate": 0.7692,
+            "experimental_section_rate": 0.4615,
+            "background_only_rate": 0.1538,
+            "hallucinated_evidence_rate": 0.2308,
+            "missing_evidence_fact_count": 0,
+            "evidence_fact_count": 13,
+            "fact_with_any_supplied_evidence_rate": 1.0,
+            "fact_with_any_evidence_from_paper_rate": 0.7692,
+            "fact_with_any_experimental_section_evidence_rate": 0.4615,
+            "fact_with_any_background_evidence_rate": 0.1538,
+            "fact_with_any_hallucinated_evidence_rate": 0.2308,
+            "judge_evidence_count": 13,
+            "judge_fact_count": 13,
+            "avg_evidence_faithfulness": 7.3846,
+            "sentence_direct_experimental_rate": 0.8462,
+            "sentence_background_only_rate": 0.0769,
+            "sentence_interpretive_or_speculative_rate": 0.0,
+            "sentence_hallucinated_rate": 0.0,
+            "fact_with_any_direct_experimental_evidence_rate": 0.8462,
+            "judge_fact_with_any_hallucinated_evidence_rate": 0.0,
+            "avg_best_evidence_faithfulness_per_fact": 7.3846,
+            "avg_best_evidence_faithfulness": 7.3846,
+            "any_experimental_evidence_rate": 0.8462,
+            "any_hallucinated_evidence_rate": 0.0,
+            "score_stage": "judge_adjusted_complete"
+          }
+        ]
+      },
+      "codex_A1": {
+        "generated_at": "2026-11-17T21:44:40.827584+00:00",
+        "score_stage": "judge_adjusted_complete",
+        "request_count": 106,
+        "recognized_decision_count": 106,
+        "unknown_decision_count": 0,
+        "decision_counts_by_task": {
+          "task1_fact_equivalence": 38,
+          "task2_evidence_support": 68
+        },
+        "model_summary": [
+          {
+            "model": "gpt-6.2-sol",
+            "test": "A",
+            "TP": 20,
+            "FP": 47,
+            "FN": 69,
+            "precision": 0.2985,
+            "recall": 0.2247,
+            "f1": 0.2564,
+            "evidence_count": 68,
+            "evidence_from_paper_rate": 1.0,
+            "experimental_section_rate": 0.75,
+            "background_only_rate": 0.1471,
+            "hallucinated_evidence_rate": 0.0,
+            "missing_evidence_fact_count": 0,
+            "evidence_fact_count": 68,
+            "fact_with_any_supplied_evidence_rate": 1.0,
+            "fact_with_any_evidence_from_paper_rate": 1.0,
+            "fact_with_any_experimental_section_evidence_rate": 0.75,
+            "fact_with_any_background_evidence_rate": 0.1471,
+            "fact_with_any_hallucinated_evidence_rate": 0.0,
+            "judge_evidence_count": 68,
+            "judge_fact_count": 68,
+            "avg_evidence_faithfulness": 9.8382,
+            "sentence_direct_experimental_rate": 0.9118,
+            "sentence_background_only_rate": 0.0147,
+            "sentence_interpretive_or_speculative_rate": 0.0735,
+            "sentence_hallucinated_rate": 0.0,
+            "fact_with_any_direct_experimental_evidence_rate": 0.9118,
+            "judge_fact_with_any_hallucinated_evidence_rate": 0.0,
+            "avg_best_evidence_faithfulness_per_fact": 9.8382,
+            "avg_best_evidence_faithfulness": 9.8382,
+            "any_experimental_evidence_rate": 0.9118,
+            "any_hallucinated_evidence_rate": 0.0,
+            "score_stage": "judge_adjusted_complete"
+          }
+        ]
+      },
+      "qwen_A2": {
+        "generated_at": "2026-11-17T21:44:40.830913+00:00",
+        "score_stage": "judge_adjusted_complete",
+        "request_count": 79,
+        "recognized_decision_count": 79,
+        "unknown_decision_count": 0,
+        "decision_counts_by_task": {
+          "task1_fact_equivalence": 32,
+          "task2_evidence_support": 47
+        },
+        "model_summary": [
+          {
+            "model": "Qwen/Qwen3.5-2B",
+            "test": "A",
+            "TP": 2,
+            "FP": 37,
+            "FN": 87,
+            "precision": 0.0513,
+            "recall": 0.0225,
+            "f1": 0.0312,
+            "evidence_count": 47,
+            "evidence_from_paper_rate": 0.8511,
+            "experimental_section_rate": 0.5106,
+            "background_only_rate": 0.2979,
+            "hallucinated_evidence_rate": 0.1489,
+            "missing_evidence_fact_count": 0,
+            "evidence_fact_count": 47,
+            "fact_with_any_supplied_evidence_rate": 1.0,
+            "fact_with_any_evidence_from_paper_rate": 0.8511,
+            "fact_with_any_experimental_section_evidence_rate": 0.5106,
+            "fact_with_any_background_evidence_rate": 0.2979,
+            "fact_with_any_hallucinated_evidence_rate": 0.1489,
+            "judge_evidence_count": 47,
+            "judge_fact_count": 47,
+            "avg_evidence_faithfulness": 6.5745,
+            "sentence_direct_experimental_rate": 0.7234,
+            "sentence_background_only_rate": 0.1702,
+            "sentence_interpretive_or_speculative_rate": 0.0638,
+            "sentence_hallucinated_rate": 0.0,
+            "fact_with_any_direct_experimental_evidence_rate": 0.7234,
+            "judge_fact_with_any_hallucinated_evidence_rate": 0.0,
+            "avg_best_evidence_faithfulness_per_fact": 6.5745,
+            "avg_best_evidence_faithfulness": 6.5745,
+            "any_experimental_evidence_rate": 0.7234,
+            "any_hallucinated_evidence_rate": 0.0,
+            "score_stage": "judge_adjusted_complete"
+          }
+        ]
+      },
+      "codex_A2": {
+        "generated_at": "2026-11-17T21:44:40.835517+00:00",
+        "score_stage": "judge_adjusted_complete",
+        "request_count": 136,
+        "recognized_decision_count": 136,
+        "unknown_decision_count": 0,
+        "decision_counts_by_task": {
+          "task1_fact_equivalence": 44,
+          "task2_evidence_support": 92
+        },
+        "model_summary": [
+          {
+            "model": "gpt-6.2-sol",
+            "test": "A",
+            "TP": 23,
+            "FP": 62,
+            "FN": 66,
+            "precision": 0.2706,
+            "recall": 0.2584,
+            "f1": 0.2644,
+            "evidence_count": 92,
+            "evidence_from_paper_rate": 1.0,
+            "experimental_section_rate": 0.7174,
+            "background_only_rate": 0.1304,
+            "hallucinated_evidence_rate": 0.0,
+            "missing_evidence_fact_count": 0,
+            "evidence_fact_count": 91,
+            "fact_with_any_supplied_evidence_rate": 1.0,
+            "fact_with_any_evidence_from_paper_rate": 1.0,
+            "fact_with_any_experimental_section_evidence_rate": 0.7143,
+            "fact_with_any_background_evidence_rate": 0.1319,
+            "fact_with_any_hallucinated_evidence_rate": 0.0,
+            "judge_evidence_count": 92,
+            "judge_fact_count": 91,
+            "avg_evidence_faithfulness": 9.7174,
+            "sentence_direct_experimental_rate": 0.8261,
+            "sentence_background_only_rate": 0.0217,
+            "sentence_interpretive_or_speculative_rate": 0.1522,
+            "sentence_hallucinated_rate": 0.0,
+            "fact_with_any_direct_experimental_evidence_rate": 0.8242,
+            "judge_fact_with_any_hallucinated_evidence_rate": 0.0,
+            "avg_best_evidence_faithfulness_per_fact": 9.7363,
+            "avg_best_evidence_faithfulness": 9.7363,
+            "any_experimental_evidence_rate": 0.8242,
+            "any_hallucinated_evidence_rate": 0.0,
+            "score_stage": "judge_adjusted_complete"
+          }
+        ]
+      }
+    }
+  },
+  "artifacts": {
+    "scores.csv": "338ba4659d41e8dfd570093ce8407b307c4241426cb88f73d0a280119db9607d",
+    "per_paper.csv": "c28aef98fa8acbe133fa29dde3c32198e9c7c3e203a9d830984f35ffc876b1de",
+    "codex_predictions.jsonl": "acc77fb82bef1f0af16ff7107b36790e6d08c5cad3a1751f42e52fc2049d695e",
+    "review_decisions.jsonl": "57daee2c670bd3bccab93148169f9cfaac66e92c74371848cad3c82bfd50f267"
+  }
+}

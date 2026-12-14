@@ -254,6 +254,7 @@ class PerGeneInferenceTests(unittest.TestCase):
             def should_not_generate(generator, prompt):  # pragma: no cover
                 raise AssertionError("A completed per-gene call was regenerated")
 
+            before_resume = (run_dir / "manifest.json").read_bytes()
             with mock.patch.object(HuggingFaceGenerator, "load", fake_load), mock.patch.object(
                 HuggingFaceGenerator, "generate", should_not_generate
             ):
@@ -261,7 +262,7 @@ class PerGeneInferenceTests(unittest.TestCase):
             self.assertEqual(resume_code, 0)
             manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["prompt"]["version"], PROMPT_VERSION_V12)
-            self.assertEqual(manifest["summary"]["this_invocation"]["skipped_calls"], 2)
+            self.assertEqual((run_dir / "manifest.json").read_bytes(), before_resume)
             with self.assertRaises(SystemExit):
                 per_gene_main(args[:-2] + ["--resume"])
 

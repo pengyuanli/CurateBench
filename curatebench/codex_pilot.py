@@ -1,4 +1,4 @@
-"""Replay frozen Task 1 samples with the shared tracked inference format."""
+"""Run Task 1 on prepared papers or replay the archived eight-paper sample."""
 
 from __future__ import annotations
 
@@ -24,9 +24,14 @@ from .experiment import (
     validate_task1_response,
 )
 from .export_subset import _selection_pmids
-from .hf_inference import model_slug, normalize_response, parse_json_response, prompt_transcript
-from .per_gene_inference import MERGE_POLICY, _call_dir, merge_paper_calls
+from .hf_inference import (
+    bind_prompt_set, model_slug, normalize_response, parse_json_response, prompt_transcript,
+    reusable_call, validate_target_scope,
+)
+from .per_gene_inference import MERGE_POLICY, _call_dir, merge_paper_calls, restore_merged_view
 from .prompts import (
+    PROMPT_VERSION_V12,
+    SYSTEM_PROMPT,
     build_task1_prompt,
     build_task1_single_gene_prompt,
     prompt_contract_sha256,
@@ -36,7 +41,7 @@ from .prompts import (
 BASELINE = Path("results/experiments/task1_gold8_budgeted_20261016/bundle/inference")
 DATASET = Path("data/samples/task1_gold8_budgeted_20261016.jsonl")
 TRACKS = ("B", "A1", "A2")
-VERSION = "task1-contract-v1.2"
+VERSION = PROMPT_VERSION_V12
 EFFORT = "low"
 
 
@@ -98,13 +103,15 @@ def _run_call(
 ):
     prompt_hash = sha256_text(prompt)
     if metadata_path.is_file():
-        saved = json.loads(metadata_path.read_text(encoding="utf-8"))
-        if (saved["prompt_sha256"] != prompt_hash or saved["model"] != model
-                or not all(path.is_file() for path in (raw_path, parsed_path, prompt_path))):
+        expected = {"run_id": run_id, "pmid": str(record["pmid"]), "model": model, "test": test,
+                    "prompt_version": VERSION, "prompt_contract_sha256": prompt_contract_sha256(VERSION)}
+        saved = reusable_call(metadata_path, prompt_path, raw_path, parsed_path, prompt, model, expected)
+        if saved is None:
             raise ValueError(f"Existing artifacts do not match the run: {metadata_path}")
         return saved
     atomic_text(prompt_path, prompt)
     raw, generation = extract(prompt, model)
+    atomic_text(raw_path, raw)
     payload = parse_json_response(raw)
     normalized = normalize_response(payload)
     validation = validate_task1_response(payload, record, test=test, raw_text=raw)
@@ -116,11 +123,12 @@ def _run_call(
         "prompt_sha256": prompt_hash, "baseline_prompt_file": source.as_posix() if source else None,
         "prompt_file": prompt_path.relative_to(run_dir).as_posix(),
         "raw_file": raw_path.relative_to(run_dir).as_posix(),
+        "raw_sha256": sha256_text(raw),
         "parsed_file": parsed_path.relative_to(run_dir).as_posix(),
         **generation,
     }
-    atomic_text(raw_path, raw)
     atomic_json(parsed_path, {model: normalized})
+    metadata["parsed_sha256"] = sha256_file(parsed_path)
     atomic_json(metadata_path, metadata)
     return metadata
 
@@ -135,7 +143,7 @@ def _codex_backend() -> ReplayBackend:
             "temperature": None, "top_p": None, "top_k": None, "seed": None,
         },
         transport=(
-            "Frozen Qwen system/user transcript passed as one message to a fresh, "
+            "Task 1 system/user transcript passed as one message to a fresh, "
             "ephemeral Codex CLI session in an empty temporary directory."
         ),
         provenance={"codex_cli_version": subprocess.check_output(["codex", "--version"], text=True).strip()},
@@ -147,13 +155,18 @@ def run_track(
     backend: ReplayBackend | None = None, paper_ids: tuple[str, ...] = (),
     dataset: Path = DATASET, selection: Path | None = None,
 ) -> None:
-    backend = backend or _codex_backend()
     source = BASELINE / track
-    baseline = json.loads((source / "manifest.json").read_text(encoding="utf-8"))
     records = load_prepared_papers(dataset)
-    data = dict(baseline["data"])
-    archived_pmids = set(data["selected_pmids"])
-    if dataset != DATASET and selection is None:
+    # Only the original sample is a replay. New workbench papers and independent
+    # datasets must never inherit another experiment's metadata or saved prompts.
+    baseline = None
+    data = {"section_mode": "full"}
+    archived_pmids = set()
+    if dataset.resolve() == DATASET.resolve():
+        baseline = json.loads((source / "manifest.json").read_text(encoding="utf-8"))
+        data = dict(baseline["data"])
+        archived_pmids = set(data["selected_pmids"])
+    elif selection is None:
         raise ValueError("A custom prepared dataset requires a frozen --selection file")
     pmids = _selection_pmids(selection) if selection else data["selected_pmids"]
     requested = set(paper_ids)
@@ -163,6 +176,9 @@ def run_track(
         pmids = [pmid for pmid in pmids if pmid in requested]
     if set(pmids) - records.keys():
         raise ValueError("The prepared dataset does not contain every selected paper")
+    if track != "B":
+        for pmid in pmids:
+            validate_target_scope(records[pmid])
     dataset_hash = sha256_file(dataset)
     if selection:
         data.update(dataset=str(dataset), dataset_sha256=dataset_hash,
@@ -173,12 +189,14 @@ def run_track(
             data["expected_gene_calls"] = sum(len(records[pmid]["target_genes"]) for pmid in pmids)
     test = "B" if track == "B" else "A"
     run_id = f"{label}_{track.lower()}"
+    backend = backend or _codex_backend()
     run_dir = Path("outputs/inference") / backend.output_slug / "runs" / run_id
     manifest_path = run_dir / "manifest.json"
     generation = backend.generation
     contract = prompt_contract_sha256(VERSION)
-    if baseline["prompt"]["contract_sha256"] != contract or (
-        selection is None and baseline["data"]["dataset_sha256"] != dataset_hash
+    prompt_info = {"version": VERSION, "contract_sha256": contract, "system_prompt": SYSTEM_PROMPT}
+    if baseline and (
+        baseline["prompt"] != prompt_info or baseline["data"]["dataset_sha256"] != dataset_hash
     ):
         raise ValueError("Frozen prompt contract or prepared sample differs from the Qwen baseline")
 
@@ -208,20 +226,62 @@ def run_track(
     manifest = {
         "schema_version": "1.0", "run_id": run_id, "status": "running", "test": test,
         "task": "task1", "experiment_track": track,
-        "prompt": baseline["prompt"], "data": data, "generation": generation,
+        "prompt": prompt_info, "data": data, "generation": generation,
         "model": {"id": model, "model_key": model, "backend": backend.name, "resolved_revision": None},
-        "baseline_run_id": baseline["run_id"], "started_at": utc_now(), "git": git_snapshot(),
+        "started_at": utc_now(), "git": git_snapshot(),
         "transport": backend.transport,
         **backend.provenance,
     }
+    if baseline:
+        manifest["baseline_run_id"] = baseline["run_id"]
     if track == "A2":
         manifest["merge_policy"] = MERGE_POLICY
     if manifest_path.is_file():
         previous = json.loads(manifest_path.read_text(encoding="utf-8"))
-        for key in ("run_id", "model", "prompt", "data", "generation", "transport", *backend.provenance):
+        # Older runs described this same transport using the original pilot name.
+        if backend.extract is _codex_extract and previous.get("baseline_run_id"):
+            old_transport = backend.transport.replace("Task 1", "Frozen Qwen", 1)
+            if previous.get("transport") == old_transport:
+                manifest["transport"] = old_transport
+        old_contract = {k: v for k, v in previous["prompt"].items() if k != "rendered_prompts_sha256"}
+        if manifest["prompt"] != old_contract:
+            raise ValueError(f"Cannot resume run with changed prompt: {run_id}")
+        for key in ("run_id", "model", "data", "generation", "transport", *backend.provenance):
             if manifest[key] != previous[key]:
                 raise ValueError(f"Cannot resume run with changed {key}: {run_id}")
-        manifest = {**previous, "status": "running"}
+        manifest = previous
+
+    def merge_options(record):
+        return dict(run_dir=run_dir, record=record, run_id=run_id, model_id=model, model_key=model,
+                    prompt_version=VERSION, requested_revision=None, resolved_revision=None,
+                    section_mode="full", generation_config=generation)
+
+    def call_files(pmid, index):
+        if index is not None:
+            gene = records[pmid]["target_genes"][index - 1]
+            folder = _call_dir(run_dir, pmid, index, gene)
+            return folder/"prompt.txt", folder/"raw.txt", folder/"parsed.json", folder/"metadata.json"
+        return (run_dir/"prompts"/f"{pmid}.txt", run_dir/"raw"/f"{pmid}.txt",
+                run_dir/"parsed"/f"{pmid}.json", run_dir/"metadata"/f"{pmid}.json")
+
+    bind_prompt_set(manifest["prompt"], (
+        (text, call_files(pmid, index)[3])
+        for (pmid, index), (text, _) in prompts.items()
+    ), resume=manifest_path.is_file())
+    if manifest.get("status") == "completed":
+        for (pmid, index), (text, _) in prompts.items():
+            prompt_path, raw_path, parsed_path, metadata_path = call_files(pmid, index)
+            expected = {"run_id": run_id, "pmid": pmid, "model": model, "test": test,
+                        "prompt_version": VERSION, "prompt_contract_sha256": contract}
+            if not reusable_call(metadata_path, prompt_path, raw_path, parsed_path, text, model, expected):
+                break
+        else:
+            if track == "A2":
+                for pmid in pmids:
+                    restore_merged_view(**merge_options(records[pmid]))
+            print(f"Verified completed run {run_id}: {len(prompts)} calls. Evaluate it separately for new scores.")
+            return
+    manifest["status"] = "running"
     atomic_json(manifest_path, manifest)
 
     def extract_paper(pmid):
@@ -230,25 +290,18 @@ def run_track(
         if track == "A2":
             for index, gene in enumerate(record["target_genes"], 1):
                 prompt, origin = prompts[pmid, index]
-                target = _call_dir(run_dir, pmid, index, gene)
                 result = _run_call(
                     backend.extract, run_dir, run_id, model, test, {**record, "target_genes": [gene]}, prompt, origin,
-                    target / "prompt.txt", target / "raw.txt", target / "parsed.json",
-                    target / "metadata.json",
+                    *call_files(pmid, index),
                 )
                 print(f"{track} {pmid} gene={gene}: {result['status']}", flush=True)
-            _, result, _, _ = merge_paper_calls(
-                run_dir=run_dir, record=record, run_id=run_id, model_id=model, model_key=model,
-                prompt_version=VERSION, requested_revision=None, resolved_revision=None,
-                section_mode="full", generation_config=generation,
-            )
+            _, result, _, _ = merge_paper_calls(**merge_options(record))
             atomic_json(metadata, result)
         else:
             prompt, origin = prompts[pmid, None]
             result = _run_call(
                 backend.extract, run_dir, run_id, model, test, record, prompt, origin,
-                run_dir / "prompts" / f"{pmid}.txt", run_dir / "raw" / f"{pmid}.txt",
-                run_dir / "parsed" / f"{pmid}.json", metadata,
+                *call_files(pmid, None),
             )
         print(f"{track} {pmid}: {result['status']}", flush=True)
         return result
@@ -266,12 +319,17 @@ def run_track(
     evaluation = evaluate_tracked_run(run_dir, dataset)
     atomic_json(run_dir / "summary.json", evaluation["summary"]["run_quality"])
     for score in evaluation["model_summary"]:
-        print(f"{track} exact: TP={score['TP']} FP={score['FP']} FN={score['FN']} F1={score['f1']:.4f}", flush=True)
-    print(f"{track} scored: {evaluation['output_dir']}", flush=True)
+        if score["f1"] is None:
+            print(f"{track} exact: awaiting reference annotations; F1 unavailable", flush=True)
+        else:
+            print(f"{track} exact: TP={score['TP']} FP={score['FP']} FN={score['FN']} F1={score['f1']:.4f}", flush=True)
+    print(f"{track} evaluation: {evaluation['output_dir']}", flush=True)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--backend", choices=("codex", "chat"), default="codex")
+    parser.add_argument("--max-completion-tokens", type=int)
     parser.add_argument("--model", default="gpt-6.2-sol")
     parser.add_argument("--label")
     parser.add_argument("--tracks", choices=TRACKS, nargs="+", default=TRACKS)
@@ -280,6 +338,19 @@ def main() -> None:
     parser.add_argument("--selection", type=Path)
     parser.add_argument("--paper-id", action="append", default=[])
     args = parser.parse_args()
+    backend = None
+    if args.backend == "chat":
+        from .chat_endpoint import load_endpoint
+        endpoint = load_endpoint()
+        if endpoint is None or args.model not in endpoint.models:
+            parser.error("Choose an extraction model configured in .env.")
+        cap = args.max_completion_tokens if args.max_completion_tokens is not None else 2048
+        backend = endpoint.backend(cap)
+        if args.label is None:
+            scope = (args.paper_id, str(args.dataset), str(args.selection), args.model, endpoint.identity, cap)
+            args.label = f"chat_{model_slug(args.model)[:80]}_{sha256_text(json.dumps(scope))[:12]}"
+    elif args.max_completion_tokens is not None:
+        parser.error("--max-completion-tokens requires --backend chat")
     if args.label is None:
         if args.model == "gpt-6.2-sol" and args.selection is None and not args.paper_id:
             args.label = "20261117_codex_gold8_v12"
@@ -289,7 +360,7 @@ def main() -> None:
     if Path(args.label).name != args.label or args.label in {"", ".", ".."}:
         parser.error("--label must be a single filename component")
     for track in args.tracks:
-        run_track(track, args.model, args.label, args.workers, dataset=args.dataset,
+        run_track(track, args.model, args.label, args.workers, backend=backend, dataset=args.dataset,
                   selection=args.selection, paper_ids=tuple(args.paper_id))
 
 

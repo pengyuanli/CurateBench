@@ -24,6 +24,7 @@ from .experiment import (
     utc_now,
     validate_task1_response,
 )
+from .export_subset import _selection_pmids
 from .prompts import (
     CATEGORIES,
     PROMPT_VERSION,
@@ -57,9 +58,7 @@ def iter_dataset(path: str | Path):
 def load_selection(path: str | Path | None) -> set[str] | None:
     if not path:
         return None
-    with Path(path).open(encoding="utf-8") as handle:
-        rows = json.load(handle)
-    return {str(row).removesuffix(".json") for row in rows}
+    return set(_selection_pmids(Path(path)))
 
 
 def strip_code_fence(text: str) -> str:
@@ -119,10 +118,15 @@ def normalize_response(payload):
                 evidence = fact.get("evidence_sentences", [])
                 if isinstance(evidence, str):
                     evidence = [evidence]
+                if not isinstance(evidence, list):
+                    evidence = []
                 clean_facts.append(
                     {
                         "statement": str(fact.get("statement") or "").strip(),
-                        "evidence_sentences": [str(x).strip() for x in evidence if str(x).strip()],
+                        "evidence_sentences": [
+                            sentence.strip() for sentence in evidence
+                            if isinstance(sentence, str) and sentence.strip()
+                        ],
                     }
                 )
             clean_properties[category] = clean_facts
@@ -134,6 +138,60 @@ def normalize_response(payload):
             }
         )
     return normalized
+
+
+def validate_target_scope(record: dict) -> None:
+    targets = record.get("target_genes")
+    if (not isinstance(targets, list) or not targets
+            or any(not isinstance(gene, str) or not gene.strip() for gene in targets)):
+        raise ValueError(f"Targeted extraction requires labelled target genes for PMID {record['pmid']}")
+    if len({gene.strip().casefold() for gene in targets}) != len(targets):
+        raise ValueError(f"Duplicate target genes for PMID {record['pmid']}")
+
+
+def bind_prompt_set(prompt_info: dict, transcripts, *, resume: bool) -> None:
+    """Bind a run to the ordered, fully rendered calls, including unwritten calls."""
+    previous = prompt_info.get("rendered_prompts_sha256")
+    hashes = []
+    for transcript, metadata_path in transcripts:
+        digest = sha256_text(transcript)
+        hashes.append(digest)
+        if resume and previous is None and metadata_path.is_file():
+            old = json.loads(metadata_path.read_text(encoding="utf-8"))
+            if old.get("prompt_sha256") and old["prompt_sha256"] != digest:
+                raise ValueError(f"Rendered prompt differs from the saved call: {metadata_path}")
+    current = sha256_text("\n".join(hashes))
+    if previous is not None and previous != current:
+        raise ValueError("Rendered prompts have changed. Start a new run.")
+    prompt_info["rendered_prompts_sha256"] = current
+
+
+def reusable_call(metadata_path, prompt_path, raw_path, parsed_path, transcript, model_key, expected):
+    """Check both provenance and the archived raw-to-parsed result before reuse."""
+    if not all(path.is_file() for path in (metadata_path, prompt_path, raw_path, parsed_path)):
+        return None
+    try:
+        meta = json.loads(metadata_path.read_text(encoding="utf-8"))
+        parsed = json.loads(parsed_path.read_text(encoding="utf-8"))
+        raw = raw_path.read_bytes()
+        if (not isinstance(meta, dict) or meta.get("status") not in {"valid", "invalid"}
+                or any(meta.get(key) != value for key, value in expected.items())
+                or meta.get("prompt_sha256") != sha256_text(transcript)
+                or prompt_path.read_bytes() != transcript.encode("utf-8")):
+            return None
+        raw_text = raw.decode("utf-8")
+        if meta.get("raw_sha256") and meta["raw_sha256"] != sha256_text(raw_text):
+            return None
+        if meta.get("parsed_sha256") and meta["parsed_sha256"] != sha256_file(parsed_path):
+            return None
+        if parsed != {model_key: normalize_response(parse_json_response(raw_text))}:
+            # Older HF writers added a newline to the archived response after parsing it.
+            if (meta.get("raw_sha256") or not raw_text.endswith("\n")
+                    or parsed != {model_key: normalize_response(parse_json_response(raw_text[:-1]))}):
+                return None
+    except (OSError, UnicodeError, ValueError):
+        return None
+    return meta
 
 
 class HuggingFaceGenerator:
@@ -319,16 +377,28 @@ class HuggingFaceGenerator:
 
 
 def select_records(dataset: str | Path, selection: set[str] | None, paper_ids: set[str], limit: int | None):
+    if selection is not None and paper_ids - selection:
+        raise ValueError(f"Requested PMIDs outside the selection: {sorted(paper_ids - selection)}")
+    if limit is not None and limit < 0:
+        raise ValueError("Paper limit must be non-negative")
+    wanted = paper_ids or selection
+    seen = set()
     rows = []
     for record in iter_dataset(dataset):
-        pmid = str(record["pmid"])
-        if selection is not None and pmid not in selection:
+        if not isinstance(record, dict):
+            raise ValueError(f"Invalid paper record in {dataset}")
+        pmid = str(record.get("pmid") or "")
+        if not pmid or pmid != pmid.strip() or pmid in {".", ".."} or Path(pmid).name != pmid:
+            raise ValueError(f"Missing or invalid PMID in {dataset}: {pmid!r}")
+        if wanted is not None and pmid not in wanted:
             continue
-        if paper_ids and pmid not in paper_ids:
-            continue
-        rows.append(record)
-        if limit is not None and len(rows) >= limit:
-            break
+        if pmid in seen:
+            raise ValueError(f"Duplicate PMID in the dataset: {pmid}")
+        seen.add(pmid)
+        if not limit or len(rows) < limit:
+            rows.append(record)
+    if wanted and wanted - seen:
+        raise ValueError(f"Requested PMIDs missing from the dataset: {sorted(wanted - seen)}")
     return rows
 
 
@@ -438,6 +508,9 @@ def main(argv=None) -> int:
         raise SystemExit("No records matched the requested selection/paper IDs")
 
     test = args.test.upper()
+    if test == "A":
+        for record in records:
+            validate_target_scope(record)
     test_dir = "test_A_targeted" if test == "A" else "test_B_open"
     root = Path(args.output_root) / model_slug(args.model)
     output_dir = root / test_dir
@@ -463,7 +536,8 @@ def main(argv=None) -> int:
 
     if args.resume and not args.run_id:
         raise SystemExit("--resume requires an explicit --run-id")
-    archive_legacy_outputs(root, test_dir)
+    if args.run_id and (Path(args.run_id).name != args.run_id or args.run_id in {".", ".."}):
+        raise SystemExit("--run-id must be a single filename component")
     run_id = args.run_id or make_run_id(args.experiment_name)
     run_dir = root / "runs" / run_id
     manifest_path = run_dir / "manifest.json"
@@ -501,12 +575,16 @@ def main(argv=None) -> int:
             raise SystemExit("Existing run model key does not match --model-key")
         if run_manifest.get("model", {}).get("requested_revision") != args.revision:
             raise SystemExit("Existing run revision does not match --revision")
+        if run_manifest.get("model", {}).get("requested_kind") != args.model_kind:
+            raise SystemExit("Existing run model kind does not match --model-kind")
         if run_manifest.get("prompt", {}).get("version") != args.prompt_version:
             raise SystemExit("Existing run prompt version does not match the current prompt contract")
         if run_manifest.get("prompt", {}).get("contract_sha256") != prompt_contract_sha256(args.prompt_version):
             raise SystemExit("Existing run prompt hash does not match the current prompt contract")
         if run_manifest.get("test") != test:
             raise SystemExit("Existing run test does not match --test")
+        if run_manifest.get("experiment_track", "B" if test == "B" else "A1") != ("B" if test == "B" else "A1"):
+            raise SystemExit("Existing run belongs to a different extraction track")
         if run_manifest.get("data", {}).get("dataset_sha256") != dataset_sha256:
             raise SystemExit("Existing run dataset hash does not match the current dataset")
         if run_manifest.get("data", {}).get("selection_sha256") != selection_sha256:
@@ -525,8 +603,6 @@ def main(argv=None) -> int:
                 "Existing run generation configuration differs for: "
                 + ", ".join(mismatched_generation)
             )
-        run_manifest["status"] = "running"
-        run_manifest.setdefault("resume_events", []).append(started_at)
     else:
         run_manifest = {
             "schema_version": EXPERIMENT_SCHEMA_VERSION,
@@ -562,6 +638,28 @@ def main(argv=None) -> int:
             "source": source_snapshot(),
             "software": software_snapshot(),
         }
+    def make_prompt(record):
+        return build_task1_prompt(record, test=test, section_mode=args.section_mode, prompt_version=args.prompt_version)
+
+    def is_reusable(pmid, transcript):
+        name = f"{pmid}.json"
+        expected = {"run_id": run_id, "pmid": pmid, "model": args.model, "model_key": model_key,
+                    "test": test, "section_mode": args.section_mode, "prompt_version": args.prompt_version,
+                    "prompt_contract_sha256": prompt_contract_sha256(args.prompt_version)}
+        return reusable_call(run_dir/"metadata"/name, run_dir/"prompts"/f"{pmid}.txt",
+                             run_dir/"raw"/f"{pmid}.txt", run_dir/"parsed"/name, transcript, model_key, expected)
+
+    bind_prompt_set(run_manifest["prompt"], (
+        (prompt_transcript(make_prompt(record)), run_dir / "metadata" / f"{record['pmid']}.json")
+        for record in records
+    ), resume=args.resume)
+    if args.resume and not args.overwrite and run_manifest.get("status") == "completed":
+        if all(is_reusable(str(r["pmid"]), prompt_transcript(make_prompt(r))) for r in records):
+            print(f"Verified completed run {run_id}: {len(records)} papers")
+            return 0
+    archive_legacy_outputs(root, test_dir)
+    if args.resume:
+        run_manifest.setdefault("resume_events", []).append(started_at)
     run_manifest["status"] = "loading_model"
     atomic_json(manifest_path, run_manifest)
 
@@ -615,44 +713,20 @@ def main(argv=None) -> int:
         run_metadata_path = run_dir / "metadata" / f"{pmid}.json"
         run_raw_path = run_dir / "raw" / f"{pmid}.txt"
         run_prompt_path = run_dir / "prompts" / f"{pmid}.txt"
-        if args.resume and not args.overwrite and all(
-            path.is_file()
-            for path in (run_output_path, run_metadata_path, run_raw_path, run_prompt_path)
-        ):
-            try:
-                prior_metadata = json.loads(run_metadata_path.read_text(encoding="utf-8"))
-                prior_output = json.loads(run_output_path.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                prior_metadata = {}
-                prior_output = None
-            if (
-                isinstance(prior_metadata, dict)
-                and prior_metadata.get("status") in {"valid", "invalid"}
-                and prior_metadata.get("run_id") == run_id
-                and prior_metadata.get("pmid") == pmid
-                and prior_metadata.get("model") == args.model
-                and prior_metadata.get("model_key") == model_key
-                and prior_metadata.get("test") == test
-                and prior_metadata.get("section_mode") == args.section_mode
-                and prior_metadata.get("prompt_version") == args.prompt_version
-                and prior_metadata.get("prompt_contract_sha256")
-                == prompt_contract_sha256(args.prompt_version)
-                and isinstance(prior_output, dict)
-                and model_key in prior_output
-            ):
-                skipped += 1
-                print(f"[{index}/{len(records)}] {pmid}: skipped (already in run {run_id})")
-                continue
-        prompt = build_task1_prompt(
-            record, test=test, section_mode=args.section_mode,
-            prompt_version=args.prompt_version,
-        )
+        prompt = make_prompt(record)
         transcript = prompt_transcript(prompt)
         prompt_hash = sha256_text(transcript)
+        if args.resume and not args.overwrite and is_reusable(pmid, transcript):
+            skipped += 1
+            print(f"[{index}/{len(records)}] {pmid}: skipped (already in run {run_id})")
+            continue
         attempt_started = utc_now()
         atomic_text(run_prompt_path, transcript)
+        raw_saved = False
         try:
             raw, generation = generator.generate(prompt)
+            atomic_text(run_raw_path, raw)
+            raw_saved = True
             parsed_raw = parse_json_response(raw)
             parsed = normalize_response(parsed_raw)
             visible_record = {
@@ -663,7 +737,6 @@ def main(argv=None) -> int:
                 parsed_raw, visible_record, test=test, raw_text=raw
             )
             status = "valid" if validation["valid"] else "invalid"
-            atomic_text(run_raw_path, raw + "\n")
             atomic_json(run_output_path, {model_key: parsed})
             metadata = {
                 "schema_version": EXPERIMENT_SCHEMA_VERSION,
@@ -684,7 +757,9 @@ def main(argv=None) -> int:
                 "prompt_sha256": prompt_hash,
                 "prompt_file": str(run_prompt_path.relative_to(run_dir)),
                 "raw_file": str(run_raw_path.relative_to(run_dir)),
+                "raw_sha256": sha256_text(raw),
                 "parsed_file": str(run_output_path.relative_to(run_dir)),
+                "parsed_sha256": sha256_file(run_output_path),
                 "max_input_tokens": args.max_input_tokens,
                 "max_new_tokens": args.max_new_tokens,
                 "target_genes": record.get("target_genes", []) if test == "A" else None,
@@ -709,6 +784,7 @@ def main(argv=None) -> int:
             )
         except Exception as exc:
             failed += 1
+            run_output_path.unlink(missing_ok=True)
             error = {
                 "timestamp": utc_now(),
                 "run_id": run_id,
@@ -721,6 +797,8 @@ def main(argv=None) -> int:
                 "error_type": type(exc).__name__,
                 "error": str(exc),
             }
+            if raw_saved:
+                error.update(raw_file=str(run_raw_path.relative_to(run_dir)), raw_sha256=sha256_text(raw))
             atomic_json(
                 run_metadata_path,
                 {

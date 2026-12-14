@@ -433,6 +433,9 @@ def prepare_dataset(
             if strict:
                 raise
 
+    duplicates = sorted(pmid for pmid, count in Counter(r["pmid"] for r in records).items() if count > 1)
+    if duplicates:
+        raise ValueError(f"Multiple BioC inputs resolve to the same PMID: {', '.join(duplicates)}")
     records.sort(key=lambda row: int(row["pmid"]))
     generated_gold, generated_balanced = select_papers(records, selection_mode=selection_mode)
     gold, balanced = generated_gold, generated_balanced

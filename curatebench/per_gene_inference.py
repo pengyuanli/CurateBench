@@ -28,13 +28,16 @@ from .experiment import (
 from .hf_inference import (
     HuggingFaceGenerator,
     archive_legacy_outputs,
+    bind_prompt_set,
     build_parser as build_base_parser,
     load_selection,
     model_slug,
     normalize_response,
     parse_json_response,
     prompt_transcript,
+    reusable_call,
     select_records,
+    validate_target_scope,
 )
 from .prompts import (
     SYSTEM_PROMPT,
@@ -96,8 +99,10 @@ def merge_paper_calls(
     resolved_revision: str | None,
     section_mode: str,
     generation_config: dict,
+    write_files: bool = True,
 ) -> tuple[object, dict, str, str]:
     """Create the evaluator-compatible paper view without biological repair."""
+    validate_target_scope(record)
     pmid = str(record["pmid"])
     targets = list(record.get("target_genes") or [])
     merged = []
@@ -229,9 +234,10 @@ def merge_paper_calls(
     paper_prompt_path = run_dir / "prompts" / f"{pmid}.txt"
     paper_raw_path = run_dir / "raw" / f"{pmid}.txt"
     paper_parsed_path = run_dir / "parsed" / f"{pmid}.json"
-    atomic_text(paper_prompt_path, prompt_text)
-    atomic_text(paper_raw_path, raw_text)
-    atomic_json(paper_parsed_path, {model_key: response})
+    if write_files:
+        atomic_text(paper_prompt_path, prompt_text)
+        atomic_text(paper_raw_path, raw_text)
+        atomic_json(paper_parsed_path, {model_key: response})
 
     metadata = {
         "schema_version": EXPERIMENT_SCHEMA_VERSION,
@@ -274,7 +280,37 @@ def merge_paper_calls(
         "prompt_truncated": any_prompt_truncated,
         **generation_config,
     }
+    if write_files:
+        metadata["parsed_sha256"] = sha256_file(paper_parsed_path)
     return response, metadata, prompt_text, raw_text
+
+
+def restore_merged_view(**kwargs) -> bool:
+    """Verify a derived A2 paper against verified calls. Repair only a damaged view."""
+    response, expected, prompt, raw = merge_paper_calls(**kwargs, write_files=False)
+    run_dir = kwargs["run_dir"]
+    meta_path = run_dir / "metadata" / f"{expected['pmid']}.json"
+    parsed_path = run_dir / expected["parsed_file"]
+    prompt_path = run_dir / expected["prompt_file"]
+    raw_path = run_dir / expected["raw_file"]
+    payload = {kwargs["model_key"]: response}
+    try:
+        saved = json.loads(meta_path.read_text(encoding="utf-8"))
+        if isinstance(saved, dict):
+            expected["completed_at"] = saved.get("completed_at") or expected["completed_at"]
+            if "parsed_sha256" in saved:
+                expected["parsed_sha256"] = sha256_file(parsed_path)
+        if (saved == expected and json.loads(parsed_path.read_text(encoding="utf-8")) == payload
+                and prompt_path.read_bytes() == prompt.encode("utf-8") and raw_path.read_bytes() == raw.encode("utf-8")):
+            return False
+    except (OSError, UnicodeError, ValueError):
+        pass
+    atomic_text(prompt_path, prompt)
+    atomic_text(raw_path, raw)
+    atomic_json(parsed_path, payload)
+    expected["parsed_sha256"] = sha256_file(parsed_path)
+    atomic_json(meta_path, expected)
+    return True
 
 
 def _resume_compatible(manifest: dict, args, dataset_hash: str, selection_hash, pmids):
@@ -282,6 +318,7 @@ def _resume_compatible(manifest: dict, args, dataset_hash: str, selection_hash, 
         "model": manifest.get("model", {}).get("id") == args.model,
         "model_key": manifest.get("model", {}).get("model_key") == (args.model_key or args.model),
         "revision": manifest.get("model", {}).get("requested_revision") == args.revision,
+        "model_kind": manifest.get("model", {}).get("requested_kind") == args.model_kind,
         "prompt": manifest.get("prompt", {}).get("version") == args.prompt_version,
         "prompt_hash": manifest.get("prompt", {}).get("contract_sha256")
         == prompt_contract_sha256(args.prompt_version),
@@ -310,9 +347,8 @@ def main(argv=None) -> int:
     )
     if not records:
         raise SystemExit("No records matched the requested selection/paper IDs")
-    missing_targets = [str(row["pmid"]) for row in records if not row.get("target_genes")]
-    if missing_targets:
-        raise SystemExit("A2 requires labelled target genes; missing for: " + ", ".join(missing_targets))
+    for row in records:
+        validate_target_scope(row)
 
     model_key = args.model_key or args.model
     root = Path(args.output_root) / model_slug(args.model)
@@ -342,7 +378,8 @@ def main(argv=None) -> int:
 
     if args.resume and not args.run_id:
         raise SystemExit("--resume requires an explicit --run-id")
-    archive_legacy_outputs(root, LATEST_TEST_DIR)
+    if args.run_id and (Path(args.run_id).name != args.run_id or args.run_id in {".", ".."}):
+        raise SystemExit("--run-id must be a single filename component")
     run_id = args.run_id or make_run_id(args.experiment_name or "task1-a2-per-gene")
     run_dir = root / "runs" / run_id
     manifest_path = run_dir / "manifest.json"
@@ -382,8 +419,6 @@ def main(argv=None) -> int:
                 "Existing A2 run generation configuration differs for: "
                 + ", ".join(mismatched_generation)
             )
-        manifest["status"] = "running"
-        manifest.setdefault("resume_events", []).append(utc_now())
     else:
         manifest = {
             "schema_version": EXPERIMENT_SCHEMA_VERSION,
@@ -423,6 +458,43 @@ def main(argv=None) -> int:
             "source": source_snapshot(),
             "software": software_snapshot(),
         }
+    def make_prompt(record, gene):
+        return build_task1_single_gene_prompt(record, gene, section_mode=args.section_mode,
+                                              prompt_version=args.prompt_version)
+
+    def is_reusable(record, index, gene, transcript):
+        pmid = str(record["pmid"])
+        folder = _call_dir(run_dir, pmid, index, gene)
+        expected = {"run_id": run_id, "pmid": pmid, "model": args.model, "model_key": model_key,
+                    "test": "A", "section_mode": args.section_mode, "target_gene": gene,
+                    "call_index": index, "prompt_version": args.prompt_version,
+                    "prompt_contract_sha256": prompt_contract_sha256(args.prompt_version)}
+        return reusable_call(folder/"metadata.json", folder/"prompt.txt", folder/"raw.txt",
+                             folder/"parsed.json", transcript, model_key, expected)
+
+    def merge_options(record):
+        generation = manifest["generation"]
+        settings = {key: generation[key] for key in ("max_input_tokens","max_new_tokens","temperature",
+                    "top_p","top_k","repetition_penalty","no_repeat_ngram_size","seed")}
+        settings.update(device=generation["actual_device"], dtype=generation["actual_dtype"])
+        return dict(run_dir=run_dir, record=record, run_id=run_id, model_id=args.model,
+                    model_key=model_key, prompt_version=args.prompt_version, requested_revision=args.revision,
+                    resolved_revision=manifest["model"]["resolved_revision"], section_mode=args.section_mode,
+                    generation_config=settings)
+
+    bind_prompt_set(manifest["prompt"], (
+        (prompt_transcript(make_prompt(record, gene)), _call_dir(run_dir, str(record["pmid"]), index, gene) / "metadata.json")
+        for record in records for index, gene in enumerate(record["target_genes"], 1)
+    ), resume=args.resume)
+    if args.resume and not args.overwrite and manifest.get("status") == "completed":
+        if all(is_reusable(r, i, g, prompt_transcript(make_prompt(r, g)))
+               for r in records for i, g in enumerate(r["target_genes"], 1)):
+            repairs = sum(restore_merged_view(**merge_options(r)) for r in records)
+            print(f"Verified completed A2 run {run_id}: {total_calls} calls, {repairs} paper views rebuilt")
+            return 0
+    archive_legacy_outputs(root, LATEST_TEST_DIR)
+    if args.resume:
+        manifest.setdefault("resume_events", []).append(utc_now())
     manifest["status"] = "loading_model"
     atomic_json(manifest_path, manifest)
     print(f"run_id={run_id}")
@@ -434,7 +506,7 @@ def main(argv=None) -> int:
         device=args.device,
         dtype=args.dtype,
         revision=(
-            manifest.get("model", {}).get("resolved_revision")
+            (manifest.get("model", {}).get("resolved_revision") or args.revision)
             if args.resume else args.revision
         ),
         max_input_tokens=args.max_input_tokens,
@@ -473,46 +545,26 @@ def main(argv=None) -> int:
     for paper_index, record in enumerate(records, 1):
         pmid = str(record["pmid"])
         paper_metadata_path = run_dir / "metadata" / f"{pmid}.json"
-        paper_parsed_path = run_dir / "parsed" / f"{pmid}.json"
-        if args.resume and not args.overwrite and paper_metadata_path.is_file() and paper_parsed_path.is_file():
-            prior_paper = json.loads(paper_metadata_path.read_text(encoding="utf-8"))
-            prior_counts = prior_paper.get("call_counts", {})
-            paper_calls_complete = (
-                int(prior_counts.get("completed") or 0)
-                == int(prior_counts.get("expected") or len(record["target_genes"]))
-                and int(prior_counts.get("failed_or_missing") or 0) == 0
-            )
-            if paper_calls_complete:
-                invocation["skipped_papers"] += 1
-                invocation["skipped_calls"] += len(record["target_genes"])
-                print(f"[{paper_index}/{len(records)}] {pmid}: skipped completed paper")
-                continue
-
         for call_index, gene in enumerate(record["target_genes"], 1):
             overall_index += 1
             folder = _call_dir(run_dir, pmid, call_index, gene)
             call_metadata_path = folder / "metadata.json"
             call_parsed_path = folder / "parsed.json"
-            if args.resume and not args.overwrite and call_metadata_path.is_file() and call_parsed_path.is_file():
-                prior_call = json.loads(call_metadata_path.read_text(encoding="utf-8"))
-                if prior_call.get("status") in {"valid", "invalid"}:
-                    invocation["skipped_calls"] += 1
-                    print(
-                        f"[{overall_index}/{total_calls}] {pmid} gene={gene}: "
-                        "skipped completed call"
-                    )
-                    continue
             projected = _project_record(record, gene)
-            prompt = build_task1_single_gene_prompt(
-                record, gene, section_mode=args.section_mode,
-                prompt_version=args.prompt_version,
-            )
+            prompt = make_prompt(record, gene)
             transcript = prompt_transcript(prompt)
             prompt_hash = sha256_text(transcript)
+            if args.resume and not args.overwrite and is_reusable(record, call_index, gene, transcript):
+                invocation["skipped_calls"] += 1
+                print(f"[{overall_index}/{total_calls}] {pmid} gene={gene}: skipped completed call")
+                continue
             atomic_text(folder / "prompt.txt", transcript)
             started_at = utc_now()
+            raw_saved = False
             try:
                 raw, generation = generator.generate(prompt)
+                atomic_text(folder / "raw.txt", raw)
+                raw_saved = True
                 parsed_raw = parse_json_response(raw)
                 parsed = normalize_response(parsed_raw)
                 visible_projected = {
@@ -523,7 +575,6 @@ def main(argv=None) -> int:
                     parsed_raw, visible_projected, test="A", raw_text=raw
                 )
                 status = "valid" if validation["valid"] else "invalid"
-                atomic_text(folder / "raw.txt", raw + "\n")
                 atomic_json(call_parsed_path, {model_key: parsed})
                 call_metadata = {
                     "schema_version": EXPERIMENT_SCHEMA_VERSION,
@@ -549,7 +600,9 @@ def main(argv=None) -> int:
                     "prompt_sha256": prompt_hash,
                     "prompt_file": str((folder / "prompt.txt").relative_to(run_dir)),
                     "raw_file": str((folder / "raw.txt").relative_to(run_dir)),
+                    "raw_sha256": sha256_text(raw),
                     "parsed_file": str(call_parsed_path.relative_to(run_dir)),
+                    "parsed_sha256": sha256_file(call_parsed_path),
                     "max_input_tokens": args.max_input_tokens,
                     "max_new_tokens": args.max_new_tokens,
                     "parse_error": isinstance(parsed_raw, dict)
@@ -567,6 +620,7 @@ def main(argv=None) -> int:
                 )
             except Exception as exc:
                 invocation["failed_calls"] += 1
+                call_parsed_path.unlink(missing_ok=True)
                 error = {
                     "timestamp": utc_now(),
                     "run_id": run_id,
@@ -580,6 +634,8 @@ def main(argv=None) -> int:
                     "error_type": type(exc).__name__,
                     "error": str(exc),
                 }
+                if raw_saved:
+                    error.update(raw_file=str((folder / "raw.txt").relative_to(run_dir)), raw_sha256=sha256_text(raw))
                 atomic_json(
                     call_metadata_path,
                     {
@@ -596,29 +652,7 @@ def main(argv=None) -> int:
                     f"FAILED: {type(exc).__name__}: {exc}"
                 )
 
-        response, paper_metadata, prompt_text, raw_text = merge_paper_calls(
-            run_dir=run_dir,
-            record=record,
-            run_id=run_id,
-            model_id=args.model,
-            model_key=model_key,
-            prompt_version=args.prompt_version,
-            requested_revision=args.revision,
-            resolved_revision=generator.resolved_revision,
-            section_mode=args.section_mode,
-            generation_config={
-                "max_input_tokens": args.max_input_tokens,
-                "max_new_tokens": args.max_new_tokens,
-                "temperature": args.temperature,
-                "top_p": args.top_p,
-                "top_k": args.top_k,
-                "repetition_penalty": args.repetition_penalty,
-                "no_repeat_ngram_size": args.no_repeat_ngram_size,
-                "seed": args.seed,
-                "device": generator.device,
-                "dtype": str(generator.dtype),
-            },
-        )
+        response, paper_metadata, prompt_text, raw_text = merge_paper_calls(**merge_options(record))
         atomic_json(paper_metadata_path, paper_metadata)
         atomic_json(output_dir / f"{pmid}.json", {model_key: response})
         atomic_text(raw_dir / f"{pmid}.txt", raw_text)

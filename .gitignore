@@ -17,8 +17,17 @@ env/
 .env
 .env.*
 !.env.example
+.envrc
+*.env
 *.pem
 *.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+service-account*.json
+client_secret*.json
 *.gguf
 *.safetensors
 *.bin
@@ -28,7 +37,21 @@ env/
 # Full local source data and generated research artifacts
 /data/raw/
 /data/prepared/
+/data/inbox/*
+!/data/inbox/README.md
 /outputs/
+
+# Local review state and copies of downloads outside outputs/
+*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.sqlite-*
+*.db-wal
+*.db-shm
+CurateBench-*-r*.json
+CurateBench-*-r*.md
+CurateBench-*.zip
+task1_gold24_*.zip
 
 # Compatibility links and legacy paths for existing experiment manifests
 /prepared_data/
@@ -61,3 +84,5 @@ env/
 *.log
 *.tmp
 *.temp
+*.swp
+*~

@@ -7,6 +7,7 @@ import json
 import os
 import time
 from pathlib import Path
+from threading import Lock
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from uuid import uuid4
@@ -16,7 +17,7 @@ from curatebench_evaluation import load_prepared_papers
 from .codex_pilot import DATASET, TRACKS, VERSION, ReplayBackend, run_track
 from .experiment import atomic_json, sha256_text, utc_now
 from .export_subset import _selection_pmids
-from .hf_inference import model_slug, prompt_transcript
+from .hf_inference import model_slug, prompt_transcript, validate_target_scope
 from .prompts import build_task1_prompt, build_task1_single_gene_prompt
 
 
@@ -34,12 +35,12 @@ def _decoding_settings(model: str) -> dict:
     return {"temperature": TEMPERATURE, "top_p": TOP_P}
 
 
-def _sail_api_key() -> str:
+def _sail_api_key(root: Path | None = None) -> str:
     key_name = "SAIL_API_KEY"
     value = os.environ.get(key_name, "").strip()
     if value:
         return value
-    env_path = Path(__file__).resolve().parents[1] / ".env"
+    env_path = (root or Path(__file__).resolve().parents[1]) / ".env"
     if not env_path.is_file():
         return ""
     for line in env_path.read_text(encoding="utf-8-sig").splitlines():
@@ -93,11 +94,12 @@ def _prompt_messages(prompt: str) -> list[dict]:
 
 def _extract(
     prompt: str, model: str, *, api_key: str, tier: str, reasoning_effort: str,
+    max_completion_tokens: int = MAX_COMPLETION_TOKENS,
 ) -> tuple[str, dict]:
     payload = {
         "model": model,
         "messages": _prompt_messages(prompt),
-        "max_completion_tokens": MAX_COMPLETION_TOKENS,
+        "max_completion_tokens": max_completion_tokens,
         "service_tier": tier,
     }
     if model != KIMI_MODEL:
@@ -134,7 +136,8 @@ def _extract(
     }
 
 
-def _flex_results(track, model, label, pmids, papers, api_key, reasoning_effort):
+def _flex_results(track, model, label, pmids, papers, api_key, reasoning_effort, *,
+                  max_completion_tokens=MAX_COMPLETION_TOKENS):
     requests = {}
     for pmid in pmids:
         record = papers[pmid]
@@ -149,7 +152,7 @@ def _flex_results(track, model, label, pmids, papers, api_key, reasoning_effort)
         for prompt in prompts:
             transcript = prompt_transcript(prompt)
             params = {"model": model, "input": _prompt_messages(transcript),
-                      "max_output_tokens": MAX_COMPLETION_TOKENS}
+                      "max_output_tokens": max_completion_tokens}
             if model != KIMI_MODEL:
                 params.update(_decoding_settings(model))
             if reasoning_effort != "default":
@@ -226,12 +229,16 @@ def main() -> None:
     parser.add_argument("--selection", type=Path)
     parser.add_argument("--paper-id", action="append", default=[])
     parser.add_argument("--tier", choices=("asap", "balanced", "flex"), default="asap")
+    parser.add_argument("--max-completion-tokens", type=int, default=MAX_COMPLETION_TOKENS,
+                        help="Completion budget per call, including reasoning (default: %(default)s)")
     parser.add_argument("--reasoning-effort", choices=("none", "minimal", "low", "default"), default="minimal")
     parser.add_argument("--workers", type=int, choices=(1, 2), default=1)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--execute", action="store_true", help="Send live extraction requests to Sail")
     mode.add_argument("--list-models", action="store_true", help="List the models available to your Sail API key")
     args = parser.parse_args()
+    if args.max_completion_tokens < 1:
+        parser.error("--max-completion-tokens must be a positive integer")
 
     if args.list_models or args.execute:
         api_key = _sail_api_key()
@@ -253,37 +260,53 @@ def main() -> None:
             parser.error(f"PMIDs outside the frozen sample: {sorted(missing)}")
         pmids = tuple(dict.fromkeys(args.paper_id or selected))
         tracks = tuple(dict.fromkeys(args.tracks))
+        if any(track != "B" for track in tracks):
+            for pmid in pmids:
+                validate_target_scope(papers[pmid])
         scope = args.selection.stem if args.selection else "gold8"
         label = args.label or f"sail_{model_slug(args.model)}_{scope if not args.paper_id else '_'.join(pmids)}"
+        if not args.label and args.max_completion_tokens != MAX_COMPLETION_TOKENS:
+            label += f"_cap{args.max_completion_tokens}"
         if Path(label).name != label or label in {"", ".", ".."}:
             parser.error("--label must be a single filename component")
         calls = sum(
             len(papers[pmid]["target_genes"]) if track == "A2" else 1
             for track in tracks for pmid in pmids
         )
-        print(f"{args.model}: {len(pmids)} papers, {calls} calls, tier={args.tier}, cap={MAX_COMPLETION_TOKENS}, label={label}", flush=True)
+        print(f"{args.model}: {len(pmids)} papers, {calls} calls, tier={args.tier}, "
+              f"cap={args.max_completion_tokens}, label={label}", flush=True)
         if not args.execute:
             print("Dry run. Add --execute to call Sail.")
             return
 
         for track in tracks:
             if args.tier == "flex":
-                results = _flex_results(track, args.model, label, pmids, papers, api_key, args.reasoning_effort)
+                results = None
+                batch_lock = Lock()
                 endpoint, transport = "batches", "Frozen Task 1 roles submitted to the Sail Responses batch API."
 
                 def generate(prompt, model):
+                    nonlocal results
+                    with batch_lock:
+                        if results is None:
+                            results = _flex_results(
+                                track, model, label, pmids, papers, api_key, args.reasoning_effort,
+                                max_completion_tokens=args.max_completion_tokens,
+                            )
                     return results[sha256_text(prompt)]
             else:
                 endpoint = "chat/completions"
                 transport = "Frozen Task 1 system and user text sent as separate Chat Completions roles."
 
                 def generate(prompt, model):
-                    return _extract(prompt, model, api_key=api_key, tier=args.tier, reasoning_effort=args.reasoning_effort)
+                    return _extract(prompt, model, api_key=api_key, tier=args.tier,
+                                    reasoning_effort=args.reasoning_effort,
+                                    max_completion_tokens=args.max_completion_tokens)
 
             backend = ReplayBackend(
                 name="Sail Research", output_slug="Sail", extract=generate,
                 generation={
-                    "max_new_tokens": MAX_COMPLETION_TOKENS, **_decoding_settings(args.model),
+                    "max_new_tokens": args.max_completion_tokens, **_decoding_settings(args.model),
                     "top_k": None, "seed": None,
                     "reasoning_effort": args.reasoning_effort, "service_tier": args.tier,
                 },

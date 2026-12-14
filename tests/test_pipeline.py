@@ -400,7 +400,7 @@ class InferencePipelineTests(unittest.TestCase):
                 )
             self.assertEqual(resumed_manifest["summary"]["generated"], 1)
             self.assertEqual(resumed_manifest["summary"]["valid"], 1)
-            self.assertEqual(resumed_manifest["summary"]["this_invocation"]["skipped"], 1)
+            self.assertEqual(resumed_manifest, manifest)
             self.assertFalse((run_dir.parent / "legacy-unversioned").exists())
 
     def test_filtered_inference_rejects_evidence_from_hidden_sections(self):

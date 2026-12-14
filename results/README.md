@@ -1,12 +1,32 @@
 # Results
 
-This directory versions experiment reports, score tables, and selected
-audit-ready artifacts. Full generated runs remain local under ignored
-`outputs/`, but the [eight-paper pilot bundle](experiments/task1_gold8_budgeted_20261016/bundle/bundle_manifest.json)
-and [two-paper pilot bundle](experiments/task1_two_paper_pilot_20261016/bundle/bundle_manifest.json)
-include exact prompts, raw and parsed responses, per-paper scores, and
-review decisions for their fixed samples. Historical links marked “local only”
-still require the corresponding local artifacts.
+## Choose a report
+
+- The [December offline replay](experiments/2026-12-13_gold24_exact_replay.md)
+  checks the 576 paper-level exact results against the current evaluator.
+- The [24-paper Gold comparison](experiments/task1_multimodel_gold24_20261117/three-track/README.md)
+  covers eight models across blind extraction (B), a supplied gene list (A1)
+  and a separate call for each supplied gene (A2). Its
+  [score table](experiments/task1_multimodel_gold24_20261117/three-track/scores.csv)
+  labels the sample, track, scoring stage and reference scope. Select
+  `cohort=pooled` and `scope=all` to compare all three tracks on the same
+  24 papers. `exact` contains direct matches and `fact_reviewed` includes
+  accepted semantic matches.
+- The [eight-paper pilot](experiments/task1_gold8_budgeted_20261016/README.md)
+  and [two-paper pilot](experiments/task1_two_paper_pilot_20261016/README.md)
+  include prompts, raw and parsed responses, per-paper scores, and individual
+  judge decisions. Open either in the [workbench](../docs/WORKBENCH.md) to
+  inspect the evidence behind a score.
+
+The November comparison used the historical `top_one_v1` matching policy.
+New evaluations use `exact_first_all_pairs_v2`, which submits all remaining
+same-gene, same-category candidate pairs after exact matching. Compare reviewed
+scores within one policy. See [matching and review](../docs/PIPELINE.md#annotation-state-and-fact-matching).
+
+Full generated runs live in the Git-ignored `outputs/` directory. To reproduce
+the 24-paper comparison on another machine, see the
+[study archive transfer guide](../data/README.md#restore-the-gold24-study)
+and the [archived run plan](experiments/task1_multimodel_gold24_20261117/three-track/run_plan.json).
 
 ## Reference values
 
@@ -15,11 +35,6 @@ exploratory GPT examples transcribed from the project slides. These are
 reference examples, not scores on the same Qwen pilot subset.
 
 ## Recorded experiments
-
-The [budgeted eight-paper Gold A1/A2/B pilot](experiments/task1_gold8_budgeted_20261016/README.md)
-has a frozen sample, all 33 model calls, exact scoring, complete recorded
-Codex-assisted semantic review, and a shareable artifact bundle. It is **not**
-a 468-paper benchmark result.
 
 | Experiment | Report | Compact metrics |
 |---|---|---|
@@ -33,14 +48,10 @@ a 468-paper benchmark result.
 | 2026-10-15 A1/A2 decomposition prototype, PMID 12847081 | [Controlled comparison](experiments/2026-10-15_qwen35-2b_a1-vs-a2_pmid12847081.md) | [CSV](experiments/2026-10-15_qwen35-2b_a1-vs-a2_pmid12847081.csv) |
 | 2026-10-16 Task 1 pipeline audit and Qwen prompt/decoding diagnostics | [Audit and pilot notes](experiments/2026-10-16_qwen35_task1_audit.md) | [CSV](experiments/2026-10-16_qwen35_task1_audit.csv) |
 
-The earlier pilots report deterministic pre-judge scores. The eight- and
-two-paper pilots additionally report separately recorded, complete
-Codex-assisted review; neither is an independent API judge or a full-benchmark
-result. The older
-three-request Qwen self-judge smoke test validated execution only. A1/A2
-compares multi-gene and per-gene targeted extraction; B adds blind gene
-discovery on the same papers. Track definitions and fair denominators are in
-[`docs/EXPERIMENT_TRACKS.md`](../docs/EXPERIMENT_TRACKS.md).
+The September and early October pilots report deterministic scores. The
+two- and eight-paper pilots include a separately recorded Codex-assisted
+review. Each report identifies its own sample within the 468-paper Gold set.
+See [experiment tracks](../docs/EXPERIMENT_TRACKS.md) for scoring denominators.
 
 ## Generated evaluation artifacts
 

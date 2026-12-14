@@ -4,6 +4,69 @@ CurateBench keeps small schema examples in Git and the full research dataset
 locally. The source data is preserved separately from the normalized input
 used by every model.
 
+To add new papers to the local workbench, put text, JSON or JSONL files in
+[inbox/](inbox/README.md) and select **More → Sync local files**. Input files
+in that folder and local workbench edits are excluded from Git.
+
+## Share the inputs for an experiment
+
+| Goal | Files needed on the receiving machine |
+|---|---|
+| Inspect a paper and its saved predictions | Clone the repository and open the [workbench](../docs/WORKBENCH.md). The two- and eight-paper pilots include the paper text, annotations, model outputs and judge decisions. |
+| Review all eight models from the November study | Restore the [Gold24 study archive](#restore-the-gold24-study) into the same repository revision. |
+| Run the same 24 papers with a new model | Pair the tracked [PMID selection](../results/experiments/task1_multimodel_gold24_20261117/selection.json) with the matching `gold24.jsonl` described below. |
+| Run a new selection from the 1,297 papers | Copy `data/prepared/papers.jsonl` and its `manifest.json` to the same paths. The frozen Gold and Balanced selections are in Git. |
+| Rebuild normalized facts from source | Stage the raw inputs listed under [Full local dataset](#full-local-dataset) and run notebook 01. |
+
+### Restore the Gold24 study
+
+On the machine holding the original runs, create the transfer ZIP from the
+repository root.
+
+```bash
+python3 -m curatebench.study_handoff pack
+```
+
+Share `outputs/handoff/task1_gold24_20261117.zip` (about 24 MB) and the printed
+SHA-256 through the project's shared storage. The ZIP contains the paper inputs,
+prediction artifacts, evaluations and judge records identified by the
+[study plan](../results/experiments/task1_multimodel_gold24_20261117/three-track/run_plan.json).
+Each collaborator keeps their own environment and workbench database.
+
+On the receiving machine, open a checkout of the same revision and run the
+following from its root. Replace the example path with the downloaded ZIP.
+
+```bash
+python3 -m curatebench.study_handoff restore /path/to/task1_gold24_20261117.zip
+python3 -m curatebench.workbench
+```
+
+Restore checks the archive and the expected study inputs before adding missing
+files under `outputs/`. A different local file at a required path stops the
+restore. Open the [workbench](../docs/WORKBENCH.md) to browse the paper-level
+results. Notebook 04 can use the study plan to regenerate the original score
+tables in a fresh output directory.
+
+### Transfer only the paper inputs
+
+For the [24-paper study](../results/experiments/task1_multimodel_gold24_20261117/three-track/README.md),
+the repository includes the reports, selection and [dataset hashes](../results/experiments/task1_multimodel_gold24_20261117/dataset_provenance.json).
+The prepared subset is about 1.2 MB. A collaborator with the normalized dataset
+can generate it from the repository root.
+
+```bash
+python3 -m curatebench.export_subset \
+  --selection results/experiments/task1_multimodel_gold24_20261117/selection.json \
+  --output outputs/benchmark_inputs/task1_multimodel_gold24_20261117/gold24.jsonl
+```
+
+Transfer `gold24.jsonl` and the adjacent `gold24.manifest.json` together through
+the project's shared storage. Check the JSONL SHA-256 against
+`gold24.output.dataset_sha256` in the tracked dataset hashes. Use the same
+relative paths on both machines. Notebook 02 reads these inputs for a new
+run. Reconstructing the original model comparison also requires the saved
+evaluation states and reviews named in its [run plan](../results/experiments/task1_multimodel_gold24_20261117/three-track/run_plan.json).
+
 ## Included in Git
 
 | Directory | Contents |
@@ -13,10 +76,9 @@ used by every model.
 | `processed/` | Two representative disease-annotation/ground-truth files |
 | `ontologies/` | Disease, expression, and evidence ontology JSON references |
 
-`processed/` contains the original disease-specific exports retained in Git;
-they are byte-identical to the corresponding local files under `raw/`. It is
-**not** the normalized dataset read by the current inference pipeline; that
-dataset is `prepared/` below.
+`processed/` contains the original disease-specific exports retained in Git.
+The current inference pipeline reads normalized JSONL from `samples/` or
+`prepared/`.
 The sample bundle can be used to inspect the original schema after cloning.
 The normalized [two-paper pilot JSONL](samples/task1_pilot_2papers_20261016.jsonl)
 can also be passed directly to the current inference and evaluation runners,

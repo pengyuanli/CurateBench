@@ -1,20 +1,43 @@
-# Documentation
+# CurateBench documentation
 
-| Document | Purpose |
+## Start with a saved result
+
+From the repository root, run `python3 -m curatebench.workbench` and open
+[the local workbench](http://127.0.0.1:8765). Use **Choose paper** to find
+**PMID 21906946**. Under **Change result**, choose **Qwen3.5-2B** and
+**Supplied gene list (A1)**, then open the result with judge review. For `lipl-4`, compare
+the exact match for “intestine” with the reviewed match between
+“hypodermal seam cells” and “seam cell”. Both examples ship with the repository.
+
+| Goal | Where to start |
 |---|---|
-| [PIPELINE.md](PIPELINE.md) | Setup, data preparation, inference, experiment records, scoring, and judging |
-| [EXPERIMENT_TRACKS.md](EXPERIMENT_TRACKS.md) | Open, targeted, and per-gene conditions and fair-comparison rules |
-| [BUDGETED_PILOT.md](BUDGETED_PILOT.md) | Fixed eight-paper Gold pilot: A1/B/A2 commands, resume, scoring, and model substitution |
-| [data/README.md](../data/README.md) | Data layout, samples versus full local data, and PMID/truth correspondence |
-| [notebooks/README.md](../notebooks/README.md) | Numbered research workflow and reference/legacy notebooks |
-| [results/README.md](../results/README.md) | Recorded experiment reports and compact score tables |
-| [Two-paper A1/A2/B pilot](../results/experiments/task1_two_paper_pilot_20261016/README.md) | Complete sample-to-report demonstration with raw outputs and recorded semantic review |
+| Check a prediction against the paper, add an annotation or record a verdict | [Paper review workbench](WORKBENCH.md) |
+| Read the eight-model comparison | [24-paper Gold report](../results/experiments/task1_multimodel_gold24_20261117/three-track/README.md) · [All reports](../results/README.md) |
+| Transfer the November study to a new machine | [Pack and restore the 24-paper study](../data/README.md#restore-the-gold24-study) |
+| Reproduce a small experiment | [Eight-paper pilot](BUDGETED_PILOT.md) · [Saved predictions and decisions](../results/experiments/task1_gold8_budgeted_20261016/README.md) |
+| Prepare a new dataset or share an existing selection | [Data and handoff](../data/README.md) |
+| Run extraction, scoring, review and comparisons | [Research notebooks](../notebooks/README.md) · [Command-line workflow](PIPELINE.md) |
+| Choose a gene scope and scoring denominator | [Experiment tracks](EXPERIMENT_TRACKS.md) |
+
+## Modify the prototype
+
+The workbench runs locally with Python and plain HTML, CSS and JavaScript. Start with [your own paper](WORKBENCH.md#start-with-your-own-papers) or open a saved result.
+
+| Change | Source |
+|---|---|
+| Page layout, styling and interactions | [HTML](../curatebench/workbench_static/index.html), [CSS](../curatebench/workbench_static/style.css), [JavaScript](../curatebench/workbench_static/app.js) |
+| Paper import, annotation revisions and review exports | [Inbox](../curatebench/workbench_inbox.py), [curation store](../curatebench/workbench_curation.py), [HTTP handlers](../curatebench/workbench.py) |
+| Model connection and one-paper jobs | [Chat adapter](../curatebench/chat_endpoint.py), [workbench jobs](../curatebench/workbench_jobs.py) |
+| Task instructions and extraction | [Prompt builders](../curatebench/prompts.py), [shared runner](../curatebench/codex_pilot.py), [local inference](../curatebench/hf_inference.py), [per-gene inference](../curatebench/per_gene_inference.py) |
+| Matching, judge and reporting | [Evaluation](../curatebench_evaluation.py), [single-case judge](../curatebench/judge_runner.py), [shared judge](../curatebench/codex_pilot_review.py), [track comparison](../curatebench/compare_experiments.py) |
+
+Refresh the browser after editing static files. Restart the server or notebook kernel after editing Python modules. Give new experimental conditions a fresh run label and output directory. Run `python3 -m unittest discover -s tests` from the repository root to check the changes offline.
 
 ## Reference material
 
 - [BioCurateBench slides](reference/BioCurateBench_20260412.pptx)
 - [Alliance annotation field guide](<reference/Alliance data annotations explained.docx>)
 
-The reference files are retained for context. The numbered notebooks and
-pipeline documentation describe the maintained implementation; dated reports
-preserve the setup and findings of each recorded experiment.
+The numbered notebooks use the current evaluator. Dated reports record the
+protocol used for each experiment. See [fact matching](PIPELINE.md#annotation-state-and-fact-matching)
+for the difference between historical and current review policies.

@@ -1,293 +1,99 @@
 # CurateBench
 
-**Evaluating language models on evidence-based, ontology-aligned biocuration tasks**
+CurateBench evaluates how well language models turn biomedical papers into structured gene annotations. The first study pairs full-text *C. elegans* articles with curated Alliance and WormBase records. It asks two questions. Can a model identify the relevant genes on its own? How much does a supplied gene list help it recover the curated facts?
 
-CurateBench is a benchmark for measuring how well language models support real
-biocuration workflows. It combines Alliance of Genome Resources/WormBase
-annotations, biomedical ontologies, and PMC full text to test whether models can
-extract structured gene facts and locate the experimental evidence supporting
-those facts.
+The **review workbench** lets a curator compare an annotation with a model prediction, locate the cited passage and record a verdict. The **research notebooks** run the same extraction and evaluation code across papers and models.
 
-The initial benchmark focuses on *C. elegans* and supports comparable,
-transparent evaluation across model families.
+**[Open the research guide](docs/README.md)** · [Eight-model results](results/experiments/task1_multimodel_gold24_20261117/three-track/README.md) · [Data and transfer instructions](data/README.md)
 
-## Motivation
+## Review your first paper
 
-Biocuration turns claims in primary literature into structured,
-ontology-backed database records. A curator must read the paper, identify a
-gene–concept relationship, find the supporting experiment, select an ontology
-term and evidence code, and preserve publication provenance. CurateBench maps
-that workflow into benchmark tasks with structured outputs and auditable
-evidence.
-
-```text
-Alliance/WormBase annotations + ontologies + PMC BioC full text
-                              │
-                              ▼
-                     Benchmark examples
-                              │
-                 ┌────────────┴────────────┐
-                 ▼                         ▼
-       Task 1: fact extraction   Task 2: evidence retrieval
-                 │                         │
-                 └────────────┬────────────┘
-                              ▼
-          Deterministic metrics + LLM/curator review
-```
-
-## Background and references
-
-Relevant resources:
-
-- [Virtual Biocuration Conference Series 2026 program](https://www.biocuration.org/events/biocuration2026-virtual/)
-- [CurateBench presentation, Part 3](https://www.youtube.com/watch?v=jXHmHHLp9q0&t=1956s)
-- [Project slides](docs/reference/BioCurateBench_20260412.pptx)
-- [AI in biocuration: challenges, opportunities, and a roadmap for sustainable integration](https://doi.org/10.1093/bioadv/vbag102)
-
-## Benchmark tasks
-
-### Task 1 — ontology-aligned fact extraction
-
-Given a full-text paper, extract structured gene annotations for biological
-process, molecular function, cellular component, expression, disease relevance,
-interactions, and pathways. Each prediction includes the gene, an
-ontology-aligned statement, its category, and verbatim supporting sentences.
-
-Primary metrics are precision, recall, F1, correct gene–term pairing, category
-correctness, and ontology specificity.
-
-### Task 2 — evidence retrieval and grounding
-
-Given a curated gene–ontology fact and its source paper, retrieve the sentence
-or sentences that support the fact. Evaluation distinguishes direct
-experimental support from background statements and unsupported or hallucinated
-evidence.
-
-Primary metrics are evidence faithfulness (1–10), direct experimental-support
-rate, background-only rate, and hallucinated-evidence rate.
-
-Task 3, evidence-supported database-ready generation, remains part of the
-broader roadmap but is outside the current Task 1/Task 2 workflow.
-
-## Data
-
-The complete local build aligns **1,297 papers** with curated annotations and
-BioC full text. It preserves two frozen benchmark selections:
-
-| Set | Papers | Use | Selection characteristics |
-|---|---:|---|---|
-| Gold | 468 | Task 1 fact extraction | ≥5 annotations, ≥3 categories, expression capped at 100 |
-| Balanced | 812 | Task 2 evidence retrieval | 3–50 annotations, ≥2 categories, text ≤80k characters |
-
-| Set | Disease | Biological process | Cellular component | Molecular function | Expression | Avg. annotations/paper |
-|---|---:|---:|---:|---:|---:|---:|
-| Gold | 34/468 | 444/468 | 427/468 | 305/468 | 409/468 | 20.1 |
-| Balanced | 47/812 | 633/812 | 594/812 | 362/812 | 615/812 | 13.6 |
-
-Each ground-truth record includes a gene identifier/name, relation, ontology ID
-and label, evidence code, PMID, and aligned paper text. A repository-sized
-source/annotation sample is available in
-[`data/samples/Alliance_Groundtruth_wb_20260125_selected.json`](data/samples/Alliance_Groundtruth_wb_20260125_selected.json),
-and [eight-paper](data/samples/task1_gold8_budgeted_20261016.jsonl) and
-[two-paper](data/samples/task1_pilot_2papers_20261016.jsonl) normalized samples
-support complete A1/A2/B reruns after cloning. Selection manifests are
-under [`data/selection/`](data/selection/).
-
-GitHub contains samples, selections, ontology references, and bounded
-eight- and two-paper experiment bundles. The full raw corpus, complete
-normalized dataset, and model weights remain local. For the full benchmark,
-obtain the source data
-and place it under `data/raw/` using the layout in
-[`data/README.md`](data/README.md), then prepare `data/prepared/`. The
-tracked normalized samples can be run without downloading the full corpus.
-
-The source annotations come from the
-[Alliance of Genome Resources downloads](https://www.alliancegenome.org/downloads)
-and are aligned with Gene Ontology, Disease Ontology, WormBase Anatomy Ontology,
-and Evidence & Conclusion Ontology.
-
-## Reproducible workflow
-
-Use the numbered research notebooks to configure runs, inspect examples, and
-display result tables. Their Python modules provide the same workflow from the
-command line, so there is one implementation to maintain.
-
-| Stage | Research notebook | Implementation | Local output |
-|---|---|---|---|
-| Prepare normalized data | [01_prepare_data](notebooks/01_prepare_data.ipynb) | [`data_pipeline.py`](curatebench/data_pipeline.py) | `data/prepared/` |
-| Run extraction | [02_run_inference](notebooks/02_run_inference.ipynb) | [`hf_inference.py`](curatebench/hf_inference.py), [`per_gene_inference.py`](curatebench/per_gene_inference.py) | `outputs/inference/` |
-| Score and review | [03_evaluate](notebooks/03_evaluate.ipynb) | [`curatebench_evaluation.py`](curatebench_evaluation.py), [`judge_runner.py`](curatebench/judge_runner.py) | `outputs/evaluation/` |
-| Compare runs | [04_compare](notebooks/04_compare.ipynb) | [`compare_tracks.py`](curatebench/compare_tracks.py), [`compare_experiments.py`](curatebench/compare_experiments.py) | `outputs/evaluation/` |
-
-Build the normalized dataset once, then change the Hugging Face model identifier
-for subsequent inference runs. The versioned task contract in
-[`prompts.py`](curatebench/prompts.py) fixes the statement templates, output
-schema, ontology requirements, and evidence rules. Each run saves its rendered
-prompts, untouched raw responses, parsed outputs, validation, decoding settings,
-timing, token counts, and data/code hashes.
+With Python 3.11 or newer, run this command from the repository root or the extracted project folder. Browsing saved results requires only the Python standard library and works offline.
 
 ```bash
-python -m curatebench.data_pipeline
-
-python -m curatebench.hf_inference \
-  --model Qwen/Qwen3.5-2B \
-  --model-kind multimodal \
-  --limit 1 \
-  --dry-run
+python3 -m curatebench.workbench
 ```
 
-Setup, Apple Silicon commands, Llama authentication, resuming, and output
-formats are documented in [`docs/PIPELINE.md`](docs/PIPELINE.md).
+1. Open [CurateBench on this computer](http://127.0.0.1:8765). Use **Choose paper** to find PMID **21906946**.
+2. In **Change result**, choose **Qwen3.5-2B**, **Supplied gene list (A1)** and the version with judge review. Search for `lipl-4` and select the “seam cell” row.
+3. **Show in article** highlights the passage. **Back to review** returns to the same row. **Match** and **No match** save a local decision. Stop the server with Ctrl-C when finished.
 
-### Extraction conditions
+The Git checkout includes **eight sample papers** with saved predictions and the **24-paper study reports**. To browse all 24 papers and eight models in the workbench, [restore the study archive](data/README.md#restore-the-gold24-study) or use the full project package. New studies can start from [your own papers and model connection](docs/WORKBENCH.md#start-with-your-own-papers).
 
-| Track | Gene information supplied | Calls per paper | Purpose |
-|---|---|---|---|
-| B: open extraction | None | One | Discover genes and extract their facts |
-| A1: targeted extraction | All target genes | One | Extract facts for a supplied gene list |
-| A2: targeted per-gene extraction | One target gene at a time | One per target | Measure the effect of splitting the target list |
+![CurateBench showing the reference, prediction, judge rationale and source evidence for lipl-4](docs/images/workbench-review.png)
 
-The main research comparison is targeted versus open extraction on the same
-papers. A1/A2 is a separate decomposition experiment. Shared prompt content and
-evaluation rules remain fixed; the gene-scope instruction records each condition.
-See [`docs/EXPERIMENT_TRACKS.md`](docs/EXPERIMENT_TRACKS.md).
+## Choose a workflow
 
-Earlier data, GPT, and Claude notebooks are preserved under
-[`notebooks/reference/`](notebooks/reference/). Earlier Ollama and legacy
-evaluation notebooks are under [`notebooks/legacy/`](notebooks/legacy/);
-[`local_model_benchmark.py`](local_model_benchmark.py) supports that earlier
-Ollama workflow. New experiments use the numbered notebooks and tracked runners.
+| Goal | Start here |
+|---|---|
+| Review a collaborator’s prediction | **More → Import paper or review** in the [workbench](docs/WORKBENCH.md#exchange-a-review) |
+| Start an independent study | [Add papers, save annotations and run your own model](docs/WORKBENCH.md#start-with-your-own-papers) |
+| Load new papers or find a notebook result | **More → Sync local files** and the [folder guide](docs/WORKBENCH.md#sync-local-files) |
+| Reproduce the full 24-paper study | [Restore the study archive](data/README.md#restore-the-gold24-study), then [replay the exact evaluation](docs/PIPELINE.md#replay-a-saved-comparison) |
+| Test another model or dataset | [Numbered notebooks](notebooks/README.md) or [command-line workflow](docs/PIPELINE.md) |
+| Understand how matches count | [Evaluation protocol](docs/PIPELINE.md#annotation-state-and-fact-matching) and [experiment tracks](docs/EXPERIMENT_TRACKS.md) |
+| Change the interface or experiment logic | [Source files and checks](docs/README.md#modify-the-prototype) |
+| Read past experiments | [Reports and artifacts](results/README.md) |
 
-### Task 1 Gold comparisons
+## What the benchmark measures
 
-The [24-paper three-track comparison](results/experiments/task1_multimodel_gold24_20261117/three-track/README.md)
-reports blind gene discovery and fact extraction alongside A1 and A2. The
-[initial five-model pilot](results/experiments/task1_multimodel_gold24_20261117/README.md)
-also includes A1 citation review.
+**Task 1 · Fact extraction.** For each gene, the model proposes ontology-aligned statements and supporting sentences. Five reference categories contribute to fact scores — biological process, molecular function, cellular component, gene expression and disease relevance. Interactions, pathways and modifiers are retained for inspection. The evaluator matches the gene, category and normalized term. Relation-sensitive scoring is a separate research question.
 
-The [Codex–Qwen comparison](results/experiments/task1_codex_vs_qwen_20261117/README.md)
-replays the same 33 Task 1 prompts with GPT-6.2-Sol through Codex. It reports
-paired scores and documents the generation settings of each backend.
+| Track | What the model receives | Calls per paper |
+|---|---|---|
+| B · Blind | Article only. The model discovers the genes. | One |
+| A1 · Gene list | Article and all target genes together | One |
+| A2 · Per gene | Article and one target gene at a time | One per target, merged per paper |
 
-The [eight-paper report](results/experiments/task1_gold8_budgeted_20261016/README.md)
-documents 33 Qwen3.5-2B calls on a frozen, purposively selected Gold subset:
-A1 (all supplied genes), A2 (one supplied gene per call), and B (blind). It
-separates exact matching from complete, recorded Codex-assisted semantic
-review, and reports format failures, token caps, time, and gene discovery next
-to Task 1 scores. The [exact-match comparison](results/experiments/task1_gold8_budgeted_20261016/bundle/comparison/exact/report.md)
-and [reviewed comparison](results/experiments/task1_gold8_budgeted_20261016/bundle/comparison/report.md)
-are available separately. The [artifact bundle](results/experiments/task1_gold8_budgeted_20261016/bundle/bundle_manifest.json)
-contains the prompts, raw/parsed responses, run manifests, per-paper tables,
-and review decisions. The sample is a reproducibility demonstration, **not**
-a score for all 468 Gold papers. The [runbook](docs/BUDGETED_PILOT.md) shows
-how to repeat the tracks with another model.
+For a fair comparison, use the same PMIDs, input text, prompt contract, decoding settings and scoring policy. Report all-reference precision, recall and F1 for the three tracks. A1 and A2 also support a target-only comparison. The [prompt contract](curatebench/prompts.py) and [track definitions](docs/EXPERIMENT_TRACKS.md) document what changes across conditions.
 
-### Two-paper A1/A2/B pilot
+**Task 2 · Evidence retrieval.** The research goal is to locate experimental evidence for a supplied curated fact. The current workflow checks model-proposed citations against the article and supports semantic evidence review. Standalone retrieval from supplied facts and database-ready generation remain research directions.
 
-The [auditable pilot report](results/experiments/task1_two_paper_pilot_20261016/README.md)
-compares all three conditions on the same two PMC papers using Qwen3.5-2B,
-full text, one versioned prompt contract, and one decoding configuration.
-It includes a [prepared input sample](data/samples/task1_pilot_2papers_20261016.jsonl),
-[strict comparison](results/experiments/task1_two_paper_pilot_20261016/bundle/comparison/exact/report.md),
-[reviewed comparison](results/experiments/task1_two_paper_pilot_20261016/bundle/comparison/report.md),
-and a [source-preserving artifact bundle](results/experiments/task1_two_paper_pilot_20261016/bundle/bundle_manifest.json)
-with prompts, raw responses, per-call metadata, evaluation tables, and review
-decisions. The exact-label score was 0 TP in all tracks; after recorded
-semantic review, A1 found 0 facts, A2 found 2, and blind B found 1 (24 scored
-reference facts across these two papers). All three conditions also had an
-output-cap failure on the longer paper. These numbers demonstrate the workflow
-and its failure modes, not a model ranking or full-Gold result.
+## Results and scoring versions
 
-## Evaluation
+The [November study](results/experiments/task1_multimodel_gold24_20261117/three-track/README.md) covers **24 Gold papers, 329 reference facts, eight extractors and 760 model calls**. Its reviewed results used `top_one_v1`. Current evaluations reserve exact matches, review every remaining same-gene and same-category pair, then assign equivalent pairs one-to-one (`exact_first_all_pairs_v2`).
 
-[`curatebench_evaluation.py`](curatebench_evaluation.py) provides deterministic
-fact matching, evidence-in-document checks, section classification, aggregation,
-and application of external judge decisions. The provider-neutral evaluation
-notebook exports ambiguous fact pairs and evidence-support questions as JSONL,
-allowing an independent model judge or recorded manual review to be used without
-rerunning model inference.
+| Mean fact F1 across the eight models | B | A1 | A2 |
+|---|---:|---:|---:|
+| [Exact matches, verified by offline replay](results/experiments/2026-12-13_gold24_exact_replay.md) | 10.00% | 12.35% | 13.56% |
+| [Historical semantic review, v1](results/experiments/task1_multimodel_gold24_20261117/three-track/scores.csv) | 12.70% | 16.08% | 17.68% |
 
-The implemented deterministic Task 1 score currently matches gene, category,
-and ontology term; relation-sensitive scoring remains a separate metric to
-build. Its evidence-in-document checks are diagnostics on Task 1 predictions,
-not yet the standalone curated-fact Task 2 evaluation described above. Test A
-reports both target-gene-scope and historical all-ground-truth scores.
+On these 24 papers, mean exact F1 was highest when each call focused on a single gene. That method required 47 extraction calls per model, compared with 24 for each of the other methods. The December replay verified all 576 paper-level exact scores. The 5,631 candidate pairs generated under v2 still need their own semantic review.
 
-Database ground truth may be incomplete, so deterministic false positives and
-semantic near-matches should be reviewed before publication. Deterministic and
-judge-adjusted metrics are reported separately.
+## Data and project structure
 
-Completed Qwen pilots and machine-readable summaries are indexed in
-[`results/README.md`](results/README.md). The 67-paper pilot and one-paper
-A1/A2 comparison are deterministic pre-judge experiments. The two-paper
-three-track pilot adds a complete Codex-assisted review of exported requests,
-with individual reasons and strict/reviewed scores kept separate. The
-eight-paper pilot extends that workflow to a larger but still nonrepresentative
-sample. A three-request Qwen self-judge smoke test checked execution only; it is not an
-independent benchmark result.
+The full local build aligns 1,297 papers with Alliance of Genome Resources and WormBase annotations and PMC BioC text. The two frozen selections overlap. Gold contains 468 papers for fact extraction, and Balanced contains 812 papers for evidence studies. [Data sources, samples and selection criteria](data/README.md)
 
-### Exploratory results from the project slides
+| Path | Role |
+|---|---|
+| [data/](data/README.md) | Selections, normalized samples and ontology references |
+| [curatebench/](curatebench/) | Preparation, prompts, runners, judge, comparisons and local workbench |
+| [curatebench_evaluation.py](curatebench_evaluation.py) | Matching, evidence checks, scoring and judge application |
+| [local_model_benchmark.py](local_model_benchmark.py) | Compatibility entry point for the [earlier Ollama notebooks](notebooks/legacy/README.md) |
+| [notebooks/](notebooks/README.md) | Four maintained stages plus historical and reference notebooks |
+| [results/](results/README.md) | Published studies, compact audit bundles and [slide reference values](results/baselines/slide-reference.csv) |
+| [docs/](docs/README.md) | Protocol, setup, examples and research background |
+| [tests/](tests/) | Offline unit and integration checks |
+| `outputs/` | Local model runs, evaluation artifacts, review database and transfer packages. Git ignores this directory. |
 
-Task 1 fact counts for PMID 18316409:
+The browser saves annotation revisions and human verdicts in `outputs/workbench/curation.sqlite3`. Use [Export review](docs/WORKBENCH.md#exchange-a-review) to exchange a paper and its decisions. Each collaborator keeps a private `.env` and a separate review database.
 
-| Model | Biological processes | Molecular functions | Interactions | Pathways | Disease relevance | Expression | Total facts |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| GPT-o1 | 2 | 0 | 0 | 2 | 3 | 4 | 11 |
-| GPT-5 | 9 | 0 | 0 | 0 | 0 | 10 | 19 |
-| GPT-4o | 2 | 0 | 2 | 0 | 2 | 2 | 8 |
-
-Task 2 judge results shown in the slides:
-
-| Model | Facts | Avg. best faithfulness | Any experimental evidence | Any hallucinated evidence |
-|---|---:|---:|---:|---:|
-| GPT-5 | 14 | 7.857 | 1.000 | 0.143 |
-| GPT-4o | 14 | 8.071 | 0.929 | 0.286 |
-
-These are exploratory examples from the project slides, not full benchmark
-scores. The values and their source are recorded in
-[`results/baselines/slide-reference.csv`](results/baselines/slide-reference.csv).
-
-## Repository layout
-
-```text
-curatebench/   shared data, prompts, inference, logging, judge, and comparison code
-notebooks/     numbered research workflow; reference/ and legacy/ notebooks
-data/          tracked samples/selections/ontologies; local raw/ and prepared/
-outputs/       local inference and evaluation artifacts (ignored)
-results/       versioned experiment summaries and slide-reference metrics
-docs/          pipeline/experiment documentation; background material in reference/
-tests/         automated checks using small fixtures and simulated model responses
-```
-
-Large corpora and full generated outputs remain local and are excluded by
-`.gitignore`; the bounded eight- and two-paper audit bundles are versioned in `results/`.
-Existing local experiments are retained under `outputs/`. Compatibility links
-at `prepared_data`, `local_outputs`, and `evaluation_outputs` keep historical
-manifest paths usable on this machine; those links are not part of a Git clone.
-
-## Quick start
+### Batch analysis
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 jupyter lab
 ```
 
-Open `notebooks/01_prepare_data.ipynb`, then follow notebooks 02–04. Notebook
-02 defaults to the committed two-paper sample and has model execution disabled;
-change `MODEL` to test another compatible Hugging Face model (and adjust
-`MODEL_KIND` or `DEVICE` when its architecture or hardware requires it), then
-explicitly enable the run. Notebook 03 reads scores and review
-requests; notebook 04 displays the three-track comparison. Install
-`requirements-inference.txt` when running local Hugging Face models; it is
-optional for browsing saved data and tables. Start with a dry run and one PMID
-before scaling. API credentials, when needed, belong in
-environment variables; `.env.example` lists example variable names.
+Start with [01 Prepare data](notebooks/01_prepare_data.ipynb), then [02 Inference](notebooks/02_run_inference.ipynb), [03 Evaluation](notebooks/03_evaluate.ipynb) and [04 Comparison](notebooks/04_compare.ipynb). The default cells inspect saved examples. [Connect your own extraction and judge models](docs/WORKBENCH.md#connect-your-own-model) through a local `.env` file for both the workbench and notebooks. Local Hugging Face inference uses [additional dependencies](requirements-inference.txt).
 
-## Reproducibility
+Run the offline checks with `python3 -m unittest discover -s tests`.
 
-For every comparison, preserve the exact model identifier and version, prompt,
-decoding parameters, benchmark selection, raw per-PMID responses, evaluation
-code version, judge model and prompt, and run date. All compared models should
-receive the same source documents and task definition.
+## Research background
+
+- [Project slides](docs/reference/BioCurateBench_20260412.pptx) and [Alliance annotation field guide](<docs/reference/Alliance data annotations explained.docx>)
+- [Virtual Biocuration Conference program](https://www.biocuration.org/events/biocuration2026-virtual/) and [CurateBench presentation, Part 3](https://www.youtube.com/watch?v=jXHmHHLp9q0&t=1956s)
+- [AI in biocuration, challenges, opportunities, and a roadmap for sustainable integration](https://doi.org/10.1093/bioadv/vbag102)
+- [Alliance of Genome Resources downloads](https://www.alliancegenome.org/downloads)

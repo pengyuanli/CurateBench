@@ -13,10 +13,11 @@ with the numbered notebooks in [`notebooks/`](../notebooks/README.md):
 4. [`04_compare.ipynb`](../notebooks/04_compare.ipynb) — A1/A2 and A1/A2/B
    comparisons on shared PMIDs, with score and cost tables.
 
-These notebooks call shared Python functions rather than duplicating the
-pipeline. The equivalent command-line steps follow below. Full source data,
-prepared records, and generated outputs are local-only; see
-[`data/README.md`](../data/README.md) for setup after cloning.
+The notebooks and command-line tools use the same Python modules. To work with
+new articles, [export selected workbench annotations](../notebooks/README.md#use-papers-from-the-workbench)
+or provide a prepared JSONL file and a PMID selection. The full source-data
+build below is optional. See the [data guide](../data/README.md) for the files
+included in Git and the larger collections stored separately.
 
 ## 1. Prepare the data
 
@@ -336,16 +337,93 @@ complete relation-sensitive Task 1 score. Test B has no target-scoped score.
 The tracked evaluator also saves `evaluation_state.json`, so judge decisions
 can be applied without rerunning inference or reconstructing CSV types.
 
-### Run an LLM judge
+### Annotation state and fact matching
 
-The judge runner supports a resumable local Hugging Face backend and the OpenAI
-Responses API. For a small local wiring test:
+Use `annotation_status: "pending"` for a paper awaiting curation, including a
+partially annotated paper. Its predictions are retained and its fact scores are
+blank. A reviewed paper with zero reference facts uses `annotation_status: "complete"`
+and `facts: []`. For existing records without an explicit status, usable
+reference facts imply a scored paper and an empty reference implies pending.
+Duplicate PMIDs are rejected. Use a new evaluation directory for a changed
+reference or scoring policy.
+
+The current evaluator uses `exact_first_all_pairs_v2`. It reserves exact
+gene/category/ordered-term matches, then exports every remaining candidate
+pair within the same gene and category. The judge determines equivalence for
+each pair. Maximum-cardinality one-to-one assignment determines which accepted
+pairs count as TP. A reference and a prediction can each contribute at most
+one TP. See `candidate_decisions.jsonl` for individual verdicts and assignments.
+The November Gold report used `top_one_v1`. Its published scores and decisions
+belong to that protocol. Notebook 03 and the tracked evaluator's
+`--candidate-policy` option can reproduce the historical matching policy in a
+separate output directory.
+
+New decisions include `request_id` and `request_sha256`. The latter binds the
+candidate to its run, track, paper and annotations. Each applied review records
+its task scope and source/table hashes. Notebook 03's shared review uses
+a persistent case cache across tracks and runs for identical judge cases with
+the same rubric and model configuration. The stored verdict is a model
+assessment. Human adjudication can be recorded as a separate review.
+
+Notebook 03 can re-evaluate an existing extraction in a fresh directory.
+Resuming a completed extraction first verifies the rendered prompts and
+archived responses. A verified, intact run can be reused without loading
+model weights or regenerating replies. Notebook 04's matched-model cell
+writes `report.md` with the fact scores, scoring policy, sample coverage and
+links to the CSV tables. Point the output at a new local directory when using
+a published run plan.
+
+### Replay a saved comparison
+
+The [Gold24 offline check](../results/experiments/2026-12-13_gold24_exact_replay.md)
+uses the saved model outputs. First [restore the study inputs and runs](../data/README.md#restore-the-gold24-study)
+if they are absent. From the repository root, choose a fresh local destination.
 
 ```bash
+python3 -m curatebench.replay_evaluations \
+  --plan results/experiments/task1_multimodel_gold24_20261117/three-track/run_plan.json \
+  --output-dir outputs/evaluation/gold24_replay
+```
+
+The command verifies archived source fingerprints, selected PMIDs and prediction
+statements. It writes a new run plan, exact scores, per-paper tables, judge
+requests and `report.md`. Reload the workbench or choose **More → Sync local files**
+to discover the new plan. Compare the exact scores with the published exact rows. The new
+candidate set requires a separate review under the current policy.
+
+### Preview a SAIL completion-budget comparison
+
+Use [notebook 02](../notebooks/02_run_inference.ipynb) or the command below after
+restoring Gold24. It previews 24 B calls and sends zero model requests.
+
+```bash
+python3 -m curatebench.sail_inference \
+  --tracks B --model moonshotai/Kimi-K3.1-Pro \
+  --dataset outputs/benchmark_inputs/task1_multimodel_gold24_20261117/gold24.jsonl \
+  --selection results/experiments/task1_multimodel_gold24_20261117/selection.json \
+  --tier asap --reasoning-effort minimal --max-completion-tokens 4096
+```
+
+Repeat with `zai-org/GLM-5.3-Flash`. The reference runs used 2,048 completion
+tokens per call. Keep the sample, prompt, service tier and reasoning effort
+fixed. The runner uses a new default run label for the changed budget. Check
+the call count before enabling `--execute` or `RUN_INFERENCE`. Report the
+fraction hitting the cap, parse failures and all-paper F1 at each budget.
+
+### Run an LLM judge
+
+The judge runner supports local Hugging Face models, the OpenAI Responses API
+and [a configured Chat Completions model](WORKBENCH.md#connect-your-own-model).
+For the last option, set `JUDGE_BACKEND = "chat"` in notebook 03. The CLI
+example below uses a local model on Apple Silicon. Replace the example
+evaluation directory with the path printed by notebook 02 or 03.
+
+```bash
+EVALUATION_DIR=outputs/evaluation/my_study_a1
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
 python -m curatebench.judge_runner \
-  --bundle outputs/evaluation/<run-id>/judge_prompt_bundle.jsonl \
-  --output-dir outputs/evaluation/<judge-run-id> \
+  --bundle "$EVALUATION_DIR/judge_prompt_bundle.jsonl" \
+  --output-dir "$EVALUATION_DIR/judge_preview_3" \
   --backend hf \
   --model Qwen/Qwen3.5-2B \
   --model-kind multimodal \
@@ -354,13 +432,17 @@ python -m curatebench.judge_runner \
   --limit 3
 ```
 
-Apply completed decisions with:
+To apply the preview decisions to this evaluation, use the same terminal.
+The workbench reads `judged/` alongside the exact scores. A three-case preview
+may leave other candidates pending. For a full run, omit `--limit` and use
+a new judge output directory such as `judge_run/` for both commands.
 
 ```bash
 python curatebench_evaluation.py apply-judge \
-  --evaluation-dir outputs/evaluation/<run-id> \
-  --decisions outputs/evaluation/<judge-run-id>/decisions.jsonl \
-  --output-dir outputs/evaluation/<judge-run-id>/applied
+  --evaluation-dir "$EVALUATION_DIR" \
+  --decisions "$EVALUATION_DIR/judge_preview_3/decisions.jsonl" \
+  --review-task task1_fact_equivalence \
+  --output-dir "$EVALUATION_DIR/judged"
 ```
 
 A self-judge run checks execution; label it separately from independent review.

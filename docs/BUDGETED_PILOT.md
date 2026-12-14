@@ -1,14 +1,20 @@
-# Budgeted Task 1 pilot: eight Gold papers
+# Task 1 pilot on eight Gold papers
 
 This fixed subset is an intermediate reproducibility check between the
 [two-paper pilot](../results/experiments/task1_two_paper_pilot_20261016/README.md)
-and the 468-paper Gold benchmark; it is **not** a full-Gold score. The
+and the 468-paper Gold benchmark. The
 [selection](../data/selection/task1_gold8_budgeted_20261016.json),
 [prepared records](../data/samples/task1_gold8_budgeted_20261016.jsonl), and
 [export manifest](../data/samples/task1_gold8_budgeted_20261016.manifest.json)
 are versioned together. There are eight PMIDs and 17 listed target genes.
-The records include reference facts for evaluation, but the inference prompt
-renders only paper text and, for A1/A2, target gene names—not those facts.
+The extraction prompt includes paper text and, for A1/A2, target gene names.
+The evaluator reads the reference facts from the same prepared records.
+
+To inspect the existing outputs, open the [paper review workbench](WORKBENCH.md)
+or [saved experiment](../results/experiments/task1_gold8_budgeted_20261016/README.md).
+The commands below generate a new experiment. Each run ID identifies one
+set of inputs and settings. Use a fresh ID for a new configuration and carry
+it through the inference and scoring commands.
 
 | Condition | Input gene scope | Model calls |
 | --- | --- | ---: |
@@ -120,13 +126,13 @@ format validity and output caps alongside precision, recall, and F1. If A2
 has not completed, retain the A1/B evaluations; do not silently compare
 different PMID sets as though they were the full three-track pilot.
 
-Semantic equivalence and evidence faithfulness require a **separate reviewed
-decision file**, with a reason per decision. `judge_requests.jsonl` is a
-review queue, not a completed judge result. Follow the
+The current evaluator uses `exact_first_all_pairs_v2`. Historical pilot
+decisions belong to their original candidate list. For a new evaluation,
+use its own `judge_requests.jsonl` queue and save each semantic verdict with
+its reason. Follow the
 [judge workflow](PIPELINE.md#run-an-llm-judge), then use `apply-judge` and
 pass all three `--*-judged` paths to `compare_experiments`. Keep exact and
-reviewed scores separate, and label Codex-assisted review as such, not as an
-independent API judge.
+reviewed scores separate and record the judge model and review method.
 
 For a shareable GitHub artifact, use
 [`curatebench.publish_experiment`](../curatebench/publish_experiment.py) to

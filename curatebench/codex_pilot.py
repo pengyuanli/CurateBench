@@ -55,6 +55,19 @@ class ReplayBackend:
     provenance: dict
 
 
+def recorded_generation(manifest: dict) -> dict:
+    """Read legacy settings without changing immutable run files."""
+    values = dict(manifest.get("generation") or {})
+    model = manifest.get("model") or {}
+    # The original Sail Kimi adapter recorded an assumed default even though
+    # both chat and batch requests omitted top_p. Preserve explicit settings.
+    if (model.get("backend") == "Sail Research"
+            and model.get("id") in {"moonshotai/Kimi-K3.1-Pro", "moonshotai/Kimi-K3"}
+            and values.get("temperature") is None and values.get("top_p") == 0.95):
+        values["top_p"] = None
+    return values
+
+
 def _codex_extract(prompt: str, model: str) -> tuple[str, dict]:
     started_at = utc_now()
     start = time.monotonic()
@@ -246,9 +259,13 @@ def run_track(
         old_contract = {k: v for k, v in previous["prompt"].items() if k != "rendered_prompts_sha256"}
         if manifest["prompt"] != old_contract:
             raise ValueError(f"Cannot resume run with changed prompt: {run_id}")
-        for key in ("run_id", "model", "data", "generation", "transport", *backend.provenance):
+        for key in ("run_id", "model", "data", "transport", *backend.provenance):
             if manifest[key] != previous[key]:
                 raise ValueError(f"Cannot resume run with changed {key}: {run_id}")
+        if generation != recorded_generation(previous):
+            raise ValueError(f"Cannot resume run with changed generation: {run_id}")
+        # Keep the original metadata representation for existing A2 merges.
+        generation = previous["generation"]
         manifest = previous
 
     def merge_options(record):

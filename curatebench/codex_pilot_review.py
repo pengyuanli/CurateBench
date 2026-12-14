@@ -5,7 +5,8 @@ from __future__ import annotations
 import argparse
 import json
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from itertools import islice
 from pathlib import Path
 from random import Random
 
@@ -70,8 +71,12 @@ def run_review(label: str, model: str, workers: int, tracks: tuple[str, ...]) ->
 
 
 def review_states(source_states, dataset, root, model, workers, *, tasks=SUPPORTED_TASKS, case_cache=None,
-                  endpoint=None):
-    """Review matching paper sets from any number of extractors under one rubric."""
+                  endpoint=None, require_complete=False):
+    """Review matching paper sets from any number of extractors under one rubric.
+
+    Set require_complete for unattended runs. Incomplete batches then stop
+    the run after one retry. Reuse the same arguments to resume from cache.
+    """
     if not source_states or not tasks or set(tasks) - set(SUPPORTED_TASKS):
         raise ValueError("Choose saved evaluations and supported review tasks")
     states = {key: json.loads(path.read_text(encoding="utf-8")) for key, path in source_states.items()}
@@ -222,11 +227,27 @@ def review_states(source_states, dataset, root, model, workers, *, tasks=SUPPORT
             result[case_id] = cache.verdict(case_id, task, decision, origin={
                 "raw_file": str(raw_path), "raw_sha256": sha256_file(raw_path), "case_id": raw_index,
             })
+        if require_complete and len(decisions) != len(prompts):
+            raise RuntimeError(
+                f"Incomplete judge batch for PMID {pmid} after retry. "
+                f"Inspect {folder} before resuming with the same settings."
+            )
         return result
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        for decisions in pool.map(review, batches):
-            case_decisions.update(decisions)
+    # Bound submitted work so a failing provider or bad batch cannot leave a
+    # queue of paid requests behind. Already running workers finish and cache.
+    try:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            remaining = iter(batches)
+            active = {pool.submit(review, batch) for batch in islice(remaining, workers)}
+            while active:
+                done, active = wait(active, return_when=FIRST_COMPLETED)
+                for future in done:
+                    case_decisions.update(future.result())
+                active.update(pool.submit(review, batch) for batch in islice(remaining, len(done)))
+    except (Exception, KeyboardInterrupt):
+        atomic_json(manifest_path, {**receipt, "status": "interrupted", "judged": {}})
+        raise
 
     all_decisions = defaultdict(list)
     case_sources = []

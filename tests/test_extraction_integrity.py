@@ -132,6 +132,43 @@ class ExtractionIntegrityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"outside"):
             hf.select_records(self.dataset, {"1"},{"2"},1)
 
+    def test_kimi_sampling_defaults_and_immutable_resume(self):
+        from curatebench.workbench_data import _manifest_settings
+        selection = self.root / "selection.json"
+        selection.write_text(json.dumps([paper()["pmid"]]))
+        args = ["sail", "--execute", "--dataset", str(self.dataset), "--selection", str(selection),
+                "--model", sail_inference.KIMI_MODEL, "--label", "defaults", "--tracks", "A2"]
+        reply = {"choices": [{"message": {"content": "[]"}, "finish_reason": "stop"}]}
+        with contextlib.chdir(self.root), mock.patch.object(sail_inference, "_request", return_value=reply) as send, \
+                mock.patch.object(sail_inference, "_sail_api_key", return_value="offline"), \
+                mock.patch("sys.argv", args):
+            sail_inference.main()
+            self.assertEqual(send.call_count, 2)
+            for call in send.call_args_list:
+                self.assertTrue({"temperature", "top_p"}.isdisjoint(call.args[2]))
+            folder = Path("outputs/inference/Sail/runs/defaults_a2")
+            path = folder / "manifest.json"
+            manifest = json.loads(path.read_text())
+            self.assertIsNone(manifest["generation"]["top_p"])
+            # Recreate the original representation in the isolated fixture.
+            for file in (path, folder / "metadata" / (paper()["pmid"] + ".json")):
+                saved = json.loads(file.read_text())
+                saved.get("generation", saved)["top_p"] = .95
+                file.write_text(json.dumps(saved))
+            legacy = json.loads(path.read_text())
+            self.assertNotIn("top_p", _manifest_settings(legacy))
+            before = {p: p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+            send.reset_mock()
+            sail_inference.main()
+            send.assert_not_called()
+            self.assertEqual(before, {p: p.read_bytes() for p in folder.rglob("*") if p.is_file()})
+            legacy["generation"]["temperature"] = .2
+            self.assertEqual(_manifest_settings(legacy)["top_p"], .95)
+            path.write_text(json.dumps(legacy))
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                sail_inference.main()
+            send.assert_not_called()
+
     def test_sail_completion_budget_in_dry_run_and_unchanged_default_label(self):
         with mock.patch.object(sail_inference, "_sail_api_key", side_effect=AssertionError("unexpected key read")):
             for cap, suffix in [(None, "gold8"), ("4096", "gold8_cap4096")]:

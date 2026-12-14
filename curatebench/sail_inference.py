@@ -27,11 +27,13 @@ MAX_COMPLETION_TOKENS = 2048
 TEMPERATURE = 0.2
 TOP_P = 0.8
 KIMI_MODEL = "moonshotai/Kimi-K3.1-Pro"
+KIMI_MODELS = {KIMI_MODEL, "moonshotai/Kimi-K3"}
 
 
 def _decoding_settings(model: str) -> dict:
-    if model == KIMI_MODEL:
-        return {"temperature": None, "top_p": 0.95}
+    if model in KIMI_MODELS:
+        # Both endpoints omit the sampling parameters for these models.
+        return {"temperature": None, "top_p": None}
     return {"temperature": TEMPERATURE, "top_p": TOP_P}
 
 
@@ -94,7 +96,7 @@ def _prompt_messages(prompt: str) -> list[dict]:
 
 def _extract(
     prompt: str, model: str, *, api_key: str, tier: str, reasoning_effort: str,
-    max_completion_tokens: int = MAX_COMPLETION_TOKENS,
+    max_completion_tokens: int = MAX_COMPLETION_TOKENS, request=None,
 ) -> tuple[str, dict]:
     payload = {
         "model": model,
@@ -102,13 +104,13 @@ def _extract(
         "max_completion_tokens": max_completion_tokens,
         "service_tier": tier,
     }
-    if model != KIMI_MODEL:
+    if model not in KIMI_MODELS:
         payload.update(_decoding_settings(model))
     if reasoning_effort != "default":
         payload["reasoning_effort"] = reasoning_effort
     started_at = utc_now()
     start = time.monotonic()
-    response = _request("chat/completions", api_key, payload)
+    response = (request or _request)("chat/completions", api_key, payload)
     choices = response.get("choices") or []
     if len(choices) != 1 or not isinstance(choices[0].get("message"), dict):
         raise RuntimeError("Sail did not return one assistant message")
@@ -137,7 +139,8 @@ def _extract(
 
 
 def _flex_results(track, model, label, pmids, papers, api_key, reasoning_effort, *,
-                  max_completion_tokens=MAX_COMPLETION_TOKENS):
+                  max_completion_tokens=MAX_COMPLETION_TOKENS, request=None):
+    send = request or _request
     requests = {}
     for pmid in pmids:
         record = papers[pmid]
@@ -153,7 +156,7 @@ def _flex_results(track, model, label, pmids, papers, api_key, reasoning_effort,
             transcript = prompt_transcript(prompt)
             params = {"model": model, "input": _prompt_messages(transcript),
                       "max_output_tokens": max_completion_tokens}
-            if model != KIMI_MODEL:
+            if model not in KIMI_MODELS:
                 params.update(_decoding_settings(model))
             if reasoning_effort != "default":
                 params["reasoning"] = {"effort": reasoning_effort}
@@ -171,7 +174,7 @@ def _flex_results(track, model, label, pmids, papers, api_key, reasoning_effort,
         raise ValueError("Cannot resume a Sail batch with changed prompts or settings")
     if "batch_id" not in ledger:
         atomic_json(ledger_path, ledger)
-        response = _request("batches", api_key, payload, idempotency_key=ledger["idempotency_key"])
+        response = send("batches", api_key, payload, idempotency_key=ledger["idempotency_key"])
         ledger["batch_id"] = response["id"]
         atomic_json(ledger_path, ledger)
 
@@ -180,7 +183,7 @@ def _flex_results(track, model, label, pmids, papers, api_key, reasoning_effort,
     else:
         deadline = time.monotonic() + 3_720
         while time.monotonic() < deadline:
-            response = _request(f"batches/{ledger['batch_id']}", api_key)
+            response = send(f"batches/{ledger['batch_id']}", api_key)
             status = response["status"]
             atomic_json(folder / "progress.json", {
                 "status": status, "request_counts": response.get("request_counts"), "checked_at": utc_now(),

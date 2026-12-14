@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from curatebench.codex_pilot_review import review_states
 from curatebench.compare_tracks import compare_tracks
@@ -10,6 +10,7 @@ from curatebench.compare_models import compare_models
 from curatebench.compare_experiments import compare_experiments
 from curatebench.judge_runner import run_judge_bundle
 from curatebench.review_provenance import VerdictCache, verify_review
+from curatebench.sail_judge import SailJudgeEndpoint
 from curatebench_evaluation import apply_judge_decisions, bind_judge_requests, build_judge_prompt
 
 
@@ -34,6 +35,79 @@ def state_for(track, paper):
 
 
 class ReviewProvenanceTests(unittest.TestCase):
+    def test_sail_review_stops_dispatch_and_resumes_only_missing_cases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            papers, source = root / "papers.jsonl", root / "state.json"
+            articles = [{"pmid": str(i), "sections": [], "facts": []} for i in range(1, 4)]
+            papers.write_text("".join(json.dumps(p) + "\n" for p in articles))
+            state = {"run_rows": [], "fact_rows": [], "judge_requests": [], "evidence_rows": []}
+            for paper in articles:
+                pmid = paper["pmid"]
+                part = state_for("A1", paper)
+                for rows in part.values():
+                    for row in rows:
+                        row["pmid"] = pmid
+                        for key in ("prediction_id", "request_id", "ground_truth_id"):
+                            if row.get(key):
+                                row[key] += pmid
+                bind_judge_requests(part["judge_requests"], "A1", "A1", paper)
+                for key, rows in part.items():
+                    state[key].extend(rows)
+            source.write_text(json.dumps(state))
+            valid = json.dumps([{"case_id": 1, **VERDICT}])
+            send = Mock(side_effect=[
+                {"choices": [{"message": {"content": text}, "finish_reason": "stop"}]}
+                for text in (valid, "[]", "[]", valid, valid)
+            ])
+            endpoint = SailJudgeEndpoint("shared-judge", send)
+            review = root / "review"
+
+            def run():
+                review_states({("model", "A1"): source}, papers, review, "shared-judge", 1,
+                              endpoint=endpoint, require_complete=True, case_cache=root / "cache",
+                              tasks=("task1_fact_equivalence",))
+
+            with self.assertRaisesRegex(RuntimeError, "Incomplete judge batch for PMID 2"):
+                run()
+            self.assertEqual(send.call_count, 3)
+            self.assertEqual(json.loads((review / "manifest.json").read_text())["status"], "interrupted")
+            self.assertFalse((review / "model/A1/judge_summary.json").exists())
+            run()
+            self.assertEqual(send.call_count, 5)
+            folder = review / "model/A1"
+            summary = json.loads((folder / "judge_summary.json").read_text())
+            self.assertEqual(summary["recognized_decision_count"], 3)
+            verify_review(folder, state, source, summary)
+            run()
+            self.assertEqual(send.call_count, 5)
+
+    def test_sail_judge_binds_completion_options_and_records_only_usage(self):
+        send = Mock(return_value={
+            "choices": [{"message": {"content": "[]"}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 20, "completion_tokens": 10,
+                      "completion_tokens_details": {"reasoning_tokens": 3}},
+            "private_server_context": "do-not-save",
+        })
+        endpoint = SailJudgeEndpoint("judge", send)
+        raw, info = endpoint.judge("Review only these cases.", "judge")
+        self.assertEqual(raw, "[]")
+        self.assertEqual(info["input_tokens"], 20)
+        self.assertEqual(info["output_tokens"], 10)
+        self.assertEqual(info["reasoning_output_tokens"], 3)
+        self.assertNotIn("do-not-save", str(info))
+        settings = endpoint.judge_settings()
+        self.assertEqual(settings.pop("provider"), "sail_chat_completions")
+        send.assert_called_once_with({**settings, "messages": [
+            {"role": "user", "content": "Review only these cases."}]})
+        with self.assertRaises(ValueError):
+            endpoint.judge("case", "different-judge")
+        self.assertEqual(send.call_count, 1)
+        send.side_effect = RuntimeError("budget stop")
+        with self.assertRaisesRegex(RuntimeError, "budget stop"):
+            endpoint.judge("case", "judge")
+        self.assertEqual(send.call_count, 2)
+
     def test_bound_cases_share_one_verdict_and_reject_stale_results(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

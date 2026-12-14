@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Paper review · CurateBench</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div class="paper-heading">
+          <span id="pmid"></span>
+          <h1 id="title">Paper review</h1>
+        </div>
+        <nav aria-label="Paper actions">
+          <button id="library">Choose paper</button>
+          <button id="article" disabled>Read article</button>
+          <span id="result"></span>
+          <button id="change-run" hidden>Change result</button>
+          <button id="back" hidden>Back to review</button>
+          <details id="more">
+            <summary>More</summary>
+            <div class="actions">
+              <button id="annotations" disabled>Edit annotations</button>
+              <button id="export" disabled>Export review</button>
+              <button id="import">Import paper or review</button>
+              <button id="sync">Sync local files</button>
+              <hr />
+              <button id="details" disabled>Scores and run details</button>
+              <button id="compare" disabled>Compare results</button>
+              <button id="new-run" disabled>Run a model</button>
+            </div>
+          </details>
+        </nav>
+        <div id="message" role="status" aria-live="polite"></div>
+        <p id="warning" class="notice" hidden></p>
+      </header>
+      <div id="content" aria-busy="true"><p>Opening papers…</p></div>
+    </main>
+    <dialog id="modal" aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button id="close-modal" class="link">Close</button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <dialog id="reader" aria-labelledby="article-title">
+      <div class="article-controls">
+        <button id="return-facts" class="primary">Back to review</button>
+        <input type="search" id="source-search" aria-label="Search article" placeholder="Search in article" />
+        <small id="source-count" role="status"></small>
+      </div>
+      <article class="prose" tabindex="0" aria-label="Article text">
+        <h2 id="article-title"></h2>
+        <div id="sections"></div>
+      </article>
+    </dialog>
+  </body>
+</html>

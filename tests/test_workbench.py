@@ -75,6 +75,17 @@ class WorkbenchHTTPTests(unittest.TestCase):
         detail, _ = self.request("/api/paper", params=keys)
         return keys, detail
 
+    def test_study_reports_are_read_only_and_available_without_a_local_study(self):
+        with patch("subprocess.Popen", side_effect=AssertionError):
+            view, _ = self.request("/")
+            self.assertIn('src="/studies.js"', view)
+            script, headers = self.request("/studies.js")
+            self.assertIn("function studyView()", script)
+            self.assertEqual(headers.get_content_type(), "text/javascript")
+            data, _ = self.request("/api/studies")
+            self.assertEqual(data, dict(studies=[], limits=None, skipped=0))
+            self.assertEqual(self.app.jobs.list(), [])
+
     def test_private_model_connection_and_changed_settings(self):
         config = self.workspace / ".env"
         config.write_text("CURATEBENCH_BASE_URL=https://example.invalid/v1\n"
@@ -84,6 +95,7 @@ class WorkbenchHTTPTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True), patch("subprocess.Popen", side_effect=AssertionError):
             catalog, _ = self.request("/api/catalog")
             options = catalog["job_options"]
+            self.assertEqual(options["output_limits"], [1536, 2048, 4096])
             self.assertEqual([m["id"] for m in options["models"]], ["team/model-a", "team/model-b"])
             self.assertEqual(options["judge"], "team/reviewer")
             for private in ("fixture-private-key", "example.invalid"):
@@ -92,6 +104,8 @@ class WorkbenchHTTPTests(unittest.TestCase):
             job = {**keys, "paper_sha256": result["view"]["paper_sha256"], "action": "extract",
                    "model": "team/model-a", "confirm_live": True, "connection_revision": options["revision"]}
             for change in ({"model": "unknown"}, {"confirm_live": False}, {"backend": "chat"},
+                           {"max_completion_tokens": -1}, {"max_completion_tokens": True},
+                           {"max_completion_tokens": 12345}, {"max_completion_tokens": "2048"},
                            {"base_url": "http://localhost"}, {"judge_model": "other"}):
                 self.request("/api/jobs", data={**job, **change}, expected=400)
             config.write_text(config.read_text().replace("example.invalid", "changed.invalid"))

@@ -14,11 +14,13 @@ the exact match for “intestine” with the reviewed match between
 | Goal | Where to start |
 |---|---|
 | Check a prediction against the paper, add an annotation or record a verdict | [Paper review workbench](WORKBENCH.md) |
-| Read the eight-model comparison | [24-paper Gold report](../results/experiments/task1_multimodel_gold24_20261117/three-track/README.md) · [All reports](../results/README.md) |
+| Compare the same papers at 2,048 and 4,096 output tokens | [Study reports and per-paper scores](WORKBENCH.md#compare-output-limits-across-papers) |
+| Read the eight-model comparison | [Gold24 v2 review](../results/experiments/task1_gold24_reviewed_v2_20261214/README.md) · [All reports](../results/README.md) |
 | Transfer the November study to a new machine | [Pack and restore the 24-paper study](../data/README.md#restore-the-gold24-study) |
 | Reproduce a small experiment | [Eight-paper pilot](BUDGETED_PILOT.md) · [Saved predictions and decisions](../results/experiments/task1_gold8_budgeted_20261016/README.md) |
 | Prepare a new dataset or share an existing selection | [Data and handoff](../data/README.md) |
 | Run extraction, scoring, review and comparisons | [Research notebooks](../notebooks/README.md) · [Command-line workflow](PIPELINE.md) |
+| Monitor or resume the staged Gold study | [Study design, local reports and spending controls](GOLD_STUDY.md) |
 | Choose a gene scope and scoring denominator | [Experiment tracks](EXPERIMENT_TRACKS.md) |
 
 ## Modify the prototype
@@ -28,6 +30,7 @@ The workbench runs locally with Python and plain HTML, CSS and JavaScript. Start
 | Change | Source |
 |---|---|
 | Page layout, styling and interactions | [HTML](../curatebench/workbench_static/index.html), [CSS](../curatebench/workbench_static/style.css), [JavaScript](../curatebench/workbench_static/app.js) |
+| Saved experiments and study comparisons | [Paper snapshots](../curatebench/workbench_data.py), [verified comparison tables](../curatebench/workbench_reports.py), [study views and CSV export](../curatebench/workbench_static/studies.js) |
 | Paper import, annotation revisions and review exports | [Inbox](../curatebench/workbench_inbox.py), [curation store](../curatebench/workbench_curation.py), [HTTP handlers](../curatebench/workbench.py) |
 | Model connection and one-paper jobs | [Chat adapter](../curatebench/chat_endpoint.py), [workbench jobs](../curatebench/workbench_jobs.py) |
 | Task instructions and extraction | [Prompt builders](../curatebench/prompts.py), [shared runner](../curatebench/codex_pilot.py), [local inference](../curatebench/hf_inference.py), [per-gene inference](../curatebench/per_gene_inference.py) |

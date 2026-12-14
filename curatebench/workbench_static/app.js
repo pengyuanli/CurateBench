@@ -8,6 +8,27 @@ const esc = (value) =>
 const nice = (value) => String(value || '').replaceAll('_', ' ');
 const pct = (n) => (n == null ? '—' : (n * 100).toFixed(1) + '%');
 const tracks = { B: 'B · Blind', A1: 'A1 · Gene list', A2: 'A2 · Per gene' };
+const settingNames = {
+  prompt_version: 'Prompt version', section_mode: 'Article sections', max_input_tokens: 'Input limit',
+  temperature: 'Temperature', top_p: 'Top-p', top_k: 'Top-k', seed: 'Seed',
+  reasoning_effort: 'Reasoning effort', qwen_enable_thinking: 'Thinking enabled',
+  repetition_penalty: 'Repetition penalty', no_repeat_ngram_size: 'No-repeat n-gram size',
+  service_tier: 'Service tier', actual_device: 'Device', actual_dtype: 'Precision type',
+};
+const yesNo = v => v == null ? '—' : v ? 'Yes' : 'No';
+const precisePct = v => v == null ? '—' : (v * 100).toFixed(2) + '%';
+function compactTable(headers, rows, caption) {
+  const cell = v => '<td>' + esc(v ?? '—') + '</td>';
+  return `<div class="compact-scroll" tabindex="0" role="region" aria-label="${esc(caption)}">
+    <table class="compact-grid" aria-label="${esc(caption)}">
+    <thead><tr>${headers.map(k => '<th scope="col">' + esc(k) + '</th>').join('')}</tr></thead>
+    <tbody>${rows.map(row => '<tr>' + row.map(cell).join('') + '</tr>').join('')}</tbody></table></div>`;
+}
+function compareTabs(studies) {
+  return `<div class="segments compare-tabs" role="group" aria-label="Comparison scope">
+    <button id="single-paper" aria-pressed="${!studies}" ${state.detail ? '' : 'disabled'}>This paper</button>
+    <button id="study-reports" aria-pressed="${studies}">Study reports</button></div>`;
+}
 const labels = { TP: 'Matched', FP: 'No annotation match', FN: 'Missed by AI', UNSCORED: 'Unscored' };
 const categories = {
   biological_processes: 'Biological process',
@@ -111,34 +132,176 @@ function form(id, action) {
 const refreshCatalog = async () => {
   state.catalog = await api('catalog');
 };
+// Render a bounded page while searching the full collection. Keep the underlying
+// record with each row so filtering cannot change the identity of a selection.
+const pageSize = 10;
+function choiceList(list, search, entries, choose, include = () => true) {
+  const bar = document.createElement('div');
+  bar.className = 'choice-pages';
+  bar.innerHTML = '<small role="status"></small><button type="button">Previous</button><button type="button">Next</button>';
+  list.after(bar);
+  const [count, prev, next] = bar.children;
+  for (const row of entries)
+    row.key = [row.title, row.pmid ? 'PMID ' + row.pmid : row.info, row.search].join(' ').toLowerCase();
+  let matches, start;
+  function renderPage() {
+    const page = matches.slice(start, start + pageSize);
+    list.innerHTML = page.length
+      ? page.map((row, i) =>
+          `<li><button type="button" data-index="${i}" ${row.pmid ? `data-pmid="${esc(row.pmid)}"` : ''}
+           ${row.current ? 'aria-current="true"' : ''}>${esc(row.title)}
+           ${row.info ? `<small>${esc(row.info)}</small>` : ''}</button></li>`,
+        ).join('')
+      : '<li class="empty">No matches. Try another search or clear the filters.</li>';
+    list.scrollTop = 0;
+    const total = matches.length;
+    count.textContent = total > 1 ? `${start + 1}–${start + page.length} of ${total}` : total === 1 ? '1 match' : '';
+    prev.disabled = start === 0;
+    next.disabled = start + pageSize >= total;
+    prev.hidden = next.hidden = total <= pageSize;
+    bar.hidden = entries.length <= pageSize;
+  }
+  function filter(initial = false) {
+    const words = search.value.trim().toLowerCase().split(/\s+/);
+    matches = entries.filter((row) => include(row.item) && words.every((word) => row.key.includes(word)));
+    const index = initial ? matches.findIndex((row) => row.current) : 0;
+    start = Math.floor(Math.max(0, index) / pageSize) * pageSize;
+    renderPage();
+    if (initial && index > 0) list.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
+  }
+  prev.onclick = () => { start -= pageSize; renderPage(); };
+  next.onclick = () => { start += pageSize; renderPage(); };
+  search.oninput = () => filter();
+  search.onkeydown = (e) => {
+    if (e.isComposing) return;
+    if (e.key === 'Enter' && matches.length === 1) {
+      // Closing the picker restores focus to the opener before keypress.
+      e.preventDefault();
+      list.querySelector('button')?.click();
+    }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      list.querySelector('button')?.focus();
+    }
+  };
+  list.onclick = async (e) => {
+    const button = e.target.closest('button[data-index]');
+    if (!button) return;
+    try {
+      await choose(matches[start + Number(button.dataset.index)].item);
+    } catch (err) {
+      showError(err);
+    }
+  };
+  filter(true);
+  return () => filter();
+}
+
+// Short menus stay native. Long menus use the same searchable list as Choose
+// paper. Only a confirmed choice changes the original form or its dependent fields.
+function searchableSelect(id, title, describe = () => '') {
+  const select = $(id);
+  $(id + '-picker')?.remove();
+  select.oninvalid = null;
+  select.hidden = select.options.length - Number(select.options[0]?.value === '') > 8;
+  if (!select.hidden) return;
+  const button = document.createElement('button');
+  button.id = id + '-picker';
+  button.type = 'button';
+  button.className = 'open-picker';
+  button.setAttribute('aria-haspopup', 'dialog');
+  select.before(button);
+  function display() {
+    button.textContent = select.selectedOptions[0]?.textContent || title;
+    button.setAttribute('aria-label', title + ' · ' + button.textContent);
+  }
+  display();
+  button.onclick = () => {
+    const picker = document.createElement('dialog');
+    picker.id = 'choice-dialog';
+    picker.setAttribute('aria-labelledby', 'choice-title');
+    picker.innerHTML = `<div class="dialog-head"><h2 id="choice-title">${esc(title)}</h2>
+      <button class="link" type="button">Cancel</button></div>
+      <div class="choice-body"><input type="search" autofocus aria-label="Search choices" placeholder="Search by name or ID">
+      <ul class="paper-list"></ul></div>`;
+    document.body.append(picker);
+    picker.querySelector('button').onclick = () => picker.close();
+    picker.onclose = () => picker.remove();
+    picker.showModal();
+    const entries = [...select.options].filter((opt) => !opt.disabled && (!select.required || opt.value))
+      .map((opt) => ({ item: opt.value, title: opt.textContent, info: describe(opt.value),
+        search: opt.value, current: opt.selected }));
+    choiceList(picker.querySelector('ul'), picker.querySelector('input'), entries, (value) => {
+      picker.close();
+      if (select.value === value) return;
+      select.value = value;
+      display();
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  };
+  select.oninvalid = (e) => {
+    e.preventDefault();
+    button.click();
+  };
+}
 function protocol(r) {
   return r.policy === 'exact_first_all_pairs_v2' ? 'v2' : r.policy === 'top_one_v1' ? 'v1' : nice(r.policy);
 }
 function modelName(r) {
-  return (r.label || r.model)
+  // A model ID can have different display names across historical and local studies.
+  const label = runs().find(v => v.model === r.model && !v.received && v.label && v.label !== v.model)?.label;
+  return (label || r.label || r.model)
     .replace(/^[^/ ]+\//, '')
     .replace(/ \((?:Sail|Codex)\)$/i, '')
     .replace(/^Codex CLI \(default model\)/i, 'Unspecified model');
 }
+const tokenCount = (value) =>
+  value == null || value === '' || !Number.isFinite(Number(value)) ? '—' : Number(value).toLocaleString('en-US');
+const outputLimit = (r) => r?.settings?.max_new_tokens ?? null;
+const limitKey = (r) => String(outputLimit(r) ?? 'unknown');
+const limitText = (r) => outputLimit(r) == null ? 'Limit unrecorded' : tokenCount(outputLimit(r)) + ' tokens/call';
+function limitsFor(pool) {
+  const values = [...new Set(pool.map(limitKey))];
+  values.sort((a,b) => (Number(a) || Infinity) - (Number(b) || Infinity));
+  return values.map((key) => option(key, key === 'unknown' ? 'Not recorded' : tokenCount(key) + ' tokens')).join('');
+}
+function methodSummary(run) {
+  const s = run.settings || {};
+  return [
+    s.prompt_version && 'Prompt ' + s.prompt_version,
+    s.section_mode && nice(s.section_mode) + ' input',
+    s.temperature != null && 'Temperature ' + s.temperature,
+    s.qwen_enable_thinking != null && (s.qwen_enable_thinking ? 'Thinking on' : 'Thinking off'),
+    run.judge_model && 'Judge ' + modelName({ model: run.judge_model }),
+  ].filter(Boolean).join(' · ');
+}
 function runLabel(r) {
   const stage = r.has_review ? 'With judge' : 'Exact only';
-  return [modelName(r), stage, protocol(r)].join(' · ');
+  return [modelName(r), limitText(r), stage, protocol(r)].join(' · ');
 }
 // Keep the exact saved version when possible. The catalog already orders results
 // by priority, independently of when the files were copied onto this computer.
 function matchingRun(pool, cur) {
-  const signature = (r) => r.run_id.replace(/_(?:b|a1|a2)(?=_|$)/gi, '_track');
+  if (!cur) return pool[0];
+  const signature = (r) => (r.run_id || '').replace(/_(?:b|a1|a2)(?=_|$)/gi, '_track');
   const comparable = (r) => r.policy === cur.policy && r.has_review === cur.has_review;
+  const sameLimit = (r) => limitKey(r) === limitKey(cur);
   return (
     pool.find((r) => r.id === cur.id) ||
     pool.find(
       (r) =>
         r.model === cur.model &&
+        sameLimit(r) &&
         comparable(r) &&
         signature(r) === signature(cur) &&
         r.received === cur.received &&
         (!r.received || r.label === cur.label),
     ) ||
+    pool.find((r) => !r.received && sameLimit(r) && comparable(r) &&
+      r.settings?.prompt_version === cur.settings?.prompt_version && r.settings?.section_mode === cur.settings?.section_mode) ||
+    pool.find((r) => !r.received && sameLimit(r) && comparable(r)) ||
+    pool.find((r) => !r.received && sameLimit(r) && r.has_review) ||
+    pool.find((r) => !r.received && sameLimit(r)) ||
     pool.find((r) => !r.received && comparable(r)) ||
     pool.find((r) => !r.received && r.has_review) ||
     pool.find((r) => !r.received) ||
@@ -155,6 +318,13 @@ function versionOptions(pool) {
   const choices = pool.map((r, i) => {
     const label = labels[i];
     if (!repeated(labels, label)) return label;
+    const config = r.settings || {};
+    const differences = [];
+    for (const [key, label] of [['prompt_version',''], ['section_mode',''], ['temperature','T '], ['top_p','Top-p ']]) {
+      if (config[key] != null && pool.some((other) => other.settings?.[key] !== config[key]))
+        differences.push(label + nice(String(config[key])));
+    }
+    if (differences.length) return [label, ...differences].join(' · ');
     // Use the run's recorded date. File modification times change during handoff.
     const stamp = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})\d+Z)?_/.exec(r.run_id);
     if (!stamp) return label;
@@ -175,12 +345,12 @@ function controls() {
   $('title').title = $('title').textContent;
   document.title = 'PMID ' + state.pmid + ' · CurateBench';
   $('annotations').disabled = $('article').disabled = false;
-  $('compare').disabled = runs().length < 2;
+  $('compare').disabled = false;
   $('details').disabled = !d && !state.job;
   $('change-run').hidden = state.tab !== 'facts' || runs().length < 2;
-  if (state.tab === 'compare' || state.tab === 'annotations') {
+  if (state.tab === 'compare' || state.tab === 'annotations' || state.tab === 'studies') {
     $('result').textContent = d
-      ? 'Current result · ' + modelName(d.run) + ' · ' + tracks[d.track]
+      ? [modelName(d.run), tracks[d.track], limitText(d.run)].join(' · ')
       : 'No saved predictions';
     return;
   }
@@ -200,7 +370,7 @@ function controls() {
       : d.score_stage === 'judge_adjusted_partial'
         ? 'Partial review'
         : '';
-  $('result').textContent = [model, trackNames[d.track], score, stage].filter(Boolean).join(' · ');
+  $('result').textContent = [model, tracks[d.track], limitText(d.run), score, stage].filter(Boolean).join(' · ');
 }
 async function chooseResult() {
   await refreshCatalog();
@@ -224,33 +394,62 @@ async function chooseResult() {
     `<form id="result-form">
     ${field('Model', '<select id="model">' + choices.join('') + '</select>')}
     ${field('How were genes selected?', '<select id="track"></select>')}
+    ${field('Output limit per call', '<select id="result-limit"></select>')}
+    <small id="limit-note" role="status" hidden></small>
     <details id="versions">
       <summary id="versions-label"></summary>
       ${field('Saved result', '<select id="run"></select>')}
       <div id="run-summary" class="small"></div>
     </details>
+    <small id="version-note" role="status" hidden></small>
     <div><button class="primary">Open result</button></div></form>`,
   );
   let selected = current;
   const picked = new Map();
   function preview() {
     selected = opts.find((r) => r.id === $('run').value);
-    picked.set(JSON.stringify([selected.model, selected.track]), selected);
+    picked.set(JSON.stringify([selected.model, selected.track, limitKey(selected)]), selected);
     const n = $('run').options.length;
     const stage = selected.has_review ? 'Includes judge review' : 'Exact matching only';
     $('versions-label').textContent =
       (selected.received ? 'Shared review' : stage) +
       ' · ' +
       (n === 1 ? 'Result details' : n + ' saved versions');
-    $('run-summary').textContent = [nice(selected.policy), selected.id].filter(Boolean).join(' · ');
+    $('run-summary').textContent = [methodSummary(selected), 'Run ' + selected.run_id, 'ID ' + selected.id.slice(-6)].filter(Boolean).join(' · ');
+    const changes = [];
+    if (selected.policy !== current.policy) changes.push('scoring policy');
+    if (!!selected.has_review !== !!current.has_review) changes.push('review stage');
+    else if (selected.judge_model !== current.judge_model && selected.has_review) changes.push('recorded judge');
+    const warning = $('version-note');
+    warning.hidden = !changes.length;
+    warning.textContent = changes.length
+      ? 'This selection also changes the ' + changes.join(' and ') + '. Check the saved version before comparing scores.'
+      : '';
   }
+  const matchingScope = () => opts.filter((r) => r.model === $('model').value && r.track === $('track').value);
   function updateVersions() {
-    const scope = [$('model').value, $('track').value];
-    const pool = opts.filter((r) => r.model === scope[0] && r.track === scope[1]);
+    const scope = [$('model').value, $('track').value, $('result-limit').value];
+    const pool = matchingScope().filter((r) => limitKey(r) === scope[2]);
     const target = picked.get(JSON.stringify(scope)) || matchingRun(pool, selected);
     $('run').innerHTML = versionOptions(pool);
     $('run').value = target.id;
+    searchableSelect('run', 'Choose a saved version', (id) => pool.find((r) => r.id === id).run_id);
     preview();
+  }
+  function updateLimits() {
+    const pool = matchingScope();
+    const wanted = limitKey(selected);
+    const select = $('result-limit');
+    select.innerHTML = limitsFor(pool);
+    select.value = limitKey(matchingRun(pool, selected));
+    select.disabled = select.options.length === 1;
+    searchableSelect('result-limit', 'Choose an output limit');
+    const note = $('limit-note');
+    note.textContent = wanted !== select.value
+      ? 'The previous limit is unavailable for this selection. Check the new limit above.'
+      : select.disabled ? 'Only one limit is saved for this selection.' : '';
+    note.hidden = !note.textContent;
+    updateVersions();
   }
   function updateMethods() {
     const methods = Object.keys(tracks).filter((t) =>
@@ -258,11 +457,16 @@ async function chooseResult() {
     );
     $('track').innerHTML = methods.map((t) => option(t, trackNames[t] + ' (' + t + ')')).join('');
     if (methods.includes(selected.track)) $('track').value = selected.track;
-    updateVersions();
+    updateLimits();
   }
   if (models.has(current.model)) $('model').value = current.model;
+  searchableSelect('model', 'Choose a model');
   $('model').onchange = updateMethods;
-  $('track').onchange = updateVersions;
+  $('track').onchange = updateLimits;
+  $('result-limit').onchange = () => {
+    $('limit-note').hidden = true;
+    updateVersions();
+  };
   $('run').onchange = preview;
   updateMethods();
   form('result-form', async () => {
@@ -273,7 +477,10 @@ async function chooseResult() {
 async function selectPaper(pmid, runId, reset = true) {
   const token = ++state.seq;
   const options = state.catalog.papers.find((p) => p.pmid === pmid)?.runs || [];
-  const run = options.find((r) => r.id === runId)?.id || options[0]?.id || '';
+  const before = state.detail?.run;
+  const similar = before && runId === state.run && pmid !== state.pmid
+    ? options.filter((r) => r.model === before.model && r.track === before.track && !r.received) : [];
+  const run = options.find((r) => r.id === runId)?.id || matchingRun(similar, before)?.id || options[0]?.id || '';
   $('content').setAttribute('aria-busy', 'true');
   $('content').inert = true;
   $('new-run').disabled = $('export').disabled = true;
@@ -289,7 +496,14 @@ async function selectPaper(pmid, runId, reset = true) {
         filter: 'all',
         tab: run ? 'facts' : 'annotations',
       });
-    if (!state.job) message();
+    if (!state.job) {
+      const moved = before && runId === before.id && value.detail?.run && value.detail.run.id !== before.id;
+      const next = value.detail?.run;
+      message(moved && (before.model !== next.model || before.track !== next.track ||
+                        limitKey(before) !== limitKey(next) || before.policy !== next.policy ||
+                        before.has_review !== next.has_review)
+        ? 'The previous settings are unavailable for this paper. Check the selected result above.' : '');
+    }
     history.replaceState(null, '', '?' + qs({ pmid, run }));
     controls();
     render();
@@ -322,6 +536,7 @@ function render() {
   $('warning').textContent = warnings.join(' ');
   if (state.tab === 'annotations') annotationView();
   else if (state.tab === 'compare') compareView().catch(showError);
+  else if (state.tab === 'studies') studyView().catch(showError);
   else if (state.tab === 'details') runView();
   else comparisonView();
 }
@@ -780,6 +995,7 @@ function verdictForm(p, previous, choose = false) {
   );
   if (previous) $('verdict').value = previous.verdict;
   if (!choose && previous?.ground_truth_id) $('ref-choice').value = previous.ground_truth_id;
+  searchableSelect('ref-choice', 'Choose an annotation');
   $('reason').value = previous?.reason || '';
   const sync = () => {
     const match = $('verdict').value === 'match';
@@ -813,6 +1029,7 @@ function linkPrediction(r, alternatives, canLink) {
     </div></form>`,
   );
   const selected = () => alternatives.find((p) => p.prediction_id === $('prediction-choice').value);
+  searchableSelect('prediction-choice', 'Choose a prediction');
   $('prediction-choice').onchange = () => {
     const p = selected();
     $('link-actions').hidden = !p;
@@ -921,11 +1138,24 @@ window.addEventListener('popstate', (event) => {
 // Compare one paper at a time. Keep exact, reviewed and distinct judge protocols separate.
 function scoreGroups(rows) {
   const groups = new Map();
-  for (const row of rows) {
+  const exactKeys = new Set();
+  function include(row) {
     const judge = row.mode === 'reviewed' ? row.fact_judge_protocol : null;
     const key = JSON.stringify([row.policy, row.mode, judge]);
     if (!groups.has(key)) groups.set(key, { mode: row.mode, policy: row.policy, judge, rows: [] });
     groups.get(key).rows.push(row);
+  }
+  const exactKey = r => JSON.stringify([r.run.run_id, r.run.model, r.track, r.policy, r.run.received ? r.run.id : null]);
+  for (const row of rows) {
+    include(row);
+    if (row.mode === 'exact') exactKeys.add(exactKey(row));
+  }
+  // Use the saved pre-judge counts even when only the reviewed view was published.
+  for (const row of rows) {
+    if (row.mode === 'reviewed' && row.exact_metrics?.TP != null && !exactKeys.has(exactKey(row))) {
+      include({ ...row, mode: 'exact', metrics: row.exact_metrics, beforeReview: true });
+      exactKeys.add(exactKey(row));
+    }
   }
   const list = [...groups.values()];
   for (const g of list) {
@@ -945,11 +1175,13 @@ const metricHelp = {
   TP: 'AI predictions matched to an annotation.',
   FP: 'Scored predictions with no matching annotation.',
   FN: 'Annotations with no matching prediction.',
+  limit: 'Maximum output tokens per extraction call. A2 has a separate limit for each gene.',
 };
-const compareColumns = { model: 'Model', track: 'Method', ...factCounts, ...metricLabels };
+const compareColumns = { model: 'Model', track: 'Method', limit: 'Limit / call', ...factCounts, ...metricLabels };
 function comparisonRows(entries, sortKey, descending) {
   const value = (row) =>
-    sortKey === 'model' ? modelName(row.run) : sortKey === 'track' ? row.track : row.metrics[sortKey];
+    sortKey === 'model' ? modelName(row.run) : sortKey === 'track' ? row.track :
+      sortKey === 'limit' ? outputLimit(row.run) : row.metrics[sortKey];
   const sorted = [...entries].sort((a, b) => {
     const x = value(a),
       y = value(b);
@@ -958,7 +1190,7 @@ function comparisonRows(entries, sortKey, descending) {
     return (
       diff * (descending ? -1 : 1) ||
       modelName(a.run).localeCompare(modelName(b.run)) ||
-      a.track.localeCompare(b.track)
+      a.track.localeCompare(b.track) || (outputLimit(a.run) || Infinity) - (outputLimit(b.run) || Infinity)
     );
   });
   const limits = {};
@@ -977,7 +1209,8 @@ function comparisonRows(entries, sortKey, descending) {
     .map((row) => {
       const { run, metrics: m } = row,
         current = run.id === state.run;
-      const duplicate = entries.some((r) => r !== row && r.run.model === run.model && r.track === row.track);
+      const duplicate = entries.some((r) => r !== row && r.run.model === run.model && r.track === row.track &&
+        outputLimit(r.run) === outputLimit(run));
       const meta = [
         current ? 'Current' : '',
         row.unusable ? 'No usable output' : '',
@@ -986,9 +1219,10 @@ function comparisonRows(entries, sortKey, descending) {
         .filter(Boolean)
         .join(' · ');
       return `<tr class="${current ? 'active-run' : ''}">
-      <td><button class="link" data-compare="${esc(run.id)}" ${current ? 'aria-current="true"' : ''}>${esc(modelName(run))}</button>
+      <td><button class="link" data-compare="${esc(run.id)}" ${row.beforeReview ? 'data-before-review' : ''} ${current ? 'aria-current="true"' : ''}>${esc(modelName(run))}</button>
       ${meta ? '<small class="tagline">' + esc(meta) + '</small>' : ''}</td>
       <td>${esc(tracks[row.track])}</td>
+      <td class="limit-cell" data-label="Limit / call">${tokenCount(outputLimit(run))}${row.hit_output_token_limit && outputLimit(run) ? '<small class="limit-hit">Limit hit</small>' : ''}</td>
       ${Object.keys(factCounts)
         .map((k) => `<td data-label="${factCounts[k]}">${m[k] ?? '—'}</td>`)
         .join('')}
@@ -1003,18 +1237,20 @@ function comparisonRows(entries, sortKey, descending) {
 async function compareView() {
   const d = state.detail,
     pmid = state.pmid;
-  if (!d) return;
+  if (!d) return studyView();
   $('content').innerHTML = `<section class="panel tool-panel" id="compare-page">
     <div class="tool-heading">
-      <div><h2>Compare results</h2><p class="small">PMID ${esc(pmid)} · Same article and reference annotations</p></div>
+      <div><h2>Compare results</h2>${compareTabs(false)}</div>
       <div id="score-groups"></div>
     </div>
+    <p class="small">PMID ${esc(pmid)} · Same article and reference annotations</p>
     <div id="compare-tools"></div>
     <div id="compare-body"></div>
     <p class="small tool-footer" id="comparison-note" role="status">Checking saved results…</p>
   </section>`;
   const page = $('compare-page'),
     note = $('comparison-note');
+  on('study-reports','click',() => openView('studies'));
   let data;
   try {
     data = await api('comparison?' + qs({ ...ctx(), fingerprint: d.fingerprint }));
@@ -1036,10 +1272,11 @@ async function compareView() {
     note.textContent = 'No comparable scores are available for this paper.' + excluded;
     return;
   }
-  const selected = groups.findIndex((g) => g.rows.some((r) => r.run.id === state.run));
+  const selected = groups.findIndex((g) => g.rows.some((r) => r.run.id === state.run && !r.beforeReview));
   $('score-groups').innerHTML =
     `<label class="inline-select">Scoring <select id="score-group">${groups.map((g, i) => option(i, g.name + ' (' + g.rows.length + ')')).join('')}</select></label>`;
   $('score-group').value = String(Math.max(0, selected));
+  searchableSelect('score-group', 'Choose a scoring group');
   $('compare-tools').innerHTML = `<div class="toolbar">
     <div class="segments" role="group" aria-label="Extraction method">
     ${Object.entries({ all: 'All methods', ...tracks })
@@ -1047,7 +1284,9 @@ async function compareView() {
       .join('')}
     </div>
     <select aria-label="Filter by model" id="compare-model"></select>
-    <span id="compare-count" class="small" role="status"></span></div>`;
+    <select aria-label="Filter by output limit per call" id="compare-limit"></select>
+    <span id="compare-count" class="small" role="status"></span></div>
+    <details id="compare-extra" hidden><summary>More filters</summary><div id="compare-parameters" class="toolbar"></div></details>`;
   $('compare-body').innerHTML =
     `<div class="grid-scroll compare-scroll" tabindex="0" aria-label="Saved system scores">
     <table class="data-grid score-grid">
@@ -1063,15 +1302,41 @@ async function compareView() {
     sort = 'f1',
     descending = true;
   const group = () => groups[Number($('score-group').value)];
-  const redraw = () => {
-    const g = group(),
-      id = $('compare-model').value;
-    const visible = g.rows.filter(
-      (r) => (track === 'all' || r.track === track) && (!id || r.run.model === id),
-    );
+  const sameMethodModel = (r) => (track === 'all' || r.track === track) &&
+    (!$('compare-model').value || r.run.model === $('compare-model').value);
+  const settingKey = (run, k) => String(run.settings?.[k] ?? 'unknown');
+  function updateParameters(rows) {
+    const extra = $('compare-parameters');
+    const previous = new Map([...extra.querySelectorAll('select')].map(s => [s.dataset.setting, s.value]));
+    extra.replaceChildren();
+    for (const [key, label] of Object.entries(settingNames)) {
+      const values = [...new Set(rows.map(r => settingKey(r.run, key)))];
+      if (values.length < 2) continue;
+      const input = 'filter-' + key;
+      values.sort((a,b) => a.localeCompare(b, 'en', {numeric:true}));
+      extra.insertAdjacentHTML('beforeend', field(label, `<select data-setting="${key}" id="${input}">` +
+        option('', 'All') + values.map(v => option(v, v === 'unknown' ? 'Not recorded' : nice(v))).join('') + '</select>'));
+      if (values.includes(previous.get(key))) $(input).value = previous.get(key);
+      $(input).onchange = () => redraw(false);
+      searchableSelect(input, 'Filter by ' + label);
+    }
+    $('compare-extra').hidden = !extra.childElementCount;
+  }
+  const redraw = (refreshOptions = true) => {
+    const g = group(), limit = $('compare-limit');
+    const subset = g.rows.filter(sameMethodModel);
+    const previous = limit.value;
+    limit.innerHTML = option('', 'All output limits') + limitsFor(subset.map(r => r.run));
+    if (subset.some(r => limitKey(r.run) === previous)) limit.value = previous;
+    searchableSelect('compare-limit', 'Filter by output limit');
+    const withinLimit = subset.filter(r => !limit.value || limitKey(r.run) === limit.value);
+    if (refreshOptions) updateParameters(withinLimit);
+    const filters = [...$('compare-parameters').querySelectorAll('select')].filter(s => s.value);
+    $('compare-extra').querySelector('summary').textContent = filters.length ? 'More filters (' + filters.length + ')' : 'More filters';
+    const visible = withinLimit.filter(r => filters.every(f => settingKey(r.run, f.dataset.setting) === f.value));
     const { html, highlight } = comparisonRows(visible, sort, descending);
     $('comparison-results').innerHTML =
-      html || '<tr><td colspan="8" class="empty">No saved results for this selection.</td></tr>';
+      html || '<tr><td colspan="9" class="empty">No saved results for these filters. Try clearing a filter.</td></tr>';
     $('compare-count').textContent = visible.length + (visible.length === 1 ? ' result' : ' results');
     $('extremes').hidden = !highlight;
     $('sort-summary').textContent =
@@ -1089,11 +1354,21 @@ async function compareView() {
     const warnings = [];
     if (selected === -1) warnings.push('The open result is unscored or incomplete.');
     if (g.mode === 'reviewed' && !g.judge) warnings.push('These records have no verified judge ID.');
+    if (g.mode === 'reviewed' && g.judge && g.rows[0].run.judge_model)
+      warnings.push('Judge · ' + modelName({model:g.rows[0].run.judge_model}) + '.');
+    if (visible.some(r => r.beforeReview)) warnings.push('For a reviewed run, select its model to see both scores.');
+    if (visible.some(r => outputLimit(r.run) == null)) warnings.push('A dash means the limit was not recorded.');
+    if (visible.length > 1 && new Set(visible.map(r => r.track)).size === 1) {
+      const hashes = new Set(visible.map(r => r.input_prompt_sha256));
+      if (hashes.size > 1 && !hashes.has(null) && !hashes.has(undefined)) warnings.push('The saved prompts differ.');
+      else if (hashes.size === 1 && visible[0].input_prompt_sha256) warnings.push('Same saved prompt.');
+    }
     if (visible.some((r) => r.unusable))
       warnings.push('Runs without usable output count missed annotations.');
-    note.textContent = 'Select a model to review its predictions. ' + warnings.join(' ') + excluded;
+    note.textContent = warnings.join(' ') + excluded || 'Select a model to review its predictions.';
   };
   function updateGroup() {
+    const previous = $('compare-model').value;
     const models = new Map();
     for (const r of group().rows)
       if (!models.has(r.run.model))
@@ -1102,7 +1377,9 @@ async function compareView() {
     $('compare-model').innerHTML =
       option('', 'All models') +
       opts.map(([k, v]) => option(k, opts.some(([id, n]) => id !== k && v === n) ? k : v)).join('');
-    track = 'all';
+    if (models.has(previous)) $('compare-model').value = previous;
+    searchableSelect('compare-model', 'Filter by model');
+    if (!group().rows.some(r => r.track === track)) track = 'all';
     redraw();
   }
   page.querySelectorAll('[data-track]').forEach(
@@ -1116,9 +1393,9 @@ async function compareView() {
     (b) =>
       (b.onclick = () => {
         const key = b.dataset.sort;
-        descending = sort === key ? !descending : !['model', 'track', 'FP', 'FN'].includes(key);
+        descending = sort === key ? !descending : !['model', 'track', 'limit', 'FP', 'FN'].includes(key);
         sort = key;
-        redraw();
+        redraw(false);
       }),
   );
   on('comparison-results', 'click', async (e) => {
@@ -1129,8 +1406,10 @@ async function compareView() {
     if (!page.isConnected || state.pmid !== pmid) return;
     if (!runs().some((r) => r.id === id)) throw Error('This result is no longer available. Reload the page.');
     await selectPaper(pmid, id);
+    if (b.hasAttribute('data-before-review') && state.run === id) openView('details');
   });
   $('compare-model').onchange = redraw;
+  $('compare-limit').onchange = redraw;
   $('score-group').onchange = updateGroup;
   updateGroup();
 }
@@ -1433,7 +1712,7 @@ function runView() {
     ['f1', 'precision', 'recall']
       .map(
         (k) =>
-          `<div title="${esc(metricHelp[k])}"><span>${metricLabels[k]}</span><strong>${pct(m?.[k])}</strong></div>`,
+          `<div title="${esc(metricHelp[k])}"><span>${metricLabels[k]}</span><strong>${precisePct(m?.[k])}</strong></div>`,
       )
       .join('');
   let body = '<div class="tool-heading"><div><h2>Scores and run details</h2>';
@@ -1454,7 +1733,17 @@ function runView() {
         : q.content_evaluable === false
           ? 'There is no usable prediction to review.'
           : 'Scores appear after all eligible predictions have been reviewed.';
-    body += `<p class="small">${esc(modelName(d.run))} · ${esc(tracks[d.track])} · ${esc(step)}</p></div>
+    const tokenSettings = d.run.settings || {};
+    const source = d.paper.target_gene_source;
+    const sourceLabel = { title_abstract: 'Title and abstract', ground_truth_fallback: 'Reference annotations (assisted)' };
+    const hasJudge = d.run.has_review && d.score_stage !== 'deterministic_pre_judge';
+    const judgeName = d.run.judge_model && modelName({model: d.run.judge_model});
+    const before = hasJudge && scored && d.exact_metrics?.TP != null
+      ? compactTable(['Scoring', 'Matched', 'Unmatched', 'Missed', 'Precision', 'Recall', 'F1'],
+        [[d.exact_metrics, 'Exact'], [m, d.score_stage === 'judge_adjusted_partial' ? 'Partial review' : 'With judge']]
+          .map(([s, name]) => [name, s.TP, s.FP, s.FN, precisePct(s.precision), precisePct(s.recall), precisePct(s.f1)]),
+        'Before and after semantic review') : '';
+    body += `<p class="small">${esc(modelName(d.run))} · ${esc(tracks[d.track])} · ${esc(limitText(d.run))} · ${esc(step)}</p></div>
       <button id="reevaluate" ${!d.sources.run_dir ? 'disabled' : ''}>Re-evaluate saved extraction</button></div>
       <div class="score-overview">
         <section><h3>System scores</h3>
@@ -1470,6 +1759,7 @@ function runView() {
             .join('')}
         </section>
       </div>
+      ${before}
       <div class="score-sub">
         <section><h3>Extraction and judge</h3>
           ${dl([
@@ -1490,6 +1780,8 @@ function runView() {
               'Target genes',
               d.track === 'B' ? 'None supplied (blind)' : (d.paper.target_genes || []).join(', ') || '—',
             ],
+            ...(d.track === 'B' ? [] : [['Gene list source', sourceLabel[source] || nice(source) || 'Not recorded']]),
+            ...(hasJudge ? [[d.received ? 'Reported judge' : 'Judge model', judgeName || 'Not verified']] : []),
           ])}
         </section>
         <section><h3>Your review <small>Revision ${state.view.revision}</small></h3>
@@ -1511,6 +1803,34 @@ function runView() {
         ]),
       );
     }
+    const perGene = d.track === 'A2';
+    const calls = perGene && d.calls?.length ? compactTable(
+      ['Target gene', 'Input tokens', 'Output tokens', 'Limit hit', 'Format'],
+      d.calls.map(c => [c.target_gene, tokenCount(c.input_tokens), tokenCount(c.output_tokens),
+        yesNo(c.hit_output_token_limit), nice(c.status)]), 'Extraction calls by gene') : '';
+    body += fold(
+      'Token usage' + (perGene ? ' by gene' : '') + ' · ' + esc(limitText(d.run)),
+      (perGene ? '<p class="small">Each gene gets the full limit. Paper totals add up all extraction calls.</p>' : '') +
+      dl([
+        ['Output limit per call', tokenCount(outputLimit(d.run))],
+        ['Input tokens per paper', tokenCount(q.input_tokens)],
+        ['Output tokens per paper', tokenCount(q.output_tokens)],
+        [perGene ? 'Any call hit the limit' : 'Output limit reached', yesNo(q.hit_output_token_limit)],
+        ...(q.elapsed_seconds != null && q.elapsed_seconds !== '' ? [['Generation time (s)', q.elapsed_seconds]] : []),
+      ]) + calls,
+    );
+    body += fold(
+      'Extraction settings and validation',
+      '<p class="small">Recorded settings for this extraction. Provider defaults may apply.</p>' +
+      dl(Object.entries(settingNames).filter(([key]) => tokenSettings[key] != null)
+        .map(([key, label]) => [label, typeof tokenSettings[key] === 'boolean'
+          ? yesNo(tokenSettings[key]) : nice(String(tokenSettings[key]))])) +
+      dl([['Parse error', q.parse_error], ['Strict format passed', q.strict_valid],
+        ['JSON valid', q.json_valid], ['Schema valid', q.schema_valid],
+        ['Target genes valid', q.target_genes_valid], ['Statement templates valid', q.statement_templates_valid],
+        ['Verbatim evidence valid', q.verbatim_evidence_valid], ['Prompt truncated', q.prompt_truncated]]
+        .filter(([,v]) => typeof v === 'boolean').map(([k,v]) => [k,yesNo(v)])),
+    );
     body += fold(
       'Run settings and saved files',
       dl([
@@ -1520,12 +1840,7 @@ function runView() {
         ['Judge protocol', d.fact_judge_protocol],
         ['Evaluation status', nice(q.evaluation_status)],
         ['Run reference', d.paper.annotation_status],
-        ['Input tokens', q.input_tokens],
-        ['Output tokens', q.output_tokens],
-        [
-          'Output limit reached',
-          q.hit_output_token_limit == null ? '—' : q.hit_output_token_limit ? 'Yes' : 'No',
-        ],
+        ['Prompt fingerprint', q.input_prompt_sha256],
         ['Evaluation fingerprint', d.fingerprint],
         ['Active paper fingerprint', state.view.paper_sha256],
         ...Object.entries(d.sources)
@@ -1594,22 +1909,22 @@ async function syncLibrary() {
   );
   const warnings = (state.catalog.warnings || []).map((text) => `<li>${esc(text)}</li>`);
   const overview = `${imported.size} papers imported · ${report.skipped.length} already in the library · ${results.filter((row) => row.run).length} updated paper results`;
-  const items = results.map(
-    ({ item, run }, i) =>
-      `<li><button data-result="${i}">${esc(item.title || 'Untitled paper')}<small>PMID ${esc(item.pmid)} · ${esc(run ? runLabel(run) + ' · ' + run.track : 'Imported paper')}</small></button></li>`,
-  );
   if (!$('modal').open || $('dialog-title').textContent !== 'Sync local files') return;
   modal(
     'Local files checked',
     `<p>${overview}</p>
     ${errors.length || warnings.length ? `<div class="notice error"><strong>Files to check</strong><ul class="sync-errors">${errors.join('')}${warnings.join('')}</ul></div>` : ''}
-    ${items.length ? `<ul class="paper-list" id="synced-papers">${items.join('')}</ul>` : ''}
+    ${results.length ? `<input type="search" id="sync-search" aria-label="Find updates" placeholder="Title, PMID or model" ${results.length <= pageSize ? 'hidden' : ''}>
+      <ul class="paper-list" id="synced-papers"></ul>` : ''}
     <p class="small">Add <code>PMID.txt</code>, JSON or JSONL papers to <code>data/inbox/</code>. Saved results appear after evaluation in notebook 03 or the workbench. Sync does not run a model.</p>`,
   );
-  on('synced-papers', 'click', async (e) => {
-    const button = e.target.closest('button[data-result]');
-    if (!button) return;
-    const { item, run } = results[Number(button.dataset.result)];
+  if (!results.length) return;
+  const entries = results.map((result) => ({
+    item: result,
+    title: result.item.title || 'Untitled paper',
+    info: 'PMID ' + result.item.pmid + ' · ' + (result.run ? runLabel(result.run) + ' · ' + result.run.track : 'Imported paper'),
+  }));
+  choiceList($('synced-papers'), $('sync-search'), entries, async ({ item, run }) => {
     await selectPaper(item.pmid, run?.id);
     closeModal();
   });
@@ -1618,55 +1933,48 @@ async function syncLibrary() {
 async function paperLibrary() {
   await refreshCatalog();
   if (state.view) controls();
+  const papers = state.catalog.papers;
+  const mixed = papers.some((p) => p.runs.length) && papers.some((p) => !p.runs.length);
+  const shared = papers.some((p) => p.runs.some((r) => r.received));
   modal(
     'Choose a paper',
-    field('Find a paper', '<input type="search" id="paper-search" placeholder="Article title or PMID">') +
-      (state.catalog.papers.some((p) => p.runs.some((r) => r.received))
-        ? '<div class="buttons"><label class="check"><input type="checkbox" id="shared-only">Shared reviews only</label></div>'
-        : '') +
-      '<ul class="paper-list" id="papers"></ul>',
+    `<div class="library-search">
+      ${field('Find a paper', '<input type="search" id="paper-search" placeholder="Article title or PMID">')}
+      ${mixed ? '<select id="paper-status" aria-label="Saved results"><option value="all">All papers</option><option value="with">With results</option><option value="without">No results yet</option></select>' : ''}
+    </div>
+    ${shared ? '<label class="check"><input type="checkbox" id="shared-only">Shared reviews only</label>' : ''}
+    <ul class="paper-list" id="papers"></ul>`,
   );
-  function list() {
-    const q = $('paper-search').value.trim().toLowerCase();
-    const papers = state.catalog.papers.filter(
-      (p) =>
-        (!$('shared-only')?.checked || p.runs.some((r) => r.received)) &&
-        (p.title + ' ' + p.pmid).toLowerCase().includes(q),
-    );
-    $('papers').innerHTML =
-      papers
-        .map(
-          (p) =>
-            '<li><button data-pmid="' +
-            esc(p.pmid) +
-            '">' +
-            esc(p.title || 'Untitled paper') +
-            '<small>PMID ' +
-            esc(p.pmid) +
-            ' · ' +
-            p.runs.length +
-            ' saved runs' +
-            (p.runs.some((r) => r.received) ? ' · Shared' : '') +
-            '</small></button></li>',
-        )
-        .join('') || empty('No papers match your search.');
+  const status = $('paper-status'), sharedOnly = $('shared-only');
+  const entries = papers.map((p) => ({
+    item: p,
+    pmid: p.pmid,
+    current: p.pmid === state.pmid,
+    title: p.title || 'Untitled paper',
+    info: 'PMID ' + p.pmid + ' · ' +
+      (p.runs.length ? p.runs.length + (p.runs.length === 1 ? ' saved run' : ' saved runs') : 'No results yet') +
+      (p.runs.some((r) => r.received) ? ' · Shared' : ''),
+  }));
+  function include(p) {
+    if (sharedOnly?.checked) return p.runs.some((r) => r.received);
+    if (status?.value === 'with') return p.runs.length > 0;
+    if (status?.value === 'without') return !p.runs.length;
+    return true;
   }
-  if ($('shared-only')) $('shared-only').onchange = list;
-  $('paper-search').oninput = list;
-  list();
-  $('paper-search').focus();
-  $('papers').onclick = async (e) => {
-    const id = e.target.closest('[data-pmid]')?.dataset.pmid;
-    if (!id) return;
-    try {
-      const target = state.catalog.papers.find((p) => p.pmid === id);
-      await selectPaper(id, $('shared-only')?.checked ? target.runs.find((r) => r.received)?.id : undefined);
-      closeModal();
-      message();
-    } catch (err) {
-      showError(err);
+  const filter = choiceList($('papers'), $('paper-search'), entries, async (p) => {
+    const run = sharedOnly?.checked ? p.runs.find((r) => r.received)?.id : state.run;
+    await selectPaper(p.pmid, run);
+    closeModal();
+  }, include);
+  if (status) status.onchange = filter;
+  if (sharedOnly) sharedOnly.onchange = () => {
+    if (status) {
+      status.value = sharedOnly.checked ? 'with' : 'all';
+      status.disabled = sharedOnly.checked;
     }
+    filter();
   };
+  $('paper-search').focus();
 }
 function importForm() {
   modal(
@@ -1780,6 +2088,7 @@ function jobForm(rescore = false) {
       '<p>Restart the local workbench and reload to use the updated model settings.</p>',
     );
   const { models, judge } = settings;
+  const caps = settings.output_limits || [2048, 4096];
   if (!rescore && !models.length) {
     return modal(
       'Connect a model',
@@ -1807,13 +2116,9 @@ function jobForm(rescore = false) {
                 .join('') +
               '</select>',
           ) +
-          '<small id="call-count"></small>' +
-          '<details id="budget"><summary>Output limit</summary>' +
-          field(
-            'Maximum tokens per call',
-            '<select id="job-cap">' + option(2048, '2,048') + option(4096, '4,096') + '</select>',
-          ) +
-          '</details>') +
+          '<div id="budget">' + field('Output limit per call', '<select id="job-cap">' +
+            caps.map((n) => option(n, tokenCount(n) + ' tokens')).join('') + '</select>') + '</div>' +
+          '<small id="call-count"></small>') +
       '<small id="job-note"></small>' +
       '<label class="check" id="judge-line"><input id="semantic" type="checkbox">Review matches and evidence with ' +
       esc(judge ? modelName({ model: judge }) : '') +
@@ -1841,15 +2146,19 @@ function jobForm(rescore = false) {
       const n = v.record.target_genes?.length || 0,
         t = $('job-track').value;
       const missing = t !== 'B' && !n;
-      $('job-form').querySelector('button').disabled = missing;
+      $('job-form').querySelector('button.primary').disabled = missing;
       $('call-count').textContent = missing
         ? 'A targeted extraction requires a target gene list.'
-        : (t === 'A2' ? n : 1) + ' extraction call' + (t === 'A2' && n !== 1 ? 's' : '') + ' for this paper.';
+        : (t === 'A2' ? n : 1) + ' extraction call' + (t === 'A2' && n !== 1 ? 's' : '') + ' for this paper.' +
+          (t === 'A2' && selectedModel().limit ? ' Each gene gets its own output limit.' : '');
     }
   };
   if (!rescore) {
-    if (models.some((m) => m.id === d?.model)) $('job-model').value = d.model;
+    const currentModel = d?.run?.model ?? d?.model;
+    if (models.some((m) => m.id === currentModel)) $('job-model').value = currentModel;
+    searchableSelect('job-model', 'Choose a model');
     $('job-track').value = d?.track || 'B';
+    $('job-cap').value = String(caps.includes(outputLimit(d?.run)) ? outputLimit(d.run) : 2048);
     for (const id of ['job-model', 'job-track', 'job-cap']) $(id).onchange = sync;
   }
   $('semantic').onchange = sync;

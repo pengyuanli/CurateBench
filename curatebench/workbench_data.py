@@ -2,6 +2,8 @@
 
 import csv
 import json
+import math
+import re
 from collections import defaultdict
 from dataclasses import dataclass
 from hashlib import sha256
@@ -11,8 +13,9 @@ from curatebench_evaluation import (
     _tracked_response, flatten_predictions, flatten_prepared_ground_truth, load_prepared_papers,
     reference_status,
 )
+from .codex_pilot import recorded_generation
 from .experiment import sha256_file
-from .review_provenance import canonical_sha256, matching_policy, verify_review
+from .review_provenance import canonical_sha256, judge_protocol_sha256, matching_policy, verify_review
 
 
 # A partially copied external result must not block access to other studies.
@@ -31,6 +34,102 @@ def _rows(path):
 def _lines(path):
     with path.open(encoding="utf-8") as stream:
         return [json.loads(line) for line in stream if line.strip()]
+
+
+def _count(value, minimum=0):
+    return type(value) is int and minimum <= value < 2**53
+
+
+def run_settings(values):
+    """Only these manifest fields may travel with the paper. A missing cap stays unknown."""
+    if not isinstance(values, dict):
+        raise ValueError("Expected a run settings object")
+    out = {"max_new_tokens": None}
+    for key, value in values.items():
+        if value is None:
+            continue
+        if key in ("max_new_tokens", "max_input_tokens"):
+            valid = _count(value, 1)
+        elif key in ("top_k", "no_repeat_ngram_size", "seed"):
+            valid = _count(value, -(2**53) + 1 if key == "seed" else 0)
+        elif key in ("temperature", "top_p", "repetition_penalty"):
+            valid = (type(value) in (int, float) and 0 <= value < 2**53 and math.isfinite(value)
+                     and (key != "top_p" or value <= 1))
+        elif key == "qwen_enable_thinking":
+            valid = type(value) is bool
+        elif key in ("prompt_version", "section_mode", "service_tier", "reasoning_effort",
+                     "actual_device", "actual_dtype"):
+            valid = isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}", value)
+        else:
+            continue
+        if not valid:
+            raise ValueError(f"Invalid saved run setting: {key}")
+        out[key] = value
+    return out
+
+
+def _manifest_settings(manifest):
+    values = recorded_generation(manifest)
+    values["prompt_version"] = (manifest.get("prompt") or {}).get("version") or manifest.get("prompt_version")
+    values["section_mode"] = (manifest.get("data") or {}).get("section_mode")
+    return run_settings(values)
+
+
+def _judge_model(review, summary, receipt):
+    """Identify the judge only when the receipt reproduces the stored fact protocol."""
+    task = "task1_fact_equivalence"
+    protocol = summary.get("judge_protocols", {}).get(task)
+    settings = receipt.get("judge_settings")
+    name = receipt.get("judge_model")
+    key = review.parent.name + "_" + review.name
+    if (not protocol or not isinstance(name, str) or not name or not isinstance(settings, dict)
+            or name != settings.get("model")
+            or receipt.get("status") != "completed" or receipt.get("judged", {}).get(key) != summary
+            or receipt.get("states_sha256", {}).get(key) != summary.get("evaluation_sha256")
+            or receipt.get("judge_protocols", {}).get(task) != protocol):
+        return None
+    from .codex_pilot_review import _review_prompt
+    expected = judge_protocol_sha256(task, settings, _review_prompt(task, ["<case>"], "<article>"))
+    return name if expected == protocol else None
+
+
+def call_details(rows, quality):
+    """Return only display fields, never per-call paths, URLs or provider receipts."""
+    if not isinstance(rows, list):
+        raise ValueError("Expected a list of per-gene calls")
+    result = []
+    for i, row in enumerate(rows, 1):
+        if (not isinstance(row, dict) or not _count(row.get("call_index"), 1) or row["call_index"] != i
+                or not isinstance(row.get("target_gene"), str) or not row["target_gene"].strip()
+                or row.get("status") not in ("valid", "invalid", "missing", "failed", "unknown")
+                or any(row.get(k) is not None and not _count(row[k]) for k in ("input_tokens", "output_tokens"))
+                or type(row.get("hit_output_token_limit")) not in (bool, type(None))):
+            raise ValueError("Invalid per-gene call record")
+        result.append({k: row.get(k) for k in ("call_index", "target_gene", "status", "input_tokens",
+                                               "output_tokens", "hit_output_token_limit")})
+    if result:
+        for k in ("input_tokens", "output_tokens"):
+            if (_count(quality.get(k)) and all(r[k] is not None for r in result)
+                    and sum(r[k] for r in result) != quality[k]):
+                raise ValueError("Per-gene token counts disagree with the extraction")
+        hits = [r["hit_output_token_limit"] for r in result]
+        if type(quality.get("hit_output_token_limit")) is bool and None not in hits and (
+                any(hits) != quality["hit_output_token_limit"]):
+            raise ValueError("Per-gene output limit flags disagree with the extraction")
+    return result
+
+
+def fact_scores(tp, fp, fn):
+    def ratio(numerator, denominator):
+        return round(numerator / denominator, 4) if denominator else 0.0
+
+    return {"TP": tp, "FP": fp, "FN": fn,
+            "precision": ratio(tp, tp + fp), "recall": ratio(tp, tp + fn),
+            "f1": ratio(2 * tp, 2 * tp + fp + fn)}
+
+
+def _fact_scores(rows):
+    return fact_scores(*(sum(row["status"] == s for row in rows) for s in ("TP", "FP", "FN")))
 
 
 def _typed(row):
@@ -73,6 +172,13 @@ def comparison_row(detail):
     fields = ("gene", "category", "term", "ontology_id", "annotation")
     references = [tuple(ref.get(k) for k in fields) for ref in detail["references"]]
     quality = detail["quality"]
+    diagnostics = {key: quality[key] for key in ("hit_output_token_limit", "parse_error", "strict_valid")
+                   if type(quality.get(key)) is bool}
+    if _count(quality.get("output_tokens")):
+        diagnostics["output_tokens"] = quality["output_tokens"]
+    prompt = quality.get("input_prompt_sha256")
+    if isinstance(prompt, str) and re.fullmatch(r"[0-9a-f]{64}", prompt):
+        diagnostics["input_prompt_sha256"] = prompt
     scope = {
         "pmid": detail["pmid"],
         "sections": detail["paper"]["sections"],
@@ -80,7 +186,9 @@ def comparison_row(detail):
         "evaluation_status": quality.get("evaluation_status", "evaluated"),
     }
     return {
+        **diagnostics,
         "run": detail["run"], "track": detail["track"], "metrics": detail["metrics"],
+        "exact_metrics": detail.get("exact_metrics"),
         "score_stage": detail["score_stage"], "policy": detail["policy"],
         "fact_judge_protocol": detail.get("fact_judge_protocol"),
         "fact_review": detail["fact_review"],
@@ -152,7 +260,18 @@ class WorkbenchData:
 
         archive = self.root / "results/experiments"
         local = self.root / "outputs/evaluation"
-        plans = [*sorted(local.glob("*/run_plan.json"), reverse=True),
+        # A pilot and a cumulative study can share an extraction. Prefer the
+        # review cited by the widest verified plan, regardless of folder name.
+        def plan_order(path):
+            try:
+                marker = self._path(path.with_name("verified.json"))
+                if marker.is_file() and _json(marker).get("run_plan.json") == self._digest(self._path(path)):
+                    return len(_json(self._path(path))["cohorts"]), path
+            except _INPUT_ERRORS:
+                pass
+            return 0, path
+
+        plans = [*sorted(local.glob("*/run_plan.json"), key=plan_order, reverse=True),
                  *sorted(archive.glob("*/three-track/run_plan.json"), reverse=True)]
         for path in plans:
             try:
@@ -282,6 +401,7 @@ class WorkbenchData:
         self._validate_state(directory, manifest, pin, qrows, policy)
         review = self._path(review) if review and (review / "judge_summary.json").is_file() else None
         modified = (directory / "evaluation_manifest.json").stat().st_mtime_ns
+        judge_model = None
         if review:
             try:
                 summary_file = self._path(review / "judge_summary.json")
@@ -291,6 +411,9 @@ class WorkbenchData:
                 if priority == 5 and manifest.get("evaluation_state_sha256"):
                     state_path = directory / "evaluation_state.json"
                     verify_review(review, _json(state_path), state_path, summary)
+                receipt = self._path(review.parent.parent / "manifest.json")
+                if summary.get("judge_protocols") and receipt.is_file():
+                    judge_model = _judge_model(review, summary, _json(receipt))
                 modified = max(modified, summary_file.stat().st_mtime_ns)
             except _INPUT_ERRORS:
                 # A notebook can add a semantic review while the exact result is open.
@@ -301,6 +424,7 @@ class WorkbenchData:
         key = sha256(self._relative(directory).encode()).hexdigest()[:20]
         desc = dict(id=key, run_id=run_id, model=qrows[0]["model"], track=track,
                     label=label or qrows[0]["model"], policy=policy,
+                    settings=_manifest_settings(run_manifest), judge_model=judge_model,
                     run_dir=self._relative(run_dir), evaluation_dir=self._relative(directory),
                     job_id=job_id, has_review=bool(review), modified_ms=modified // 1_000_000)
         # Start with a paper that has parsed predictions when a fresh clone only has compact bundles.
@@ -446,6 +570,10 @@ class WorkbenchData:
         if record is None:
             warnings.append("The original paper snapshot is unavailable.")
         state_facts = state["fact_rows"]
+        scored = quality.get("evaluation_status", "evaluated") == "evaluated"
+        exact = _fact_scores([r for r in state_facts if str(r["pmid"]) == pmid]) if scored else None
+        if exact and any(quality.get(k) is not None and quality[k] != exact[k] for k in ("TP", "FP", "FN")):
+            raise ValueError("Exact fact counts disagree with the saved paper row")
         evidence_rows = state["evidence_rows"]
         decisions, assignments, summary = {}, {}, {}
         fact_judge_protocol = None
@@ -459,11 +587,15 @@ class WorkbenchData:
                     receipt.get("status", "completed") != "completed"
                     or receipt.get("judged", {}).get(receipt_id) != summary):
                 raise ValueError("Study review and paper-level receipt disagree")
+            if run.descriptor.get("judge_model") != _judge_model(review, summary, receipt):
+                raise ValueError("Judge settings changed. Refresh the library.")
             verify_review(review, state, state_path, summary, pin=run.pin,
                           tasks=receipt.get("tasks", ["task1_fact_equivalence"]))
             if "evaluation_sha256" in summary:
                 fact_judge_protocol = summary["judge_protocols"].get("task1_fact_equivalence")
             decision_path = review / "decisions.jsonl"
+            if run.pin and run.pin.get("decisions_sha256") and self._digest(decision_path) != run.pin["decisions_sha256"]:
+                raise ValueError("Judge decisions differ from the saved comparison")
             decisions = {r["request_id"]: r for r in _lines(decision_path)}
             audit = review / "candidate_decisions.jsonl"
             if audit.is_file() and "evaluation_sha256" in summary:
@@ -472,7 +604,6 @@ class WorkbenchData:
             evidence_rows = _rows(review / "evidence_level_judged.csv")
         facts = [_typed(r) for r in state_facts if str(r["pmid"]) == pmid]
         known = {r["prediction_id"] for r in facts if r.get("prediction_id")}
-        scored = quality.get("evaluation_status", "evaluated") == "evaluated"
         if parsed_path and (not scored or (quality.get("prediction_fact_count") or 0) > len(known)):
             parsed, _, _ = _tracked_response(run.inference, metadata)
             for prediction in flatten_predictions(parsed, pmid, quality["model"], quality["test"]):
@@ -527,18 +658,28 @@ class WorkbenchData:
         for ref in references:
             ref["prediction_id"] = matched.get(ref["ground_truth_id"])
             ref["status"] = ("TP" if ref["prediction_id"] else "FN") if scored else "UNSCORED"
-        metrics = {s: sum(r["status"] == s for r in facts) if scored else None for s in ("TP", "FP", "FN")}
-        tp, fp, fn = (metrics[k] for k in ("TP", "FP", "FN"))
-        for name, numerator, denominator in (
-                ("precision", tp, (tp or 0) + (fp or 0)), ("recall", tp, (tp or 0) + (fn or 0)),
-                ("f1", 2 * (tp or 0), 2 * (tp or 0) + (fp or 0) + (fn or 0))):
-            metrics[name] = (round(numerator / denominator, 4) if denominator else 0.0) if scored else None
+        metrics = _fact_scores(facts) if scored else dict.fromkeys(fact_scores(0, 0, 0))
+        calls = call_details(metadata.get("calls", []), quality) if run.descriptor["track"] == "A2" else []
         sources = {k: self._relative(v) for k,v in dict(
             run_dir=run.inference, evaluation_dir=run.directory, judged_dir=run.review,
             dataset=run.dataset if run.dataset.is_file() else None, metadata=meta_path,
             raw=raw_path, parsed=parsed_path).items()}
         # Exports resolve archived source references through the portable bundle.
         quality = {**quality, "metadata_file": sources["metadata"], "parsed_file": sources["parsed"]}
+        # The hosted transport does not report prompt truncation. Earlier
+        # evaluation rows collapsed that missing value to False, including A2.
+        if not quality.get("prompt_truncated") and (
+                metadata.get("prompt_truncated") is None or
+                (calls and run.descriptor["settings"].get("service_tier"))):
+            quality["prompt_truncated"] = None
+        # Older runners cast an unavailable finish flag to False while merging
+        # A2 calls. Do not present that administrative default as a measured "No".
+        if run.descriptor["settings"]["max_new_tokens"] is None:
+            if not quality.get("hit_output_token_limit") and (calls or metadata.get("hit_output_token_limit") is None):
+                quality["hit_output_token_limit"] = None
+            for call in calls:
+                if not call["hit_output_token_limit"]:
+                    call["hit_output_token_limit"] = None
         paper = {k: (record or {}).get(k) for k in ("title", "sections", "target_genes", "target_gene_source")}
         paper.update(pmid=pmid, annotation_status=reference_status(record, references))
         requested = sum(len(items) for items in pairs.values())
@@ -559,6 +700,7 @@ class WorkbenchData:
                     policy=matching_policy(state), title=paper["title"], run=dict(run.descriptor), paper=paper,
                     paper_available=record is not None, quality=quality, sources=sources, warnings=warnings,
                     references=references, predictions=predictions, metrics=metrics, score_stage=stage,
+                    exact_metrics=exact, calls=calls,
                     fact_judge_protocol=fact_judge_protocol,
                     run_score_stage=summary.get("score_stage", "deterministic_pre_judge"),
                     fact_review={"requested": requested, "reviewed": reviewed, "remaining": requested - reviewed},

@@ -14,6 +14,7 @@ from curatebench.data_pipeline import (
     CATEGORY_NAMES, SCHEMA_VERSION, canonical_statement, extract_bioc_document, normalize_pmid,
 )
 from curatebench.review_provenance import canonical_sha256
+from curatebench.workbench_data import call_details, fact_scores, run_settings
 from curatebench_evaluation import (
     SCORED_TASK1_CATEGORIES, UNSCORED_TASK1_CATEGORIES, flatten_prepared_ground_truth, normalize_name,
     normalize_space, reference_status,
@@ -272,15 +273,6 @@ def _read_review(conn, view, detail, scope):
     return _review_summary(view, detail, scope, rows)
 
 
-def _scores(tp, fp, fn):
-    def ratio(numerator, denominator):
-        return round(numerator / denominator, 4) if denominator else 0.0
-
-    return {"TP": tp, "FP": fp, "FN": fn,
-            "precision": ratio(tp, tp + fp), "recall": ratio(tp, tp + fn),
-            "f1": ratio(2 * tp, 2 * tp + fp + fn)}
-
-
 def _review_summary(view, detail, scope, rows):
     active = {}
     for row in rows:
@@ -317,7 +309,7 @@ def _review_summary(view, detail, scope, rows):
     unreviewed = eligible - len(active)
     complete = (view["annotation_status"] == "complete" and unreviewed == 0
                 and detail.get("quality", {}).get("content_evaluable") is not False)
-    metrics = _scores(matched, no_match, len(view["references"]) - matched) if complete else None
+    metrics = fact_scores(matched, no_match, len(view["references"]) - matched) if complete else None
     return {"scope_id": scope, "annotation_revision": view["revision"], "paper_sha256": view["paper_sha256"],
             "references_changed": changed, "received_references_changed": received_changed,
             "version": rows[-1]["version"] if rows else 0,
@@ -410,6 +402,32 @@ def _peer_review(view, run, review):
     return {key: summary[key] for key in ("counts", "metrics", "decisions", "completed")}
 
 
+def _received_exact(run, metrics, quality, predictions):
+    """Recover pre-review counts only when all matches have attributable methods."""
+    saved = run.get("exact_metrics")
+    if saved is None:
+        return None
+    if not isinstance(saved, dict) or metrics["TP"] is None:
+        raise ValueError("Invalid shared exact metrics")
+    added = 0
+    for prediction in predictions.values():
+        if prediction["status"] != "TP":
+            continue
+        method = prediction.get("match_method")
+        if method == "exact_term":
+            continue
+        if method != "llm_judge" or not any(
+                c.get("ground_truth_id") == prediction["ground_truth_id"] and c.get("equivalent") is True
+                and c.get("judge_assignment") == "accepted_one_to_one" for c in prediction.get("candidates", [])):
+            raise ValueError("Missing match provenance for shared exact metrics")
+        added += 1
+    exact = fact_scores(metrics["TP"] - added, metrics["FP"] + added, metrics["FN"] + added)
+    if saved != exact or any(type(saved[k]) is not int or quality.get(k, exact[k]) != exact[k]
+                             for k in ("TP", "FP", "FN")):
+        raise ValueError("Shared exact metrics disagree with saved matches")
+    return exact
+
+
 def _received_run(payload, view, digest):
     """Load data only. A sender's artifact paths are never local job inputs."""
     run = payload["run"]
@@ -500,8 +518,8 @@ def _received_run(payload, view, digest):
     refs = [{**ref, "prediction_id": matches.get(gid),
              "status": ("TP" if gid in matches else "FN") if scored else "UNSCORED"}
             for gid, ref in references.items()]
-    metrics = _scores(len(matches), sum(p.get("status") == "FP" for p in predictions.values()),
-                      len(refs) - len(matches))
+    metrics = fact_scores(len(matches), sum(p.get("status") == "FP" for p in predictions.values()),
+                          len(refs) - len(matches))
     if not scored:
         metrics = dict.fromkeys(metrics)
     if not isinstance(run.get("metrics"), dict) or any(
@@ -518,16 +536,25 @@ def _received_run(payload, view, digest):
     has_review = source.get("has_review", reviewed > 0 or run.get("score_stage") == "no_candidates_for_review")
     if type(has_review) is not bool:
         raise ValueError("Invalid review-stage flag")
+    judge = source.get("judge_model")
+    if judge is not None and (not has_review or not isinstance(judge, str) or len(judge) > 256
+                              or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*", judge)):
+        raise ValueError("Invalid shared judge model")
+    calls = call_details(run.get("calls", []), quality)
+    if calls and run["track"] != "A2":
+        raise ValueError("Per-gene calls require an A2 run")
+    exact = _received_exact(run, metrics, quality, predictions)
     descriptor = dict(id="received-" + digest, run_id=source_id, model=model, track=run["track"],
                       label=f"{model} · Shared by {reviewer}" if reviewer else f"{model} · Shared review",
                       policy=run.get("policy"), run_dir=None, evaluation_dir=None, job_id=None,
-                      received=True, has_review=has_review)
+                      received=True, has_review=has_review, settings=run_settings(source.get("settings", {})),
+                      judge_model=judge)
     return dict(pmid=pmid, run_id=descriptor["id"], run=descriptor, track=run["track"], model=model,
                 title=view["record"].get("title"), policy=run.get("policy"), paper_available=True,
                 paper={**paper, "pmid": pmid, "sections": view["record"]["sections"]},
                 quality={k: v for k, v in quality.items() if k not in {"metadata_file", "parsed_file"}},
                 sources={"run_dir": None}, predictions=list(predictions.values()), references=refs,
-                metrics=metrics, raw=run.get("raw"), fingerprint=fingerprint,
+                metrics=metrics, exact_metrics=exact, calls=calls, raw=run.get("raw"), fingerprint=fingerprint,
                 warnings=[str(w) for w in run.get("warnings", [])], received=peer,
                 score_stage=run.get("score_stage"), run_score_stage=run.get("run_score_stage"),
                 fact_review={"requested": requested, "reviewed": reviewed, "remaining": requested - reviewed})
@@ -768,6 +795,10 @@ class CurationStore:
             if "run" in detail:
                 detail["run"] = {k: v for k, v in detail["run"].items()
                                  if k not in {"run_dir", "evaluation_dir"}}
+                if "settings" in detail["run"]:
+                    detail["run"]["settings"] = run_settings(detail["run"]["settings"])
+            if "calls" in detail:
+                detail["calls"] = call_details(detail["calls"], detail.get("quality", {}))
             if "quality" in detail:
                 detail["quality"] = {k: v for k, v in detail["quality"].items()
                                      if k not in {"metadata_file", "parsed_file"}}
@@ -787,6 +818,42 @@ def _md(value):
     return re.sub(r"([\\`*_{}\[\]()#+!|])", r"\\\1", html.escape(text, quote=False))
 
 
+def _run_markdown(run):
+    descriptor = run.get("run", {})
+    settings = run_settings(descriptor.get("settings", {}))
+    cap = settings["max_new_tokens"]
+    quality = run.get("quality", {})
+    limit = f"{cap:,} tokens per call" if cap is not None else "unrecorded"
+    total = quality.get("output_tokens")
+    lines = ["", f"**Output limit** · {limit}"]
+    if type(total) is int:
+        lines[-1] += f" · **Output tokens for this paper** · {total:,}"
+    judge = descriptor.get("judge_model")
+    if judge:
+        label = "Reported judge" if descriptor.get("received") else "Fact judge"
+        lines.extend(["", f"**{label}** · {_md(judge)}"])
+    if type(quality.get("hit_output_token_limit")) is bool:
+        label = "Any call hit the limit" if run.get("track") == "A2" else "Output limit reached"
+        lines.extend(["", f"**{label}** · " + ("Yes" if quality["hit_output_token_limit"] else "No")])
+    labels = {"prompt_version": "Prompt", "section_mode": "Sections", "max_input_tokens": "Input limit",
+              "temperature": "Temperature", "top_p": "Top p", "top_k": "Top k", "seed": "Seed",
+              "reasoning_effort": "Reasoning", "qwen_enable_thinking": "Thinking", "service_tier": "Service tier",
+              "repetition_penalty": "Repetition penalty", "no_repeat_ngram_size": "No-repeat n-gram size",
+              "actual_device": "Device", "actual_dtype": "Data type"}
+    fields = [f"{label} {_md(settings[key])}" for key, label in labels.items() if key in settings]
+    if fields:
+        lines.extend(["", "**Recorded settings** · " + " · ".join(fields)])
+    calls = run.get("calls")
+    if calls:
+        lines.extend(["", "| Call | Target gene | Status | Input tokens | Output tokens | Limit reached |",
+                      "|---:|---|---|---:|---:|---|"])
+        for call in calls:
+            cells = [call.get(k) for k in ("call_index", "target_gene", "status", "input_tokens", "output_tokens")]
+            cells.append({True: "Yes", False: "No"}.get(call.get("hit_output_token_limit")))
+            lines.append("| " + " | ".join(_md(v) if v is not None else "—" for v in cells) + " |")
+    return lines
+
+
 def report_markdown(export):
     """Render the same captured review snapshot returned by the JSON export."""
     view, run, review = export["paper"], export["run"], export["human_review"]
@@ -804,6 +871,7 @@ def report_markdown(export):
         source_id = run.get("run", {}).get("run_id", run.get("run_id"))
         lines.extend(["", "## Extraction and review", "",
                       f"{_md(run.get('model'))} · track {_md(run.get('track'))} · run {_md(source_id)}",
+                      *_run_markdown(run),
                       "", f"Pipeline scoring stage · {_md(run.get('score_stage') or 'unspecified')}.",
                       "", f"Human review covered {counts['matched'] + counts['no_match']} of {counts['scorable']} "
                       f"scorable predictions. Reference scope covers all five Task 1 categories."])
@@ -815,7 +883,9 @@ def report_markdown(export):
                 lines.append("| " + " | ".join(_md(row.get(k)) for k in
                              ("ground_truth_id", "gene", "category", "annotation")) + " |")
         lines.extend(["", "| Source | TP | FP | FN | Precision | Recall | F1 |", "|---|---:|---:|---:|---:|---:|---:|"])
-        for label, scores in [("Pipeline (run reference)", run.get("metrics")), ("Human (active reference)", review["metrics"])]:
+        baseline = run.get("exact_metrics") if run.get("run", {}).get("has_review") else None
+        for label, scores in [("Exact (before judge)", baseline), ("Pipeline (run reference)", run.get("metrics")),
+                              ("Human (active reference)", review["metrics"])]:
             if scores:
                 lines.append("| " + label + " | " + " | ".join(_md(scores.get(k)) if scores.get(k) is not None else "—"
                              for k in ("TP", "FP", "FN", "precision", "recall", "f1")) + " |")

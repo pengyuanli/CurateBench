@@ -31,6 +31,7 @@ MODELS = {
     "codex": ("gpt-6.2-sol",),
 }
 JUDGE_MODEL = "gpt-6.2-astra"
+OUTPUT_LIMITS = (1536, 2048, 4096)
 _ACTIVE = {"queued", "running"}
 
 
@@ -58,6 +59,7 @@ def _connections(root):
 def _options(routes, judge, identity):
     return {
         "models": [{"id": name, "limit": route != "codex"} for name, route in routes.items()],
+        "output_limits": list(OUTPUT_LIMITS),
         "judge": judge,
         "revision": canonical_sha256([routes, judge, identity]),
     }
@@ -149,8 +151,8 @@ class WorkbenchJobs:
         if action == "extract" and backend in ("sail", "chat"):
             if max_completion_tokens is None:
                 max_completion_tokens = MAX_COMPLETION_TOKENS
-            if type(max_completion_tokens) is not int or max_completion_tokens not in (2048, 4096):
-                raise JobError("Choose a 2048 or 4096 token completion budget.")
+            if type(max_completion_tokens) is not int or max_completion_tokens not in OUTPUT_LIMITS:
+                raise JobError("Choose a supported output limit per call.")
         elif max_completion_tokens is not None:
             raise JobError("This operation does not accept a completion budget.")
         if annotation_revision is not None and (type(annotation_revision) is not int or annotation_revision < 0):

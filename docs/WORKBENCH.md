@@ -2,7 +2,7 @@
 
 The workbench puts a paper’s reference annotations next to the model’s statements. Read the evidence, decide whether the statements mean the same thing, and correct any mistakes.
 
-Follow the [illustrated user manual (PDF)](CurateBench_User_Manual.pdf) alongside the workbench. Page 5 explains the review panel, page 14 explains the scores and pages 22–23 show how to share a review.
+Follow the [illustrated user manual (PDF)](CurateBench_User_Manual.pdf) alongside the workbench. Page 5 explains the review panel, page 14 explains the scores and pages 22–23 show how to share a review. Pages 26–31 cover output limits, per-gene usage, study reports and per-paper exports.
 
 ## Open the sample
 
@@ -13,6 +13,12 @@ python3 -m curatebench.workbench
 ```
 
 Open [CurateBench on this computer](http://127.0.0.1:8765). Leave the terminal open while reviewing and press Ctrl-C to stop. Viewing saved results and recording decisions work offline with the Python standard library.
+
+## Find a paper or model in a large study
+
+**Choose paper** lists each PMID once. Search across all pages by PMID or words from the title, in any order. Use **Previous** and **Next** to browse ten entries at a time. When the library contains both evaluated and newly imported papers, use **With results** or **No results yet**. The current paper is highlighted. Opening another paper keeps the same saved run if available.
+
+Long model and version menus open a searchable list. Type a name or ID, then select a row or press Enter for a single match. Escape keeps the previous selection. After a batch finishes, reopen **Choose paper** for new papers or **Change result** for additional runs of the current paper.
 
 ## Start with your own papers
 
@@ -35,7 +41,7 @@ The saved experiments are examples. A new paper can be imported and scored even 
 
 **Missed by AI** means the system could not pair a human annotation with an AI prediction. When candidates are available, use **Review predictions** to inspect them one at a time. **Save match** links the selected prediction. Each annotation can be claimed once per review, within the same gene and category.
 
-**Change result** lists each model once and offers the extraction methods available for that paper and model. Expand **saved versions** to switch between runs, exact matching, judge review and shared copies. The selector shows the scoring policy and result ID. Find the original run ID in **More → Scores and run details → Run settings and saved files**.
+**Change result** lets you pick a **model**, **gene selection method** and **output limit per call**. Only saved combinations appear. A disabled limit means only one is available. **Not recorded** means the run did not record a limit. The picker keeps the limit across changes when possible and flags a fallback. Open **saved versions** or **Result details** for the review stage, policy, settings and run ID. Browsing never submits a model request.
 
 To correct the reference itself, use **Edit** beside the annotation or **More → Edit annotations**. Saving a change creates a local revision and starts a new review for that revision. Previously saved results keep their original reference set.
 
@@ -47,17 +53,31 @@ Search by gene, term or ontology ID and optionally select a category. Select a r
 
 ## Understand scores and compare results
 
-See the [score summary](images/workbench-scores.png) and [comparison filtered to blind extraction](images/workbench-comparison.png) for PMID 22822152 in the Gold24 study.
+See the [score summary for A2](images/workbench-scores.png) and [comparison filtered to blind extraction](images/workbench-comparison.png) for PMID 19809494 in the expanded study.
 
 **More → Scores and run details** shows the saved system scores for the selected paper, model and method. Precision counts the share of scored predictions that matched. Recall counts the share of annotations recovered. F1 combines the two. **Your review** tracks decisions against the active annotation revision. Its scores appear once the revision is complete and all eligible predictions from a usable extraction have decisions. Expand **Run settings and saved files** for the source paths and fingerprints.
 
-**More → Compare results** compares one paper at a time. Choose a scoring group, filter by extraction method or model, then select a column heading to reverse or change the ranking. F1 starts highest first. Green and amber mark the highest and lowest values in each visible score column, including ties. A column with only one distinct value has no highlights. Select a model name to open the underlying predictions.
+For a reviewed result, the **Exact** and **With judge** rows show how many matches the judge added. **Extraction settings and validation** lists recorded parameters and format checks. **Token usage by gene** breaks A2 down by call. For example, Kimi produced 1,244, 1,606 and 988 tokens for three genes on PMID 19809494. This totals 3,838 tokens, although no call reached its 2,048-token limit. A limit hit alone cannot establish why the model stopped or whether a fact was lost.
 
-The table checks article text and reference content, separates matching policies and keeps exact scores apart from judge-reviewed scores. Different recorded judge protocols appear in separate groups. Older results without protocol identifiers are marked as such. Unscored and partially judged fact results are excluded. Runs with no usable output still count as misses under the benchmark rules. These comparisons use saved system results. For scores across papers, use [notebook 04](../notebooks/04_compare.ipynb).
+**More → Compare results → This paper** compares results for one paper. Choose a scoring group and filter by method, model and output limit. **More filters** appears when additional recorded parameters vary. Select a column header to sort. F1 starts highest first. Green and amber mark the highest and lowest values in each visible score column, including ties. A column with only one distinct value has no highlights. Select a model to inspect its result. Selecting a pre-judge score reconstructed from a reviewed run opens both scores in the details view.
+
+The table checks article text and reference content, separates matching policies and keeps exact scores apart from judge-reviewed scores. Different recorded judge protocols appear in separate groups. Older results without protocol identifiers are marked as such. Unscored and partially judged fact results are excluded. Runs with no usable output still count as misses under the benchmark rules. The table uses saved system results, independent of your personal review.
+
+## Compare output limits across papers
+
+Open **More → Compare results → Study reports**. This works offline from a Git checkout.
+
+1. Choose **Output limits · 24 matched papers**. Use **Method** to change between B, A1 and A2. **Scoring** switches between exact matching and judge-reviewed scores. The [paired comparison](../results/experiments/task1_gold24_reviewed_v2_20261214/README.md#output-limits-on-the-same-24-papers) covers the five models with both limits. The paper, prompt and reference set match within each method. A2 receives the limit separately for every gene.
+2. Read each pair from 2,048 to 4,096. **Change** measures F1 in percentage points. **Parse errors** counts papers with an unreadable response. **Limit hits** counts papers where at least one response reached the cap. These counts can overlap. Use **Per-paper scores** to inspect one model's matched papers. The [paired counts](../results/experiments/task1_gold24_reviewed_v2_20261214/completion_limits_per_paper.csv) include both run IDs.
+3. Choose a study under **Report** to compare all models and methods in that study. **Measure** offers all annotations, supplied genes only, B gene discovery, category scores, output quality and token usage when recorded. The historical A1 evidence review rates 806 cited sentences separately from the fact scores. Click a heading to sort and **Download CSV** to export the table. CSV scores are fractions from 0 to 1 and changes are percentage points.
+
+Study reports use completed score tables. Reopen the tab to discover new local checkpoints. **Core · primary** reports are cumulative, so use the largest completed count for the latest results. The paired comparison stays at 24 papers even as the study grows. New batch comparisons can be generated with [notebook 04](../notebooks/04_compare.ipynb). Pilot snapshots with older formats remain in the [results index](../results/README.md#recorded-experiments).
+
+Only machines with the matching inference and evaluation artifacts can open the full article and model output for each version. The published tables work without those private files. On a machine with both sets of runs, try **Choose paper → 19809494**, **Change result → Kimi K3.1 Pro → B** and switch between 2,048 and 4,096 under v2.
 
 ## Exchange a review
 
-- **Send a paper.** Use **More → Export review** and choose the JSON review package. It includes the article, annotations, model output, evidence, automatic decisions and current human verdicts. Include initials if helpful. For independent assessments, send the same package before adding human judgments.
+- **Send a paper.** Use **More → Export review** and choose the JSON review package. It includes the article, annotations, model output, evidence, automatic decisions and current human verdicts. Recorded settings, exact scores and per-gene token counts travel with the review. Include initials if helpful. For independent assessments, send the same package before adding human judgments.
 - **Review a received file.** Use **More → Import paper or review**, choose the JSON input and open the file. A shared review appears alongside your own decisions. If the annotations differ, compare both under **More → Edit annotations**. Copying the received set creates a new revision after confirmation.
 - **Return the review.** Export a new JSON package with your initials. Choose Markdown instead to send a readable report. Local edit history and cleared notes stay in the reviewer’s database.
 
@@ -72,7 +92,7 @@ The table checks article text and reference content, separates matching policies
 | Load papers from a folder | Place UTF-8 files in [data/inbox](../data/inbox/README.md), then select **More → Sync local files**. |
 | Finish a reference set | **More → Edit annotations**. Mark the annotations complete when ready, including when the verified set is empty. |
 | Score saved predictions against revised annotations | **More → Scores and run details → Re-evaluate saved extraction**. This uses the original inference files. With the semantic judge unchecked it works offline. |
-| Start live extraction | **More → Run a model**. Choose a model and a gene selection method, then confirm the run. A submitted job runs independently of the browser tab. |
+| Start live extraction | **More → Run a model**. Choose the model, method and per-call output limit when supported. Changing any of these resets the confirmation. A submitted job runs independently of the browser tab. |
 
 ## Connect your own model
 

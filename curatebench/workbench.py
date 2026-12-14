@@ -19,6 +19,7 @@ from curatebench_evaluation import SCORED_TASK1_CATEGORIES
 ROOT = Path(__file__).resolve().parents[1]
 STATIC = Path(__file__).with_name("workbench_static")
 ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
+          "/studies.js": ("studies.js", "text/javascript"),
           "/app.js": ("app.js", "text/javascript")}
 
 
@@ -186,6 +187,9 @@ class Workbench:
     def get(self, path, params):
         if path == "/api/catalog":
             return self.catalog()
+        if path == "/api/studies":
+            from curatebench.workbench_reports import reports
+            return reports(self.root)
         if path == "/api/jobs":
             return self.jobs.get(params["id"]) if "id" in params else self.jobs.list()
         if path == "/api/comparison":

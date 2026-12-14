@@ -4,7 +4,7 @@ from shutil import copy2, copytree
 from tempfile import TemporaryDirectory
 import unittest
 
-from curatebench.workbench_data import WorkbenchData, comparison_row
+from curatebench.workbench_data import WorkbenchData, _judge_model, _manifest_settings, comparison_row
 from curatebench_evaluation import apply_judge_decisions, evaluate_tracked_run
 
 
@@ -58,6 +58,58 @@ class WorkbenchDataTests(unittest.TestCase):
         semantic = next(r for r in matches if r["review_status"] == "semantic_match")
         self.assertTrue(any(c["equivalent"] and c["judge_assignment"] == "accepted_one_to_one"
                             for c in semantic["candidates"]))
+        self.assertEqual(d["exact_metrics"]["TP"], 1)
+        self.assertEqual(d["exact_metrics"]["f1"], .1)
+        self.assertEqual(d["metrics"]["f1"], .2)
+        self.assertEqual(comparison_row(d)["exact_metrics"], d["exact_metrics"])
+
+    def test_per_call_cap_survives_a_merged_total_above_the_limit(self):
+        run = next(r for r in self.data.runs(self.pmid) if r["track"] == "A2")
+        self.assertEqual(run["settings"]["max_new_tokens"], 2048)
+        self.assertEqual(run["settings"]["prompt_version"], "task1-contract-v1.2")
+        self.assertEqual(run["settings"]["section_mode"], "full")
+        self.assertIs(run["settings"]["qwen_enable_thinking"], False)
+        self.assertIsNone(run["judge_model"])  # Legacy bundle lacks a verified judge protocol.
+        detail = self.data.detail(self.pmid, run["id"])
+        summary = comparison_row(detail)
+        self.assertEqual(summary["run"]["settings"], run["settings"])
+        self.assertEqual(summary["output_tokens"], 4096)
+        self.assertTrue(summary["hit_output_token_limit"])
+        self.assertTrue(summary["parse_error"])
+        self.assertFalse(summary["strict_valid"])
+        self.assertEqual([c["output_tokens"] for c in detail["calls"]], [2048, 2048])
+        self.assertTrue(all(c["hit_output_token_limit"] for c in detail["calls"]))
+        self.assertNotIn("call_dir", str(detail["calls"]))
+
+    def test_no_inferred_limit_or_private_manifest_fields(self):
+        manifest = {"generation": {"output_tokens": 2048, "temperature": 0, "service_tier": "flex",
+                                   "api_key": "secret", "endpoint": "private"},
+                    "prompt_version": "old", "data": {"section_mode": "results_only"}}
+        self.assertEqual(_manifest_settings(manifest), {
+            "max_new_tokens": None, "temperature": 0, "service_tier": "flex",
+            "prompt_version": "old", "section_mode": "results_only",
+        })
+        run = self.data.runs(self.pmid)[0]
+        (self.root / run["run_dir"] / "manifest.json").write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, "manifest changed"):
+            self.data.detail(self.pmid, run["id"])
+        self.data.refresh()
+        self.assertNotIn(run["id"], {r["id"] for r in self.data.runs(self.pmid)})
+
+    def test_judge_model_requires_a_matching_receipt_and_protocol(self):
+        from curatebench.codex_pilot_review import _review_prompt
+        from curatebench.review_provenance import judge_protocol_sha256
+        task = "task1_fact_equivalence"
+        settings = {"model": "fixture/judge", "provider": "test"}
+        protocols = {task: judge_protocol_sha256(task, settings, _review_prompt(task, ["<case>"], "<article>"))}
+        summary = {"judge_protocols": protocols, "evaluation_sha256": "e" * 64}
+        receipt = {"status": "completed", "judge_settings": settings, "judge_model": settings["model"],
+                   "judge_protocols": protocols, "judged": {"m_B": summary}, "states_sha256": {"m_B": "e" * 64}}
+        folder = Path("review/m/B")
+        self.assertEqual(_judge_model(folder, summary, receipt), "fixture/judge")
+        self.assertIsNone(_judge_model(folder, summary, {**receipt, "judge_model": "other",
+                                                        "judge_settings": {**settings, "model": "other"}}))
+        self.assertIsNone(_judge_model(folder, summary, {**receipt, "states_sha256": {}}))
 
     def test_comparison_scope_uses_article_and_reference_content(self):
         run = next(r for r in self.data.runs("21906946") if r["track"] == "A1")
@@ -171,6 +223,39 @@ class WorkbenchDataTests(unittest.TestCase):
         self.assertEqual(row["score_stage"], "judge_adjusted_partial")
         self.assertEqual(row["scope_sha256"], comparison_row(previous)["scope_sha256"])
         self.assertEqual(self.data.refresh(), [])
+
+    def test_verified_cumulative_review_takes_precedence_over_a_reused_pilot(self):
+        from hashlib import sha256
+        local = self.root / "outputs/evaluation"
+        dataset = self.root / "data/samples/task1_gold8_budgeted_20261016.jsonl"
+        output = local / "shared"
+        state = evaluate_tracked_run(self.bundle / "inference/B", dataset, output, paper_ids=[self.pmid])
+        for name in ("z_pilot", "a_cumulative"):
+            folder = local / name
+            review = folder / "reviews"
+            apply_judge_decisions(state, [], review_tasks=["task1_fact_equivalence"],
+                                  output_dir=review / "extractor/B",
+                                  judge_protocols={"task1_fact_equivalence": "b" * 64})
+            cohorts = {"first": {"evaluations": {"B": {"extractor": str(output)}},
+                                 "review_directory": str(review)}}
+            if name == "a_cumulative":
+                cohorts["next"] = {"evaluations": {}}
+            path = folder / "run_plan.json"
+            path.write_text(json.dumps({"cohorts": cohorts, "models": {"extractor": {"label": "example"}}}))
+            (folder / "verified.json").write_text(json.dumps({"run_plan.json": sha256(path.read_bytes()).hexdigest()}))
+        self.data.refresh()
+        runs = [r for r in self.data.runs(self.pmid) if r["evaluation_dir"] == "outputs/evaluation/shared"]
+        self.assertEqual(len(runs), 1)
+        key = runs[0]["id"]
+        self.assertIn("a_cumulative", self.data.detail(self.pmid, key)["sources"]["judged_dir"])
+        entry = {"sources": {"first:B:extractor": {
+            "sha256": sha256((output / "evaluation_state.json").read_bytes()).hexdigest(),
+            "decisions_sha256": "f" * 64,
+        }}}
+        (local / "a_cumulative/comparison_manifest.json").write_text(json.dumps(entry))
+        self.data.refresh()
+        with self.assertRaisesRegex(ValueError, "decisions differ"):
+            self.data.detail(self.pmid, key)
 
     def test_incomplete_and_malformed_external_results_do_not_break_saved_papers(self):
         before = self.data.catalog()["papers"]

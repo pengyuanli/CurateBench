@@ -297,6 +297,47 @@ class CurationTests(unittest.TestCase):
         self.assertEqual(returned["human_review"]["decisions"][0]["reason"], "Separate verdict")
         self.assertNotIn("history", returned["run"]["received"])
 
+    def test_settings_call_breakdown_and_scores_survive_sharing(self):
+        source = {"run_id": "run1", "settings": {"max_new_tokens": 2048, "temperature": 0,
+                  "qwen_enable_thinking": False, "api_key": "private"}, "has_review": True,
+                  "judge_model": "fixture/judge"}
+        calls = [{"target_gene": f"abc-{i}", "call_index": i, "output_tokens": 1500,
+                  "hit_output_token_limit": False, "call_dir": "/private", "status": "valid"} for i in (1,2)]
+        exact = {"TP": 0, "FP": 2, "FN": 2, "precision": 0, "recall": 0, "f1": 0}
+        pred, *others = self.detail["predictions"]
+        match = {**pred, "status": "TP", "match_method": "llm_judge", "ground_truth_id": self.ref,
+                 "candidates": [{"ground_truth_id": self.ref, "equivalent": True,
+                                 "judge_assignment": "accepted_one_to_one"}]}
+        detail = {**self.detail, "run": source, "track": "A2", "calls": calls, "exact_metrics": exact,
+                  "predictions": [match, *others], "metrics": {"TP": 1, "FP": 1, "FN": 1},
+                  "quality": {"output_tokens": 3000}, "fact_judge_protocol": "a" * 64}
+        package = self.store.export(self.view, detail, for_sharing=True)
+        self.assertNotIn("private", json.dumps(package))
+        target = CurationStore(self.path.with_name("shared.sqlite"))
+        received = target.received_detail("17", target.import_review(package)["run_id"])
+        self.assertEqual(received["run"]["settings"], {"max_new_tokens": 2048, "temperature": 0,
+                                                      "qwen_enable_thinking": False})
+        self.assertEqual(received["run"]["judge_model"], "fixture/judge")
+        self.assertIsNone(received.get("fact_judge_protocol"))
+        self.assertEqual(received["exact_metrics"], exact)
+        self.assertEqual(received["calls"][1]["output_tokens"], 1500)
+        report = target.export_markdown(target.paper("17"), received)
+        for expected in ("2,048 tokens per call", "3,000", "Reported judge", "fixture/judge",
+                         "Exact (before judge)", "abc-2", "Thinking False"):
+            self.assertIn(expected, report)
+
+    def test_malformed_shared_settings_and_inconsistent_counts_are_rejected(self):
+        target = CurationStore(self.path.with_name("other.sqlite"))
+        package = self.store.export(self.view, self.detail)
+        package.pop("snapshot_sha256")
+        invalid = [{"run": {"settings": {"max_new_tokens": cap}}} for cap in (True, 0, -1, "4096")]
+        invalid += [{"calls": [{"call_index": 1, "target_gene": "a", "status": "valid"}]},
+                    {"exact_metrics": {"TP": 2, "FP": 0, "FN": 0}}]
+        for change in invalid:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                target.import_review({**package, "run": {**self.detail, **change}})
+        self.assertEqual(target.list_papers(), [])
+
     def test_shared_reference_adoption_preserves_evidence_and_local_revision(self):
         shared_facts = [{**fact("body"), "gene_id": "WB:2", "evidence_codes": ["IDA"],
                          "source_refs": ["PMID:17"], "relation": "expressed_in"}]

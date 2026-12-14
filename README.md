@@ -4,7 +4,7 @@ CurateBench evaluates how well language models turn biomedical papers into struc
 
 The **review workbench** lets a curator compare an annotation with a model prediction, locate the cited passage and record a verdict. The **research notebooks** run the same extraction and evaluation code across papers and models.
 
-**[Workbench user manual (PDF)](docs/CurateBench_User_Manual.pdf)** · [Research guide](docs/README.md) · [Eight-model results](results/experiments/task1_multimodel_gold24_20261117/three-track/README.md) · [Data and transfer instructions](data/README.md)
+**[Workbench user manual (PDF)](docs/CurateBench_User_Manual.pdf)** · [Research guide](docs/README.md) · [Eight-model results](results/experiments/task1_gold24_reviewed_v2_20261214/README.md) · [Data and transfer instructions](data/README.md)
 
 ## Review your first paper
 
@@ -19,6 +19,8 @@ python3 -m curatebench.workbench
 3. **Show in article** highlights the passage. **Back to review** returns to the same row. **Match** and **No match** save a local decision. Stop the server with Ctrl-C when finished.
 
 The Git checkout includes **eight sample papers** with saved predictions and the **24-paper study reports**. To browse all 24 papers and eight models in the workbench, [restore the study archive](data/README.md#restore-the-gold24-study) or use the full project package. New studies can start from [your own papers and model connection](docs/WORKBENCH.md#start-with-your-own-papers).
+
+To compare output limits offline, open **More → Compare results → Study reports → Output limits**. Choose B, A1 or A2 and switch between exact and judge-reviewed scores. Expand **Per-paper scores** for a model’s 24 paired results. The [guide](docs/WORKBENCH.md#compare-output-limits-across-papers) explains the filters and CSV exports.
 
 ![CurateBench showing the reference, prediction, judge rationale and source evidence for lipl-4](docs/images/workbench-review.png)
 
@@ -57,8 +59,11 @@ The [November study](results/experiments/task1_multimodel_gold24_20261117/three-
 |---|---:|---:|---:|
 | [Exact matches, verified by offline replay](results/experiments/2026-12-13_gold24_exact_replay.md) | 10.00% | 12.35% | 13.56% |
 | [Historical semantic review, v1](results/experiments/task1_multimodel_gold24_20261117/three-track/scores.csv) | 12.70% | 16.08% | 17.68% |
+| [December semantic review, v2](results/experiments/task1_gold24_reviewed_v2_20261214/README.md) | 14.04% | 17.30% | 19.37% |
 
-On these 24 papers, mean exact F1 was highest when each call focused on a single gene. That method required 47 extraction calls per model, compared with 24 for each of the other methods. The December replay verified all 576 paper-level exact scores. The 5,631 candidate pairs generated under v2 still need their own semantic review.
+On these 24 papers, mean F1 was highest when each call focused on a single gene. That method required 47 extraction calls per model, compared with 24 for each of the other methods. The December replay verified all 576 paper-level exact scores. The v2 judge assessed 2,708 distinct cases across 5,631 candidate pairs. Both the judge and matching policy changed between reviews.
+
+The [expanded Gold study](docs/GOLD_STUDY.md) separates 440 papers with title or abstract hints from 28 with reference-derived hints. Five extractors also ran on [the same 24 papers at two output limits](results/experiments/task1_gold24_reviewed_v2_20261214/README.md#output-limits-on-the-same-24-papers). At 4,096 tokens per call, all five had fewer parse errors on B than at 2,048. Changes in judge-reviewed F1 varied by model and method.
 
 ## Data and project structure
 

@@ -97,11 +97,12 @@ class WorkbenchJobTests(unittest.TestCase):
         self.assertEqual(summary["score_stage"], "not_evaluated")
 
     def test_live_backend_uses_fixed_argv_and_provider_key_stays_outside_receipt(self):
-        for provider, model in (("sail", jobs.MODELS["sail"][0]), ("codex", jobs.MODELS["codex"][0])):
-            with self.subTest(provider=provider):
+        for provider, cap in [("sail", n) for n in jobs.OUTPUT_LIMITS] + [("codex", None)]:
+            with self.subTest(provider=provider, cap=cap):
+                model = jobs.MODELS[provider][0]
                 self.folder.mkdir(exist_ok=True)
                 row = {"id": "1" * 32, "backend": provider, "track": "A2", "model": model,
-                       "max_completion_tokens": 4096 if provider == "sail" else None}
+                       "max_completion_tokens": cap}
                 with patch.object(jobs, "_sail_api_key", return_value="private-test-credential"), \
                         patch.object(jobs.shutil, "which", return_value="codex"), \
                         patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0)) as runner:
@@ -111,7 +112,7 @@ class WorkbenchJobTests(unittest.TestCase):
                 self.assertEqual(args[args.index("--tracks") + 1], "A2")
                 self.assertEqual("--execute" in args, provider == "sail")
                 if provider == "sail":
-                    self.assertEqual(args[args.index("--max-completion-tokens") + 1], "4096")
+                    self.assertEqual(args[args.index("--max-completion-tokens") + 1], str(cap))
                 else:
                     self.assertNotIn("--max-completion-tokens", args)
                 self.assertFalse(runner.call_args.kwargs.get("shell", False))

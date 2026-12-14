@@ -8,14 +8,15 @@ from curatebench_evaluation import (
     apply_judge_decisions,
     build_judge_prompt,
     evaluate_tracked_run,
+    judge_request_sha256,
 )
 
 
-def _metadata(pmid, *, parse_error, hit_limit=False):
+def _metadata(pmid, *, parse_error, hit_limit=False, run_id="synthetic-run"):
     checks_pass = not parse_error
     return {
         "schema_version": "1.0",
-        "run_id": "synthetic-run",
+        "run_id": run_id,
         "status": "invalid",
         "pmid": pmid,
         "model": "example/model",
@@ -98,7 +99,7 @@ class TrackedEvaluationTests(unittest.TestCase):
                 json.dumps({"example/model": response}), encoding="utf-8"
             )
             (run_dir / "metadata" / "7.json").write_text(
-                json.dumps(_metadata("7", parse_error=False)), encoding="utf-8"
+                json.dumps(_metadata("7", parse_error=False, run_id="synthetic-targeted")), encoding="utf-8"
             )
 
             result = evaluate_tracked_run(run_dir, gt_file, root / "evaluation")
@@ -118,7 +119,7 @@ class TrackedEvaluationTests(unittest.TestCase):
             self.assertEqual(native["target_gene_source_counts"], {"title_abstract": 1})
             self.assertEqual(paper_row["target_gene_source"], "title_abstract")
             self.assertEqual(paper_row["target_scope_status"], "scored")
-            self.assertEqual(result["summary"]["schema_version"], "1.1")
+            self.assertEqual(result["summary"]["schema_version"], "1.2")
             with (root / "evaluation" / "model_summary.csv").open(
                 newline="", encoding="utf-8"
             ) as handle:
@@ -147,7 +148,7 @@ class TrackedEvaluationTests(unittest.TestCase):
                     "data": {"selected_pmids": ["1"]},
                 }), encoding="utf-8")
                 (run_dir / "metadata" / "1.json").write_text(
-                    json.dumps({**_metadata("1", parse_error=True), "test": test}),
+                    json.dumps({**_metadata("1", parse_error=True, run_id="run"), "test": test}),
                     encoding="utf-8",
                 )
                 (run_dir / "parsed" / "1.json").write_text(
@@ -430,9 +431,19 @@ class TrackedEvaluationTests(unittest.TestCase):
             },
         ]
 
+        by_request = {r["request_id"]: r for r in requests}
+        for decision in decisions:
+            request = by_request[decision["request_id"]]
+            decision["request_sha256"] = judge_request_sha256(request)
+            decision["reason"] = "Test verdict"
+            if request["task"] == "task1_fact_equivalence":
+                decision["relation"] = "exact"
+            else:
+                decision["experiment_type"] = None
+
         with tempfile.TemporaryDirectory() as directory:
             judged = apply_judge_decisions(
-                {"fact_rows": facts, "evidence_rows": evidence_rows},
+                {"fact_rows": facts, "evidence_rows": evidence_rows, "judge_requests": requests},
                 decisions,
                 requests=requests,
                 output_dir=directory,

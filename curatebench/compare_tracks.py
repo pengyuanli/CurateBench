@@ -261,11 +261,22 @@ def compare_tracks(a1_evaluation, a2_evaluation, papers, output_dir):
     a1, a1_path = _load_state(a1_evaluation)
     a2, a2_path = _load_state(a2_evaluation)
     targets = _load_targets(papers)
+    from curatebench_evaluation import load_prepared_papers
+    from .review_provenance import matching_policy, verify_comparison_inputs
+    paper_records = load_prepared_papers(papers)
+    source_cache = {}
+    for state, path, track in ((a1, a1_path, "A1"), (a2, a2_path, "A2")):
+        verify_comparison_inputs(state, path, track, paper_records, source_cache)
+    if matching_policy(a1) != matching_policy(a2):
+        raise ValueError("Cannot compare different fact matching policies")
     a1_runs = _rows_by_pmid(a1["run_rows"])
     a2_runs = _rows_by_pmid(a2["run_rows"])
-    overlap = sorted(set(a1_runs) & set(a2_runs), key=lambda value: (not value.isdigit(), int(value) if value.isdigit() else value))
+    attempted = set(a1_runs) & set(a2_runs)
+    scorable = {p for p in attempted if all(r[p].get("evaluation_status","evaluated") == "evaluated"
+                                           for r in (a1_runs, a2_runs))}
+    overlap = sorted(scorable, key=lambda value: (not value.isdigit(), int(value) if value.isdigit() else value))
     if not overlap:
-        raise ValueError("A1 and A2 evaluations have no overlapping PMIDs to compare")
+        raise ValueError("A1 and A2 evaluations have no overlapping PMIDs eligible for scoring")
     missing_papers = [pmid for pmid in overlap if pmid not in targets]
     if missing_papers:
         raise ValueError(
@@ -277,6 +288,8 @@ def compare_tracks(a1_evaluation, a2_evaluation, papers, output_dir):
         "a2": _track_summary(a2, overlap, targets),
     }
     warnings = []
+    if attempted - scorable:
+        warnings.append(f"Excluded {len(attempted - scorable)} common paper(s) without completed annotation.")
     if track_summaries["a1"]["models"] != track_summaries["a2"]["models"]:
         warnings.append("A1 and A2 model identifiers differ; performance is not a controlled track comparison.")
     if track_summaries["a1"]["tests"] != track_summaries["a2"]["tests"]:
@@ -301,6 +314,7 @@ def compare_tracks(a1_evaluation, a2_evaluation, papers, output_dir):
             "prepared_papers": str(Path(papers)),
         },
         "overlap_pmids": overlap,
+        "excluded_unannotated_pmids": sorted(attempted - scorable),
         "tracks": track_summaries,
         "a2_minus_a1": _delta(track_summaries["a1"], track_summaries["a2"]),
         "warnings": warnings,

@@ -9,12 +9,14 @@ import json
 from math import fsum
 from pathlib import Path
 
-from curatebench_evaluation import SCORED_TASK1_CATEGORIES
+from curatebench_evaluation import SCORED_TASK1_CATEGORIES, load_prepared_papers
 
 from .compare_experiments import _curated_gene_sets, _gene_discovery
 from .compare_tracks import _load_targets, _metric, _primary_scored_rows
 from .experiment import atomic_json, atomic_text, sha256_file
 from .export_subset import _selection_pmids
+from .model_report import write_model_report
+from .review_provenance import evaluation_sha256, matching_policy, verify_comparison_inputs, verify_review
 
 
 def _read(path: Path) -> dict:
@@ -33,7 +35,17 @@ def _csv(path: Path, rows: list[dict]) -> None:
 def compare_models(plan_file: str | Path, output: str | Path) -> dict:
     """Write exact and, when complete, reviewed scores on common PMIDs."""
     plan_file, output = Path(plan_file), Path(output)
+    existing = output / "comparison_manifest.json"
+    generated_tables = {"scores.csv", "per_paper.csv", "category_scores.csv", "gene_discovery.csv", "report.md"}
+    if existing.is_file() and set(_read(existing).get("published_tables", {})) - generated_tables:
+        raise ValueError(f"Output directory contains a published experiment. Choose a fresh directory: {output}")
     plan = _read(plan_file)
+    archived_manifest = plan_file.with_name("comparison_manifest.json")
+    pins = _read(archived_manifest).get("sources", {}) if archived_manifest.is_file() else {}
+    papers_by_pmid = load_prepared_papers(plan["dataset"])
+    source_cache = {}
+    policies = set()
+    fact_protocols = set()
     targets = _load_targets(plan["dataset"])
     model_names = plan["models"]
     coverage = {}
@@ -58,6 +70,10 @@ def compare_models(plan_file: str | Path, output: str | Path) -> dict:
             expected_sources = set()
             for model, path in present.items():
                 state = _read(path)
+                verify_comparison_inputs(state, path, track, papers_by_pmid, source_cache)
+                policies.add(matching_policy(state))
+                if len(policies) > 1:
+                    raise ValueError("Cannot compare different fact matching policies")
                 evaluation_source = _read(path.with_name("evaluation_manifest.json"))["source"]
                 expected_sources.add(evaluation_source["ground_truth_sha256"])
                 by_pmid = {str(row["pmid"]): row for row in state["run_rows"]}
@@ -65,7 +81,10 @@ def compare_models(plan_file: str | Path, output: str | Path) -> dict:
                     raise ValueError(f"Unexpected attempted papers in {path}")
                 if any(row["model"] != model_names[model]["id"] for row in by_pmid.values()):
                     raise ValueError(f"Model ID mismatch in {path}")
-                reports[model] = {"runs": by_pmid, "exact": state["fact_rows"]}
+                scorable = {p: r for p, r in by_pmid.items() if r.get("evaluation_status", "evaluated") == "evaluated"}
+                reports[model] = {"runs": scorable, "exact": state["fact_rows"]}
+                if set(by_pmid) != set(scorable):
+                    coverage[key].setdefault("excluded_unannotated_by_model", {})[model] = sorted(set(by_pmid) - set(scorable))
                 info = {
                     "evaluation_state": str(path), "sha256": sha256_file(path),
                     "ground_truth_sha256": evaluation_source["ground_truth_sha256"],
@@ -77,25 +96,42 @@ def compare_models(plan_file: str | Path, output: str | Path) -> dict:
                 review_root = Path(review_locations.get(model, config["review_directory"]))
                 review_path = review_root / "manifest.json"
                 review = _read(review_path) if review_path.exists() else None
+                if review and review.get("status", "completed") != "completed":
+                    raise ValueError(f"Incomplete review manifest: {review_path}")
                 judged = review_root / model / track
                 review_id = f"{model}_{track}"
                 if review and "task1_fact_equivalence" in review.get("tasks", []) and review_id in review["judged"]:
-                    reviewed_state = Path(review["states"][review_id])
-                    if reviewed_state.resolve() != path.resolve():
-                        raise ValueError(f"Judge decisions refer to a different evaluation: {reviewed_state}")
-                    summary = review["judged"][review_id]
+                    review_hash = review.get("states_sha256", {}).get(review_id)
+                    if review_hash and review_hash != evaluation_sha256(state):
+                        raise ValueError(f"Judge decisions belong to a different evaluation: {path}")
+                    summary = _read(judged / "judge_summary.json")
+                    if summary != review["judged"][review_id] or ("tasks" in summary and set(summary["tasks"]) != set(review["tasks"])):
+                        raise ValueError(f"Review summary differs from its manifest: {judged}")
+                    verify_review(judged, state, path, summary, pin=pins.get(f"{cohort}:{track}:{model}"),
+                                  tasks=review["tasks"])
                     info["judge_coverage"] = {
                         field: summary[field] for field in ("score_stage", "request_count", "recognized_decision_count")
                     }
                     if summary["score_stage"] == "judge_adjusted_complete" and not summary["unknown_decision_count"]:
+                        protocol = review.get("judge_protocols", {}).get("task1_fact_equivalence")
+                        if protocol:
+                            if protocol != summary.get("judge_protocols", {}).get("task1_fact_equivalence"):
+                                raise ValueError("Fact-review protocol differs between root and per-evaluation receipts")
+                        elif not review_hash and pins.get(f"{cohort}:{track}:{model}", {}).get("sha256") == info["sha256"]:
+                            protocol = ("archived", review.get("judge_model"), review.get("policy"))
+                        else:
+                            raise ValueError("Missing fact-review protocol in the judge manifest")
+                        fact_protocols.add(protocol)
+                        if len(fact_protocols) > 1:
+                            raise ValueError("Cannot compare scores from different fact-judge protocols")
                         with (judged / "fact_level_judged.csv").open(newline="", encoding="utf-8") as handle:
                             reports[model]["fact_reviewed"] = list(csv.DictReader(handle))
                         info["decisions_sha256"] = sha256_file(judged / "decisions.jsonl")
                 sources[f"{cohort}:{track}:{model}"] = info
             if len(expected_sources) > 1:
                 raise ValueError(f"Ground-truth dataset hashes differ for {key}")
-            coverage[key]["attempted_by_model"] = {model: len(report["runs"]) for model, report in reports.items()}
-            if len(reports) == len(available):
+            coverage[key]["attempted_by_model"] = {model: sources[f"{cohort}:{track}:{model}"]["attempted"] for model in reports}
+            if reports and len(reports) == len(available):
                 common = set.intersection(*(set(report["runs"]) for report in reports.values()))
                 coverage[key]["common_pmids"] = [pmid for pmid in selected if pmid in common]
                 if common:
@@ -136,6 +172,10 @@ def compare_models(plan_file: str | Path, output: str | Path) -> dict:
         if all("fact_reviewed" in report for report in reports.values()):
             stages.append("fact_reviewed")
         for pmid in common:
+            digests = {r["runs"][pmid]["input_prompt_sha256"] for r in reports.values()
+                       if r["runs"][pmid].get("input_prompt_sha256")}
+            if len(digests) > 1:
+                raise ValueError(f"Input prompt differs for {cohort} {track} {pmid}")
             counts = {report["runs"][pmid]["ground_truth_fact_count"] for report in reports.values()}
             if len(counts) != 1:
                 raise ValueError(f"Mismatched ground-truth denominators: {cohort} {track} {pmid}")
@@ -177,10 +217,13 @@ def compare_models(plan_file: str | Path, output: str | Path) -> dict:
     _csv(output / "scores.csv", scores)
     _csv(output / "per_paper.csv", papers)
     _csv(output / "category_scores.csv", categories)
-    tables = ["scores.csv", "per_paper.csv", "category_scores.csv"]
+    write_model_report(output, scores, coverage, next(iter(policies)), gene_scores)
+    tables = ["scores.csv", "per_paper.csv", "category_scores.csv", "report.md"]
     if gene_scores:
         _csv(output / "gene_discovery.csv", gene_scores)
         tables.append("gene_discovery.csv")
+    else:
+        (output / "gene_discovery.csv").unlink(missing_ok=True)
     manifest = {"plan": str(plan_file), "coverage": coverage, "sources": sources,
                 "published_tables": {name: sha256_file(output / name) for name in tables
                                      if (output / name).exists()}}

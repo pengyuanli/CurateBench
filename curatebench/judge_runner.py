@@ -24,6 +24,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
+from .review_provenance import VerdictCache, canonical_sha256, judge_protocol_sha256
+
 
 JUDGE_RUN_SCHEMA_VERSION = "1.0"
 SUPPORTED_TASKS = ("task1_fact_equivalence", "task2_evidence_support")
@@ -216,6 +218,8 @@ def validate_judge_payload(task: str, payload: Any) -> list[str]:
         if key in payload and not isinstance(payload[key], str):
             errors.append(f"{key}_must_be_string")
 
+    if isinstance(payload.get("reason"), str) and not payload["reason"].strip():
+        errors.append("reason_must_be_nonempty")
     if task == "task1_fact_equivalence":
         require_bool("equivalent")
         require_string("relation")
@@ -229,11 +233,14 @@ def validate_judge_payload(task: str, payload: Any) -> list[str]:
             "unrelated",
         }:
             errors.append("relation_has_invalid_value")
+        if isinstance(payload.get("equivalent"), bool) and isinstance(relation, str):
+            if payload["equivalent"] != (relation == "exact"):
+                errors.append("equivalent_and_relation_disagree")
         confidence = payload.get("confidence")
         if isinstance(confidence, bool) or not isinstance(confidence, (int, float)):
             if "confidence" in payload:
                 errors.append("confidence_must_be_number")
-        elif not 0.0 <= float(confidence) <= 1.0:
+        elif not 0.0 <= confidence <= 1.0:
             errors.append("confidence_must_be_between_0_and_1")
     else:
         require_string("supports_fact")
@@ -241,15 +248,15 @@ def validate_judge_payload(task: str, payload: Any) -> list[str]:
         require_bool("experimental_support")
         require_bool("hallucination")
         require_string("reason")
-        if payload.get("supports_fact") not in {"Yes", "Partial/Weak", "No"}:
+        if payload.get("supports_fact") not in ("Yes", "Partial/Weak", "No"):
             if "supports_fact" in payload:
                 errors.append("supports_fact_has_invalid_value")
-        if payload.get("evidence_class") not in {
+        if payload.get("evidence_class") not in (
             "direct_experimental",
             "background_only",
             "interpretive_or_speculative",
             "other",
-        }:
+        ):
             if "evidence_class" in payload:
                 errors.append("evidence_class_has_invalid_value")
         experiment_type = payload.get("experiment_type")
@@ -282,7 +289,10 @@ def parse_and_validate_decision(
     }
     if errors or payload is None:
         return None, validation
-    return {"request_id": request["request_id"], **payload}, validation
+    from curatebench_evaluation import judge_request_sha256
+
+    return {"request_id": request["request_id"], "request_sha256": judge_request_sha256(request),
+            **payload}, validation
 
 
 def _openai_output_text(response: Any) -> str:
@@ -303,6 +313,22 @@ def _openai_output_text(response: Any) -> str:
     if not pieces:
         raise ValueError("OpenAI response contained no output text")
     return "\n".join(pieces).strip()
+
+
+class ChatJudgeBackend:
+    """Use the same locally configured connection as the extraction workbench."""
+
+    def __init__(self, model: str):
+        from .chat_endpoint import load_endpoint
+        self.endpoint = load_endpoint()
+        if not model or self.endpoint is None or model != self.endpoint.judge_model:
+            raise ValueError("Choose the judge model configured in .env.")
+
+    def provenance(self):
+        return {**self.endpoint.judge_settings(), "instruction_sha256": sha256_text(JUDGE_SYSTEM_PROMPT)}
+
+    def generate(self, prompt: str, task: str):
+        return self.endpoint.judge(JUDGE_SYSTEM_PROMPT + "\n\n" + prompt, self.endpoint.judge_model)
 
 
 class OpenAIResponsesBackend:
@@ -610,6 +636,18 @@ def _validate_requests(rows: list[dict[str, Any]]) -> None:
         if request_id in seen:
             raise ValueError(f"Duplicate request_id in bundle: {request_id}")
         seen.add(request_id)
+        scoped = any(field in row for field in ("paper_sha256", "experiment_track", "run_id"))
+        if scoped and "request_sha256" not in row:
+            raise ValueError(f"Judge bundle is missing its candidate binding: {request_id}")
+        if "request_sha256" in row or row.get("required_output"):
+            from curatebench_evaluation import build_judge_prompt, judge_request_sha256
+            if "rubric_sha256" in row:
+                from curatebench_evaluation import judge_rubric_sha256
+                if row["rubric_sha256"] != judge_rubric_sha256(row):
+                    raise ValueError(f"Judge rubric changed since evaluation: {request_id}")
+            if (("request_sha256" in row and row["request_sha256"] != judge_request_sha256(row))
+                    or row.get("prompt") != build_judge_prompt(row)):
+                raise ValueError(f"Judge bundle prompt or candidate changed: {request_id}")
         if row.get("task") not in SUPPORTED_TASKS:
             raise ValueError(f"Bundle row {index} has unsupported task: {row.get('task')}")
         if not isinstance(row.get("prompt"), str) or not row["prompt"].strip():
@@ -667,6 +705,8 @@ def run_judge_bundle(
     retry_failures: bool = False,
     max_attempts: int = 2,
     progress: bool = False,
+    papers: str | Path | None = None,
+    case_cache: str | Path | None = None,
 ) -> dict[str, Any]:
     """Run a filtered bundle and return a resumable, audit-ready summary."""
     if max_attempts < 1:
@@ -686,12 +726,31 @@ def run_judge_bundle(
     if limit not in (None, 0):
         selected = selected[:limit]
 
+    scoped_evidence = [r for r in selected if r["task"] == "task2_evidence_support" and "paper_sha256" in r]
+    article_context = {}
+    if scoped_evidence:
+        from curatebench_evaluation import load_prepared_papers
+        from .prompts import sections_to_text
+        manifest = bundle_path.with_name("evaluation_manifest.json")
+        if papers is None and manifest.is_file():
+            papers = json.loads(manifest.read_text())["source"]["ground_truth"]
+        if papers is None:
+            raise ValueError("Choose the prepared papers for source-grounded evidence review with --papers")
+        records = load_prepared_papers(papers)
+        for r in scoped_evidence:
+            paper = records.get(r["pmid"])
+            if paper is None or canonical_sha256(paper) != r["paper_sha256"]:
+                raise ValueError(f"Article text or annotations changed: {r['pmid']}")
+            article_context[r["pmid"]] = sections_to_text(paper["sections"])
+
     bundle_hash = sha256_file(bundle_path)
     backend_provenance = _json_safe(backend.provenance())
     identity = {
         "provider": backend_provenance.get("provider"),
         "model": backend_provenance.get("model"),
     }
+    protocols = {task: judge_protocol_sha256(task, backend_provenance, "single-case with verified evidence article v1")
+                 for task in task_filter}
     manifest_path = output_dir / "manifest.json"
     if manifest_path.exists():
         if not resume:
@@ -701,18 +760,34 @@ def run_judge_bundle(
         previous = json.loads(manifest_path.read_text(encoding="utf-8"))
         if previous.get("bundle", {}).get("sha256") != bundle_hash:
             raise ValueError("Cannot resume: judge bundle content has changed")
+        if previous.get("judge_protocols") != protocols:
+            raise ValueError("Cannot resume: judge protocol changed")
+        if previous.get("judge_system_prompt_sha256") != sha256_text(JUDGE_SYSTEM_PROMPT):
+            raise ValueError("Cannot resume: judge instructions changed")
         if previous.get("backend_identity") != identity:
             raise ValueError("Cannot resume: judge backend or model has changed")
         if previous.get("selection", {}).get("tasks") != list(task_filter):
             raise ValueError("Cannot resume: task filter has changed")
         if previous.get("selection", {}).get("limit") != limit:
             raise ValueError("Cannot resume: request limit has changed")
+        previous_backend = previous.get("requested_backend", previous.get("backend", {}))
+        for field, value in backend_provenance.items():
+            if not field.startswith("resolved_") and previous_backend.get(field) != value:
+                raise ValueError(f"Cannot resume: judge backend setting changed: {field}")
         started_at = previous.get("started_at", utc_now())
     else:
+        if output_dir.exists() and any(output_dir.iterdir()):
+            raise ValueError("Judge output directory contains files without a resume manifest")
         output_dir.mkdir(parents=True, exist_ok=True)
         started_at = utc_now()
 
+    bound = any("request_sha256" in r for r in selected)
+    cache_path = Path(case_cache or ("outputs/evaluation/shared_judge_cases.sqlite3" if bound
+                                     else output_dir / "shared_judge_cases.sqlite3"))
+    cache = VerdictCache(cache_path)
     manifest = {
+        "case_cache": str(cache_path),
+        "judge_protocols": protocols,
         "schema_version": JUDGE_RUN_SCHEMA_VERSION,
         "status": "running",
         "started_at": started_at,
@@ -723,6 +798,7 @@ def run_judge_bundle(
             "request_count": len(all_requests),
         },
         "backend_identity": identity,
+        "requested_backend": backend_provenance,
         "backend": backend_provenance,
         "judge_system_prompt_sha256": sha256_text(JUDGE_SYSTEM_PROMPT),
         "runner_sha256": sha256_file(__file__),
@@ -750,10 +826,30 @@ def run_judge_bundle(
         for index, request in enumerate(selected, 1):
             key = request_key(request["request_id"])
             metadata_path = output_dir / "metadata" / f"{key}.json"
+            effective_prompt = request["prompt"]
+            if request["task"] == "task2_evidence_support" and request.get("pmid") in article_context:
+                effective_prompt = ("Source article:\n" + article_context[request["pmid"]] + "\n\n" + effective_prompt)
+            case_id = canonical_sha256([protocols[request["task"]], request.get("pmid"), effective_prompt])
+            cached = cache.verdict(case_id, request["task"])
             previous_metadata = None
             if metadata_path.is_file():
                 previous_metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+                if (previous_metadata.get("request_id") != request["request_id"]
+                        or previous_metadata.get("prompt_sha256") != sha256_text(effective_prompt)
+                        or previous_metadata.get("case_sha256") != case_id):
+                    raise ValueError("Cannot resume: per-request provenance differs")
                 previous_status = previous_metadata.get("status")
+                if previous_status == "valid":
+                    expected = previous_metadata["decision"]
+                    payload = {k: v for k, v in expected.items() if k not in ("request_id", "request_sha256", "judge_protocol_sha256")}
+                    from curatebench_evaluation import judge_request_sha256
+                    if (expected.get("request_id") != request["request_id"] or
+                            expected.get("request_sha256") != judge_request_sha256(request)
+                            or expected.get("judge_protocol_sha256") != protocols[request["task"]] or cached != payload):
+                        raise ValueError(f"Cannot resume: stored decision or binding differs for {key}")
+                    for attempt in previous_metadata["attempts"]:
+                        if attempt.get("raw_file") and sha256_file(output_dir / attempt["raw_file"]) != attempt["raw_sha256"]:
+                            raise ValueError(f"Cannot resume: stored judge response changed for {key}")
                 if previous_status == "valid" or (
                     previous_status in {"invalid", "error"} and not retry_failures
                 ):
@@ -771,15 +867,17 @@ def run_judge_bundle(
                 "status": "running",
                 "started_at": (previous_metadata or {}).get("started_at", utc_now()),
                 "updated_at": utc_now(),
-                "prompt_sha256": sha256_text(request["prompt"]),
+                "prompt_sha256": sha256_text(effective_prompt),
+                "case_sha256": case_id,
+                "reused_case": cached is not None,
                 "backend": _json_safe(backend.provenance()),
                 "attempts": attempts,
             }
             atomic_json(metadata_path, metadata)
-            attempt_prompt = request["prompt"]
+            attempt_prompt = effective_prompt
             decision = None
             final_errors = []
-            for _ in range(max_attempts):
+            for _ in range(max_attempts if cached is None else 0):
                 attempt_number = len(attempts) + 1
                 attempt_started = utc_now()
                 try:
@@ -823,8 +921,19 @@ def run_judge_bundle(
                 atomic_json(metadata_path, metadata)
                 if decision is not None:
                     break
-                attempt_prompt = _retry_prompt(request["prompt"], final_errors)
+                attempt_prompt = _retry_prompt(effective_prompt, final_errors)
 
+            if cached is not None or decision is not None:
+                from curatebench_evaluation import judge_request_sha256
+                if cached is None:
+                    payload = {k: v for k, v in decision.items() if k not in ("request_id", "request_sha256", "judge_protocol_sha256")}
+                    cached = cache.verdict(case_id, request["task"], payload, origin={
+                        "raw_file": str(output_dir / attempts[-1]["raw_file"]),
+                        "raw_sha256": attempts[-1]["raw_sha256"],
+                    })
+                metadata["case_origin"] = cache.origin(case_id)
+                decision = {"request_id": request["request_id"], "request_sha256": judge_request_sha256(request),
+                            "judge_protocol_sha256": protocols[request["task"]], **cached}
             metadata["status"] = (
                 "valid"
                 if decision is not None
@@ -845,27 +954,26 @@ def run_judge_bundle(
                 )
     except KeyboardInterrupt:
         interrupted = True
-    finally:
-        decisions, failures, counts = _terminal_metadata(output_dir, selected)
-        write_jsonl(output_dir / "decisions.jsonl", decisions)
-        write_jsonl(output_dir / "failures.jsonl", failures)
-        manifest.update(
-            {
-                "status": "interrupted" if interrupted else "completed",
-                "updated_at": utc_now(),
-                "completed_at": None if interrupted else utc_now(),
-                "backend": _json_safe(backend.provenance()),
-                "counts": counts,
-                "skipped_this_invocation": skipped,
-                "outputs": {
-                    "decisions": "decisions.jsonl",
-                    "failures": "failures.jsonl",
-                    "raw_directory": "raw",
-                    "metadata_directory": "metadata",
-                },
-            }
-        )
-        atomic_json(manifest_path, manifest)
+    decisions, failures, counts = _terminal_metadata(output_dir, selected)
+    write_jsonl(output_dir / "decisions.jsonl", decisions)
+    write_jsonl(output_dir / "failures.jsonl", failures)
+    manifest.update(
+        {
+            "status": "interrupted" if interrupted else "completed",
+            "updated_at": utc_now(),
+            "completed_at": None if interrupted else utc_now(),
+            "backend": _json_safe(backend.provenance()),
+            "counts": counts,
+            "skipped_this_invocation": skipped,
+            "outputs": {
+                "decisions": "decisions.jsonl",
+                "failures": "failures.jsonl",
+                "raw_directory": "raw",
+                "metadata_directory": "metadata",
+            },
+        }
+    )
+    atomic_json(manifest_path, manifest)
     if interrupted:
         raise KeyboardInterrupt
     return {
@@ -880,7 +988,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Execute CurateBench judge prompts")
     parser.add_argument("--bundle", required=True)
     parser.add_argument("--output-dir", required=True)
-    parser.add_argument("--backend", required=True, choices=("openai", "hf"))
+    parser.add_argument("--backend", required=True, choices=("openai", "hf", "chat"))
     parser.add_argument("--model", required=True)
     parser.add_argument("--task", action="append", choices=SUPPORTED_TASKS)
     parser.add_argument("--limit", type=int)
@@ -897,6 +1005,8 @@ def _build_parser() -> argparse.ArgumentParser:
         ),
     )
 
+    parser.add_argument("--papers", help="Prepared paper records for bound evidence requests")
+    parser.add_argument("--case-cache", help="Shared SQLite file for equivalent judge cases")
     parser.add_argument("--api-key-env", default="OPENAI_API_KEY")
     parser.add_argument("--base-url")
     parser.add_argument("--no-structured-output", action="store_true")
@@ -913,7 +1023,9 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
-    if args.backend == "openai":
+    if args.backend == "chat":
+        backend = ChatJudgeBackend(args.model)
+    elif args.backend == "openai":
         backend = OpenAIResponsesBackend(
             args.model,
             api_key_env=args.api_key_env,
@@ -944,7 +1056,7 @@ def main(argv: list[str] | None = None) -> int:
         resume=not args.no_resume,
         retry_failures=args.retry_failures,
         max_attempts=args.max_attempts,
-        progress=True,
+        progress=True, papers=args.papers, case_cache=args.case_cache,
     )
     print(json.dumps(result["manifest"]["counts"], indent=2))
     return 0 if not result["failures"] else 1

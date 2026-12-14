@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from curatebench.compare_experiments import compare_experiments, main
+from curatebench_evaluation import apply_judge_decisions, evaluate_evidence, judge_request_sha256, match_facts
 
 
 def fact(pmid, gene, status, **extra):
@@ -156,37 +157,34 @@ class ThreeTrackComparisonTests(unittest.TestCase):
             papers = self._papers(root)
             evaluations, judged_dirs = {}, {}
             for label in ("A1", "A2", "B"):
-                evaluations[label] = self._state(
-                    root,
-                    label,
-                    [fact("2", "target-1", "FP"), fact("2", "target-1", "FN")],
-                    [run("2", label)],
-                    [{"pmid": "2", "prediction_id": f"{label}:0"}],
-                )
+                test = "B" if label == "B" else "A"
+                prediction = {
+                    "pmid": "2", "model": "example/model", "test": test, "prediction_id": f"{label}:0",
+                    "gene": "target-1", "category": "biological_processes",
+                    "statement": "target-1 is involved in division", "term": "division", "term_norm": "division",
+                    "evidence_sentences": ["Experiment reported division."],
+                }
+                reference = {"pmid": "2", "gene": "target-1", "category": "biological_processes",
+                             "ground_truth_id": "gt", "annotation": "target-1 is involved in cell division",
+                             "term": "cell division", "term_norm": "cell division", "ontology_id": ""}
+                facts, fact_requests = match_facts([prediction], [reference])
+                evidence, evidence_requests = evaluate_evidence([prediction], {"sections": []})
+                evaluations[label] = self._state(root, label, facts, [run("2", label)], evidence)
+                path = evaluations[label] / "evaluation_state.json"
+                state = json.loads(path.read_text())
+                state["judge_requests"] = fact_requests + evidence_requests
+                path.write_text(json.dumps(state))
+                verdicts = [
+                    {"equivalent": True, "relation": "exact", "confidence": 1, "reason": "Equivalent in context."},
+                    {"supports_fact": "Yes", "evidence_class": "direct_experimental", "experimental_support": True,
+                     "experiment_type": "imaging", "faithfulness_score": 8, "hallucination": False,
+                     "reason": "A measured phenotype."},
+                ]
+                decisions = [{**verdict, "request_id": request["request_id"],
+                              "request_sha256": judge_request_sha256(request)}
+                             for verdict, request in zip(verdicts, state["judge_requests"])]
                 judged = root / f"{label.lower()}_judged"
-                judged.mkdir()
-                write_csv(
-                    judged / "fact_level_judged.csv",
-                    [
-                        fact("2", "target-1", "TP"),
-                        fact("2", "target-1", "RESOLVED_BY_JUDGE"),
-                    ],
-                )
-                write_csv(
-                    judged / "evidence_level_judged.csv",
-                    [
-                        {
-                            "pmid": "2",
-                            "prediction_id": f"{label}:0",
-                            "judge_faithfulness_score": 8,
-                            "judge_evidence_class": "direct_experimental",
-                            "judge_hallucination": False,
-                        }
-                    ],
-                )
-                (judged / "judge_summary.json").write_text(
-                    json.dumps({"score_stage": "judge_adjusted_complete"}), encoding="utf-8"
-                )
+                apply_judge_decisions(state, decisions, output_dir=judged)
                 judged_dirs[label] = judged
             result = compare_experiments(
                 evaluations["A1"],

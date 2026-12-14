@@ -28,7 +28,8 @@ from curatebench.compare_tracks import (
     _rows_by_pmid,
     _write_csv,
 )
-from curatebench_evaluation import SCORED_TASK1_CATEGORIES
+from curatebench_evaluation import SCORED_TASK1_CATEGORIES, load_prepared_papers
+from .review_provenance import matching_policy, verify_comparison_inputs, verify_review
 
 
 SCHEMA_VERSION = "1.0"
@@ -55,7 +56,7 @@ def _read_csv(path):
         return list(csv.DictReader(handle))
 
 
-def _load_judged(directory):
+def _load_judged(directory, state, state_path):
     directory = Path(directory)
     summary = json.loads((directory / "judge_summary.json").read_text(encoding="utf-8"))
     if summary.get("score_stage") not in {
@@ -63,6 +64,9 @@ def _load_judged(directory):
         "judge_adjusted_partial",
     }:
         raise ValueError(f"Unrecognized judged score stage in {directory}")
+    if "tasks" in summary and "task1_fact_equivalence" not in summary["tasks"]:
+        raise ValueError(f"Fact comparison requires fact-equivalence review: {directory}")
+    verify_review(directory, state, state_path, summary)
     return {
         "fact_rows": _read_csv(directory / "fact_level_judged.csv"),
         "evidence_rows": _read_csv(directory / "evidence_level_judged.csv"),
@@ -335,7 +339,7 @@ def _coverage(states, protocols, row_maps, common):
         status = "selection_unverified"
     elif len({frozenset(selected_sets[label]) for label in TRACKS}) != 1:
         status = "selection_mismatch"
-    elif all(set(row_maps[label]) == selected_sets[label] for label in TRACKS):
+    elif all(set(row_maps[label]) == selected_sets[label] == common_set for label in TRACKS):
         status = "complete_selected_set"
     else:
         status = "partial_selected_set"
@@ -648,10 +652,17 @@ def compare_experiments(
     if any(judged_dirs.values()) and not all(judged_dirs.values()):
         raise ValueError("Provide judged outputs for all three tracks or none")
     states, state_paths = {}, {}
+    paper_records = load_prepared_papers(papers)
+    source_cache = {}
     for label in TRACKS:
         states[label], state_paths[label] = _load_state(evaluation_dirs[label])
+        verify_comparison_inputs(states[label], state_paths[label], label, paper_records, source_cache)
+    if len({matching_policy(state) for state in states.values()}) > 1:
+        raise ValueError("Cannot compare different fact matching policies")
     row_maps = {label: _rows_by_pmid(states[label]["run_rows"]) for label in TRACKS}
-    common = sorted(set.intersection(*(set(rows) for rows in row_maps.values())), key=_pmid_sort_key)
+    attempted = set.intersection(*(set(rows) for rows in row_maps.values()))
+    common = sorted((p for p in attempted if all(rows[p].get("evaluation_status", "evaluated") == "evaluated"
+                                                 for rows in row_maps.values())), key=_pmid_sort_key)
     if not common:
         raise ValueError("A1, A2, and B have no common evaluated PMIDs")
     targets = _load_targets(papers)
@@ -667,6 +678,9 @@ def compare_experiments(
     warnings = []
     protocols = {label: _run_protocol(states[label], common) for label in TRACKS}
     coverage = _coverage(states, protocols, row_maps, common)
+    coverage["excluded_unannotated_pmids"] = sorted(attempted - set(common), key=_pmid_sort_key)
+    if coverage["excluded_unannotated_pmids"]:
+        warnings.append(f"Excluded {len(coverage['excluded_unannotated_pmids'])} common paper(s) without completed annotation.")
     if coverage["status"] != "complete_selected_set":
         warnings.append(
             f"Selection coverage is {coverage['status']}; scores use only "
@@ -696,8 +710,14 @@ def compare_experiments(
     score_stage = "deterministic_pre_judge"
     if all(judged_dirs.values()):
         for label in TRACKS:
-            judged = _load_judged(judged_dirs[label])
+            judged = _load_judged(judged_dirs[label], states[label], state_paths[label])
             states[label] = {**states[label], **judged}
+        fact_protocols = {states[label]["judge_summary"].get("judge_protocols", {}).get("task1_fact_equivalence")
+                          for label in TRACKS}
+        if len(fact_protocols) > 1:
+            raise ValueError("Cannot compare scores from different fact-judge protocols")
+        if fact_protocols == {None}:
+            warnings.append("The saved review receipts do not record a judge model and rubric identity.")
         score_stage = (
             "judge_adjusted_complete"
             if all(

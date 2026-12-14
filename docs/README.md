@@ -1,5 +1,7 @@
 # CurateBench documentation
 
+The [illustrated workbench manual (PDF)](CurateBench_User_Manual.pdf) walks through a saved paper, then shows how to add annotations, compare models and exchange reviews. Download the PDF to use its clickable contents and bookmarks.
+
 ## Start with a saved result
 
 From the repository root, run `python3 -m curatebench.workbench` and open

@@ -2,6 +2,8 @@
 
 The workbench puts a paper’s reference annotations next to the model’s statements. Read the evidence, decide whether the statements mean the same thing, and correct any mistakes.
 
+Follow the [illustrated user manual (PDF)](CurateBench_User_Manual.pdf) alongside the workbench. Page 5 explains the review panel, page 14 explains the scores and pages 22–23 show how to share a review.
+
 ## Open the sample
 
 With Python 3.11 or newer, open the repository or extracted project directory in a terminal and run

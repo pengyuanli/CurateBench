@@ -4,7 +4,7 @@ CurateBench evaluates how well language models turn biomedical papers into struc
 
 The **review workbench** lets a curator compare an annotation with a model prediction, locate the cited passage and record a verdict. The **research notebooks** run the same extraction and evaluation code across papers and models.
 
-**[Open the research guide](docs/README.md)** · [Eight-model results](results/experiments/task1_multimodel_gold24_20261117/three-track/README.md) · [Data and transfer instructions](data/README.md)
+**[Workbench user manual (PDF)](docs/CurateBench_User_Manual.pdf)** · [Research guide](docs/README.md) · [Eight-model results](results/experiments/task1_multimodel_gold24_20261117/three-track/README.md) · [Data and transfer instructions](data/README.md)
 
 ## Review your first paper
 

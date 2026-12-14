@@ -1,0 +1,317 @@
+{
+  "source": "published",
+  "papers": 24,
+  "track": "B",
+  "low": 2048,
+  "high": 4096,
+  "rows": [
+    {
+      "model": "GLM-5.3-Flash",
+      "before": {
+        "exact": 0.14318706697459585,
+        "parse_errors": 9,
+        "output_cap_papers": 9,
+        "reviewed": 0.18937644341801385
+      },
+      "after": {
+        "exact": 0.1371841155234657,
+        "parse_errors": 0,
+        "output_cap_papers": 0,
+        "reviewed": 0.20938628158844766
+      }
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "before": {
+        "exact": 0.12757201646090535,
+        "parse_errors": 3,
+        "output_cap_papers": 3,
+        "reviewed": 0.17695473251028807
+      },
+      "after": {
+        "exact": 0.13636363636363635,
+        "parse_errors": 0,
+        "output_cap_papers": 0,
+        "reviewed": 0.20833333333333334
+      }
+    },
+    {
+      "model": "GLM-5.3",
+      "before": {
+        "exact": 0.10309278350515463,
+        "parse_errors": 15,
+        "output_cap_papers": 12,
+        "reviewed": 0.11855670103092783
+      },
+      "after": {
+        "exact": 0.18661257606490872,
+        "parse_errors": 3,
+        "output_cap_papers": 3,
+        "reviewed": 0.2434077079107505
+      }
+    },
+    {
+      "model": "gemma-4-31B-it",
+      "before": {
+        "exact": 0.11522633744855967,
+        "parse_errors": 3,
+        "output_cap_papers": 3,
+        "reviewed": 0.16872427983539096
+      },
+      "after": {
+        "exact": 0.1252302025782689,
+        "parse_errors": 0,
+        "output_cap_papers": 0,
+        "reviewed": 0.1841620626151013
+      }
+    },
+    {
+      "model": "Kimi-K3.1-Pro",
+      "before": {
+        "exact": 0.039660056657223795,
+        "parse_errors": 19,
+        "output_cap_papers": 19,
+        "reviewed": 0.0453257790368272
+      },
+      "after": {
+        "exact": 0.19144602851323828,
+        "parse_errors": 5,
+        "output_cap_papers": 5,
+        "reviewed": 0.2240325865580448
+      }
+    }
+  ],
+  "by_track": {
+    "B": [
+      {
+        "model": "GLM-5.3-Flash",
+        "before": {
+          "exact": 0.14318706697459585,
+          "parse_errors": 9,
+          "output_cap_papers": 9,
+          "reviewed": 0.18937644341801385
+        },
+        "after": {
+          "exact": 0.1371841155234657,
+          "parse_errors": 0,
+          "output_cap_papers": 0,
+          "reviewed": 0.20938628158844766
+        }
+      },
+      {
+        "model": "DeepSeek-V4.1-Flash-1017",
+        "before": {
+          "exact": 0.12757201646090535,
+          "parse_errors": 3,
+          "output_cap_papers": 3,
+          "reviewed": 0.17695473251028807
+        },
+        "after": {
+          "exact": 0.13636363636363635,
+          "parse_errors": 0,
+          "output_cap_papers": 0,
+          "reviewed": 0.20833333333333334
+        }
+      },
+      {
+        "model": "GLM-5.3",
+        "before": {
+          "exact": 0.10309278350515463,
+          "parse_errors": 15,
+          "output_cap_papers": 12,
+          "reviewed": 0.11855670103092783
+        },
+        "after": {
+          "exact": 0.18661257606490872,
+          "parse_errors": 3,
+          "output_cap_papers": 3,
+          "reviewed": 0.2434077079107505
+        }
+      },
+      {
+        "model": "gemma-4-31B-it",
+        "before": {
+          "exact": 0.11522633744855967,
+          "parse_errors": 3,
+          "output_cap_papers": 3,
+          "reviewed": 0.16872427983539096
+        },
+        "after": {
+          "exact": 0.1252302025782689,
+          "parse_errors": 0,
+          "output_cap_papers": 0,
+          "reviewed": 0.1841620626151013
+        }
+      },
+      {
+        "model": "Kimi-K3.1-Pro",
+        "before": {
+          "exact": 0.039660056657223795,
+          "parse_errors": 19,
+          "output_cap_papers": 19,
+          "reviewed": 0.0453257790368272
+        },
+        "after": {
+          "exact": 0.19144602851323828,
+          "parse_errors": 5,
+          "output_cap_papers": 5,
+          "reviewed": 0.2240325865580448
+        }
+      }
+    ],
+    "A1": [
+      {
+        "model": "GLM-5.3-Flash",
+        "before": {
+          "exact": 0.13114754098360656,
+          "parse_errors": 1,
+          "output_cap_papers": 1,
+          "reviewed": 0.19672131147540983
+        },
+        "after": {
+          "exact": 0.15169660678642716,
+          "parse_errors": 0,
+          "output_cap_papers": 0,
+          "reviewed": 0.2435129740518962
+        }
+      },
+      {
+        "model": "DeepSeek-V4.1-Flash-1017",
+        "before": {
+          "exact": 0.14254859611231102,
+          "parse_errors": 0,
+          "output_cap_papers": 0,
+          "reviewed": 0.20734341252699784
+        },
+        "after": {
+          "exact": 0.13646055437100213,
+          "parse_errors": 0,
+          "output_cap_papers": 0,
+          "reviewed": 0.21748400852878466
+        }
+      },
+      {
+        "model": "GLM-5.3",
+        "before": {
+          "exact": 0.1451990632318501,
+          "parse_errors": 8,
+          "output_cap_papers": 0,
+          "reviewed": 0.1873536299765808
+        },
+        "after": {
+          "exact": 0.11467889908256881,
+          "parse_errors": 6,
+          "output_cap_papers": 0,
+          "reviewed": 0.15137614678899083
+        }
+      },
+      {
+        "model": "gemma-4-31B-it",
+        "before": {
+          "exact": 0.1148936170212766,
+          "parse_errors": 0,
+          "output_cap_papers": 0,
+          "reviewed": 0.18723404255319148
+        },
+        "after": {
+          "exact": 0.10970464135021098,
+          "parse_errors": 0,
+          "output_cap_papers": 0,
+          "reviewed": 0.18143459915611815
+        }
+      },
+      {
+        "model": "Kimi-K3.1-Pro",
+        "before": {
+          "exact": 0.11557788944723618,
+          "parse_errors": 9,
+          "output_cap_papers": 11,
+          "reviewed": 0.1306532663316583
+        },
+        "after": {
+          "exact": 0.19230769230769232,
+          "parse_errors": 1,
+          "output_cap_papers": 1,
+          "reviewed": 0.2222222222222222
+        }
+      }
+    ],
+    "A2": [
+      {
+        "model": "GLM-5.3-Flash",
+        "before": {
+          "exact": 0.15010141987829614,
+          "parse_errors": 0,
+          "output_cap_papers": 0,
+          "reviewed": 0.21095334685598377
+        },
+        "after": {
+          "exact": 0.1532258064516129,
+          "parse_errors": 0,
+          "output_cap_papers": 0,
+          "reviewed": 0.21774193548387097
+        }
+      },
+      {
+        "model": "DeepSeek-V4.1-Flash-1017",
+        "before": {
+          "exact": 0.1316348195329087,
+          "parse_errors": 0,
+          "output_cap_papers": 0,
+          "reviewed": 0.19957537154989385
+        },
+        "after": {
+          "exact": 0.14799154334038056,
+          "parse_errors": 0,
+          "output_cap_papers": 0,
+          "reviewed": 0.21987315010570824
+        }
+      },
+      {
+        "model": "GLM-5.3",
+        "before": {
+          "exact": 0.13414634146341464,
+          "parse_errors": 3,
+          "output_cap_papers": 0,
+          "reviewed": 0.1991869918699187
+        },
+        "after": {
+          "exact": 0.16049382716049382,
+          "parse_errors": 1,
+          "output_cap_papers": 0,
+          "reviewed": 0.2139917695473251
+        }
+      },
+      {
+        "model": "gemma-4-31B-it",
+        "before": {
+          "exact": 0.1115702479338843,
+          "parse_errors": 0,
+          "output_cap_papers": 0,
+          "reviewed": 0.18181818181818182
+        },
+        "after": {
+          "exact": 0.12008281573498965,
+          "parse_errors": 0,
+          "output_cap_papers": 0,
+          "reviewed": 0.18633540372670807
+        }
+      },
+      {
+        "model": "Kimi-K3.1-Pro",
+        "before": {
+          "exact": 0.19047619047619047,
+          "parse_errors": 3,
+          "output_cap_papers": 3,
+          "reviewed": 0.22943722943722944
+        },
+        "after": {
+          "exact": 0.21052631578947367,
+          "parse_errors": 0,
+          "output_cap_papers": 0,
+          "reviewed": 0.2550607287449393
+        }
+      }
+    ]
+  }
+}

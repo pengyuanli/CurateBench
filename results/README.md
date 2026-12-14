@@ -2,6 +2,9 @@
 
 ## Choose a report
 
+- The [paired output-limit comparison](experiments/task1_gold24_reviewed_v2_20261214/README.md#output-limits-on-the-same-24-papers) covers five models, B, A1 and A2 at 2,048 and 4,096 tokens on the same 24 papers. See the [paired counts](experiments/task1_gold24_reviewed_v2_20261214/completion_limits_per_paper.csv) or [open the interactive report](../docs/WORKBENCH.md#compare-output-limits-across-papers).
+
+- The [December Gold24 review](experiments/task1_gold24_reviewed_v2_20261214/README.md) applies the current matching policy to the same saved predictions from eight models. See the [expanded study guide](../docs/GOLD_STUDY.md) for the separate 4,096-token runs.
 - The [December offline replay](experiments/2026-12-13_gold24_exact_replay.md)
   checks the 576 paper-level exact results against the current evaluator.
 - The [24-paper Gold comparison](experiments/task1_multimodel_gold24_20261117/three-track/README.md)
@@ -38,6 +41,7 @@ reference examples, not scores on the same Qwen pilot subset.
 
 | Experiment | Report | Compact metrics |
 |---|---|---|
+| 2026-12-14 Gold24 semantic review under v2 | [Report](experiments/task1_gold24_reviewed_v2_20261214/README.md) | [Scores](experiments/task1_gold24_reviewed_v2_20261214/scores.csv) · [Decisions](experiments/task1_gold24_reviewed_v2_20261214/judge_decisions.jsonl) |
 | 2026-11-17 Task 1 Gold three-track comparison | [Report and reproduction](experiments/task1_multimodel_gold24_20261117/three-track/README.md) | [Fact scores](experiments/task1_multimodel_gold24_20261117/three-track/scores.csv) · [Gene discovery](experiments/task1_multimodel_gold24_20261117/three-track/gene_discovery.csv) |
 | 2026-11-17 five-model Task 1 Gold pilot | [Initial report](experiments/task1_multimodel_gold24_20261117/README.md) | [Scores](experiments/task1_multimodel_gold24_20261117/scores.csv) · [Per-paper scores](experiments/task1_multimodel_gold24_20261117/per_paper.csv) |
 | 2026-11-17 Codex and Qwen on the same eight Gold papers | [Task 1 comparison](experiments/task1_codex_vs_qwen_20261117/README.md) | [Scores](experiments/task1_codex_vs_qwen_20261117/scores.csv) · [Per-paper scores](experiments/task1_codex_vs_qwen_20261117/per_paper.csv) |

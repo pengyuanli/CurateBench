@@ -1,0 +1,18 @@
+{
+  "matching_policy": "exact_first_all_pairs_v2",
+  "judge_model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "published_tables": {
+    "category_scores.csv": "98d2a6bfb58afe2e5619a039df507bd3cc7ebf727672c9a9b40ce3785c7e61a0",
+    "gene_discovery.csv": "0bc64aa3a5be353c8b4e4f52d724c8b58e43c156207a9967753251e8819416c0",
+    "per_paper.csv": "5b89abedca4966fa34f913c5b37b6f12f5fc8ab6fa86facb3c02913b95f66199",
+    "scores.csv": "b2588ed82eedc09e41e85662bf192fb23e65ddfc7c24b6790788aa9b8ae0787a",
+    "completion_limits.json": "6ebc7e86119aa3f9f610bd0fbc29d97a1f8635dd16740e8e494e685182519a0e",
+    "completion_limits_per_paper.csv": "6651beb048747d33bc8169919c12e64d2a27049b951c243ea2177f5592e5d784"
+  },
+  "judge_protocols": {
+    "task1_fact_equivalence": "fda39f491045f166052c1bec2eeaaf63a54e83c6a5ea22896d65aaffae088e41"
+  },
+  "decisions_sha256": "f687987459bedb8531d5bd46619eec8965ab281894e1ed351b0174ad1880d4c1",
+  "papers": 24,
+  "judge_protocol": "fda39f491045f166052c1bec2eeaaf63a54e83c6a5ea22896d65aaffae088e41"
+}

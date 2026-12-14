@@ -1,0 +1,25 @@
+cohort,model,TP,FP,FN,precision,recall,f1,paper_count,curated_gene_count,discovered_gene_count,unavailable_parsed_gene_list_paper_count
+anchor8,Qwen3.5-2B,4,1,21,0.8,0.16,0.2667,8,25,5,5
+anchor8,GPT-6.2-Sol (Codex),25,66,0,0.2747,1.0,0.431,8,25,91,0
+anchor8,GLM-5.3 Flash (Sail),12,1,13,0.9231,0.48,0.6316,8,25,13,2
+anchor8,DeepSeek V4.1 Flash (Sail),17,3,8,0.85,0.68,0.7556,8,25,20,1
+anchor8,GLM-5.3 (Sail),5,0,20,1.0,0.2,0.3333,8,25,5,5
+anchor8,Kimi K3.1 Pro (Sail),4,0,21,1.0,0.16,0.2759,8,25,4,6
+anchor8,Gemma 4 31B IT (Sail),17,2,8,0.8947,0.68,0.7727,8,25,19,1
+anchor8,Qwen3.6-35B-A3B (Sail),12,5,13,0.7059,0.48,0.5714,8,25,17,2
+extension16,Qwen3.5-2B,7,0,47,1.0,0.1296,0.2295,16,54,7,10
+extension16,GPT-6.2-Sol (Codex),44,140,10,0.2391,0.8148,0.3697,16,54,184,0
+extension16,GLM-5.3 Flash (Sail),17,6,37,0.7391,0.3148,0.4416,16,54,23,7
+extension16,DeepSeek V4.1 Flash (Sail),28,13,26,0.6829,0.5185,0.5895,16,54,41,2
+extension16,GLM-5.3 (Sail),10,2,44,0.8333,0.1852,0.303,16,54,12,10
+extension16,Kimi K3.1 Pro (Sail),4,0,50,1.0,0.0741,0.1379,16,54,4,13
+extension16,Gemma 4 31B IT (Sail),30,20,24,0.6,0.5556,0.5769,16,54,50,2
+extension16,Qwen3.6-35B-A3B (Sail),18,5,36,0.7826,0.3333,0.4675,16,54,23,6
+pooled,Qwen3.5-2B,11,1,68,0.9167,0.1392,0.2418,24,79,12,15
+pooled,GPT-6.2-Sol (Codex),69,206,10,0.2509,0.8734,0.3898,24,79,275,0
+pooled,GLM-5.3 Flash (Sail),29,7,50,0.8056,0.3671,0.5043,24,79,36,9
+pooled,DeepSeek V4.1 Flash (Sail),45,16,34,0.7377,0.5696,0.6429,24,79,61,3
+pooled,GLM-5.3 (Sail),15,2,64,0.8824,0.1899,0.3125,24,79,17,15
+pooled,Kimi K3.1 Pro (Sail),8,0,71,1.0,0.1013,0.1839,24,79,8,19
+pooled,Gemma 4 31B IT (Sail),47,22,32,0.6812,0.5949,0.6351,24,79,69,3
+pooled,Qwen3.6-35B-A3B (Sail),30,10,49,0.75,0.3797,0.5042,24,79,40,8

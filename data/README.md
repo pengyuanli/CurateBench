@@ -15,8 +15,36 @@ in that folder and local workbench edits are excluded from Git.
 | Inspect a paper and its saved predictions | Clone the repository and open the [workbench](../docs/WORKBENCH.md). The two- and eight-paper pilots include the paper text, annotations, model outputs and judge decisions. |
 | Review all eight models from the November study | Restore the [Gold24 study archive](#restore-the-gold24-study) into the same repository revision. |
 | Run the same 24 papers with a new model | Pair the tracked [PMID selection](../results/experiments/task1_multimodel_gold24_20261117/selection.json) with the matching `gold24.jsonl` described below. |
-| Run a new selection from the 1,297 papers | Copy `data/prepared/papers.jsonl` and its `manifest.json` to the same paths. The frozen Gold and Balanced selections are in Git. |
-| Rebuild normalized facts from source | Stage the raw inputs listed under [Full local dataset](#full-local-dataset) and run notebook 01. |
+| Run a new selection from the 1,297 papers | Request the [prepared dataset](#transfer-the-prepared-dataset) through the team's shared storage. The frozen Gold and Balanced selections are in Git. |
+| Rebuild normalized facts from source | Stage the [raw inputs](#full-local-dataset) and set `REBUILD_DATA = True` in [notebook 01](../notebooks/01_prepare_data.ipynb). |
+
+### Transfer the prepared dataset
+
+For new experiments on the existing corpus, share the six files in
+`data/prepared/` through an access-controlled project folder. Keep the
+directory structure in the ZIP. Share its SHA-256 with the recipient.
+This dataset includes article text and reference facts. The Git checkout
+already contains the examples needed for the offline walkthrough.
+
+On the receiving machine, verify the archive checksum and extract it into a
+fresh checkout. Confirm that `data/prepared/papers.jsonl` and
+`data/prepared/manifest.json` sit together. Open notebook 01 with
+`REBUILD_DATA = False`. The prepared summary should show 1,297 papers,
+468 Gold and 812 Balanced, with zero build errors.
+
+For a one-paper Gold preview in [notebook 02](../notebooks/02_run_inference.ipynb),
+leave `INPUT_DIR = None` and set these values in its configuration cell.
+
+```python
+DATASET = Path("data/prepared/papers.jsonl")
+SELECTION = Path("data/prepared/gold.json")
+LIMIT = 1
+RUN_INFERENCE = False
+```
+
+Use the same JSONL in 03 and 04. The prepared dataset contains no model
+predictions or judge decisions. Historical Gold24 runs use the separate
+archive below. Keep credentials, review databases and usage ledgers private.
 
 ### Restore the Gold24 study
 
@@ -129,8 +157,10 @@ data/
     └── manifest.json
 ```
 
-Run `python -m curatebench.data_pipeline` or
-[`notebooks/01_prepare_data.ipynb`](../notebooks/01_prepare_data.ipynb).
+To rebuild from raw inputs, set `REBUILD_DATA = True` in
+[notebook 01](../notebooks/01_prepare_data.ipynb) and run it, or run
+`python -m curatebench.data_pipeline`. Leave the switch off when inspecting
+an existing dataset.
 The build reads the five annotation files, selected BioC full texts, gene-name
 catalogue, and frozen selections. It normalizes publication IDs, section text,
 gene/ontology fields, and duplicate facts. It does not change the raw inputs.

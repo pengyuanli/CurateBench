@@ -45,9 +45,10 @@ runtime, input/output tokens, failures, and merged-output validation.
 
 ## Recorded comparisons
 
-The [24-paper Gold report](../results/experiments/task1_multimodel_gold24_20261117/three-track/README.md)
-shows B gene discovery and fact scores together with the matched A1/A2
-comparisons. Each model and track has an explicit coverage record.
+Start with the [December Gold24 review](../results/experiments/task1_gold24_reviewed_v2_20261214/README.md).
+Notebook 04 shows these v2 scores by default. The [November report](../results/experiments/task1_multimodel_gold24_20261117/three-track/README.md)
+uses the same predictions with a different judge and the v1 matching policy.
+Use [all three comparisons](../results/README.md) to see the model sets, output limits and overlapping paper samples.
 
 The [first A1/A2 comparison](../results/experiments/2026-10-15_qwen35-2b_a1-vs-a2_pmid12847081.md)
 tested one paper with three target genes. Both tracks yielded zero exact

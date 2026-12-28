@@ -1,24 +1,46 @@
-# Task 1 · Gold24 · Eight extractors under the current matching policy
+# Task 1 · Gene hints and output limits on 24 papers
 
-This comparison reuses the [November study](../task1_multimodel_gold24_20261117/three-track/README.md) predictions. It covers the same 24 papers. The [offline replay](../2026-12-13_gold24_exact_replay.md) reproduced all 576 paper-level exact scores. Both the matching policy and the judge differ from November, so changes in reviewed scores cannot be attributed to either factor alone.
+[All results](../../README.md) · [1. Gene hints](#gene-hints-across-eight-models) · [2. Output limits](#output-limits-on-the-same-24-papers) · [3. Larger sample](../2026-12-14_gold40_core.md)
 
-The shared reviewer evaluated 2,708 distinct cases across 5,631 candidate pairs. It received no extractor labels. The provider returned the checkpoint ID `deepseek/deepseek-v4-flash-0731`. The DeepSeek V4.1 extractor is from the same family. These judgments measure fact equivalence. Evidence support requires separate review. See the [study design](../../../docs/GOLD_STUDY.md) and [scoring implementation](../../../curatebench_evaluation.py).
+Both comparisons use **24 papers and 329 curated facts**. The main tables show **judge-reviewed fact F1** across all annotated genes. F1 balances precision and recall. The judge checks equivalent wording. Evidence support is assessed separately.
 
-**Papers 24 · Extractors 8 · Reference facts 329**
+## Gene hints across eight models
 
-B finds genes from the article alone. A1 receives all target genes together. A2 receives one target per call and merges the results by paper.
+**Question 1.** Does supplying gene names help, and does it help to ask about one gene at a time?
 
-**Scored / selected papers** · B 24/24 · A1 24/24 · A2 24/24
+**Predictions recorded (UTC)** · 2026-10-17 and 2026-11-17 to 2026-11-18<br>
+**Fact review** · 2026-12-14 UTC · `deepseek-ai/DeepSeek-V4-Flash-0731` · v2 matching
 
-**Mean reviewed fact F1** · B 14.04% · A1 17.30% · A2 19.37%. A2 required 47 calls per model, compared with 24 each for A1 and B.
+| Method | Input beyond the paper | Calls per model |
+|---|---|---:|
+| B · Blind | None. The model identifies the genes. | 24 |
+| A1 · Gene list | All target genes together | 24 |
+| A2 · Per gene | One target per call, with results merged by paper | 47 |
 
-The [candidate decisions](judge_decisions.jsonl) record 301 equivalent pairs. One-to-one assignment added 289 true positives across all model and track combinations. The other 12 pairs shared a prediction or reference already assigned to a match. The assignment counts reproduce the change in true positives for each paper, model and track.
+The gene lists come from titles and abstracts. Each model sees the same papers and uses the same scoring rules across methods. Seven models had a 2,048-token limit per call. The Codex CLI managed generation for GPT-6.2-Sol without recording a numeric limit.
 
-All supplied target lists come from gene names in titles or abstracts.
+**Read across a row** to compare methods for one model. Bold marks the highest score in that row.
 
-## Fact scores across all annotated genes
+| Model | B · Blind | A1 · Gene list | A2 · Per gene |
+|---|---:|---:|---:|
+| Qwen3.5-2B | 5.88% | 5.46% | **8.28%** |
+| GPT-6.2-Sol (Codex) | 20.08% | 22.63% | **25.31%** |
+| GLM-5.3 Flash | 18.94% | 19.67% | **21.10%** |
+| DeepSeek V4.1 Flash | 17.70% | **20.73%** | 19.96% |
+| GLM-5.3 | 11.86% | 18.74% | **19.92%** |
+| Kimi K3.1 Pro | 4.53% | 13.07% | **22.94%** |
+| Gemma 4 31B IT | 16.87% | **18.72%** | 18.18% |
+| Qwen3.6-35B-A3B | 16.49% | **19.34%** | 19.27% |
+| **Mean** | 14.04% | 17.30% | 19.37% |
 
-Each score pools counts across papers. Unusable answers retain all reference facts as misses. A dash indicates an unavailable measurement.
+**Finding.** A2 led for five models, and A1 led for three. A2 used nearly twice as many calls as A1. With a fixed limit per call, this also gives A2 more total output capacity on papers with multiple targets.
+
+<details>
+<summary>Exact F1, reviewed precision and recall, and output quality for all 24 model and method combinations</summary>
+
+### Fact scores across all annotated genes
+
+Exact F1 uses normalized matches before judge review. Usable, parse errors and limit hits count papers. An A2 paper can yield usable facts from one call and a parse error from another. A dash means the measurement was unavailable.
 
 | Model | Track | Exact F1 | Reviewed precision | Reviewed recall | Reviewed F1 | Usable | Parse errors | At limit |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -47,14 +69,16 @@ Each score pools counts across papers. Unusable answers retain all reference fac
 | Qwen3.6-35B-A3B (Sail) | A1 | 11.99% | 26.60% | 15.20% | 19.34% | 24 | 0 | 0 |
 | Qwen3.6-35B-A3B (Sail) | A2 | 12.73% | 23.98% | 16.11% | 19.27% | 24 | 0 | 0 |
 
-**Mean F1 with equal weight per model**
+Mean exact F1 was 10.00% for B, 12.35% for A1 and 13.56% for A2.
 
-- Exact · B 10.00% · A1 12.35% · A2 13.56%
-- Reviewed · B 14.04% · A1 17.30% · A2 19.37%
+</details>
 
-## Supplied genes only
+<details>
+<summary>A1 vs A2 on the 243 facts about supplied genes only</summary>
 
-A1 and A2 use the same target genes. Predictions outside the list count as false positives.
+### Supplied genes only
+
+This narrower comparison keeps the same supplied genes for A1 and A2. Predictions outside the list count as false positives. The main table uses all 329 facts.
 
 | Model | Exact A1 F1 | Exact A2 F1 | Reviewed A1 F1 | Reviewed A2 F1 |
 | --- | ---: | ---: | ---: | ---: |
@@ -67,23 +91,34 @@ A1 and A2 use the same target genes. Predictions outside the list count as false
 | Gemma 4 31B IT (Sail) | 14.06% | 13.57% | 22.92% | 22.11% |
 | Qwen3.6-35B-A3B (Sail) | 14.39% | 15.09% | 23.20% | 22.84% |
 
-## Reading these results
-
-**Output limit per call (tokens)** · 2,048
-
-Usable counts papers with content the evaluator could score. Parse errors and limit hits also count papers. These columns can overlap when A2 recovers facts from some calls and others fail. Reaching a limit can cut off a response before it finishes.
-
-Matching policy `exact_first_all_pairs_v2`. Exact scores use normalized gene, category and term matches.
-
-**Judge** · deepseek-ai/DeepSeek-V4-Flash-0731 evaluated semantic equivalence. Reviewed tracks cover 5,631 candidate pairs before deduplication. Fact-review protocol `fda39f491045f166052c1bec2eeaaf63a54e83c6a5ea22896d65aaffae088e41`. Each prediction and reference can count toward at most one match. A semantic match alone does not verify the supporting passage.
+</details>
 
 [Scores](scores.csv) · [Per-paper counts](per_paper.csv) · [Categories](category_scores.csv) · [Blind gene discovery](gene_discovery.csv)
 
 ## Output limits on the same 24 papers
 
-Would a larger allowance help a model finish its response? Five models ran on the same 24 papers at both limits. Each pair below reads from **2,048 → 4,096 output tokens per call**. Counts pool all 329 reference facts, including those on papers without usable output. Change is the difference in reviewed F1 in percentage points, computed before rounding.
+**Question 2.** Does a higher output limit help a model finish the extraction?
 
-All five models had fewer parse errors and higher reviewed F1 on B at 4,096. Kimi had the largest difference on B, with 19 → 5 parse errors and 4.53% → 22.40% reviewed F1. A1 showed mixed results. GLM-5.3 had zero A1 limit hits at both settings and its reviewed F1 fell from 18.74% to 15.14%.
+**Predictions recorded (UTC)** · 2026-11-17 at 2,048 tokens and 2026-12-14 at 4,096 tokens<br>
+**Fact review** · 2026-12-14 UTC · `deepseek-ai/DeepSeek-V4-Flash-0731` · v2 matching
+
+Each cell shows reviewed F1 at **2,048 → 4,096 tokens per call**. Compare the two values inside a cell. Only the five models tested at both limits enter these means. Each pair uses the same model, paper, extraction method, prompt and judge protocol.
+
+| Model | B · Blind | A1 · Gene list | A2 · Per gene |
+|---|---:|---:|---:|
+| GLM-5.3 Flash | 18.94% → 20.94% | 19.67% → 24.35% | 21.10% → 21.77% |
+| DeepSeek V4.1 Flash | 17.70% → 20.83% | 20.73% → 21.75% | 19.96% → 21.99% |
+| GLM-5.3 | 11.86% → 24.34% | 18.74% → 15.14% | 19.92% → 21.40% |
+| Gemma 4 31B IT | 16.87% → 18.42% | 18.72% → 18.14% | 18.18% → 18.63% |
+| Kimi K3.1 Pro | 4.53% → 22.40% | 13.07% → 22.22% | 22.94% → 25.51% |
+| **Mean** | 13.98% → 21.39% | 18.19% → 20.32% | 20.42% → 21.86% |
+
+**Finding.** On B, all five models had fewer parse errors and higher reviewed F1 at 4,096 tokens. Kimi had the largest increase, with parse errors falling from 19 papers to 5. A1 was mixed, with lower F1 for GLM-5.3 and Gemma. The runs took place at different times, so sampling and model serving can also affect the differences.
+
+<details>
+<summary>Exact F1, changes in percentage points, parse errors and limit hits for each pair</summary>
+
+The change in reviewed F1 uses unrounded scores. The two rightmost columns count affected papers and may overlap. A2 applies the limit to each call and counts an affected paper once. A limit hit alone cannot establish that text was lost.
 
 | Model ID | Method | Exact F1 | Reviewed F1 | Change (pp) | Parse errors | Limit hits |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -103,6 +138,23 @@ All five models had fewer parse errors and higher reviewed F1 on B at 4,096. Kim
 | gemma-4-31B-it | A2 | 11.16% → 12.01% | 18.18% → 18.63% | +0.45 | 0 → 0 | 0 → 0 |
 | Kimi-K3.1-Pro | A2 | 19.05% → 21.05% | 22.94% → 25.51% | +2.56 | 3 → 0 | 3 → 0 |
 
-The two rightmost columns count papers and may overlap. For A2, each gene receives its own limit and any affected call flags the paper once. All methods use the same paper records, with the same prompt across limits within each method. Both evaluations use the same v2 matching policy, judge and fact protocol. Requests were made at different times, so sampling and model serving can also contribute to changes. A limit hit alone cannot establish that text was lost.
+</details>
 
 [Open in the workbench](../../../docs/WORKBENCH.md#compare-output-limits-across-papers) · [Paired scores](completion_limits.json) · [Per-paper counts and run IDs](completion_limits_per_paper.csv) · [Table fingerprints](comparison_manifest.json)
+
+## Reading these results
+
+We pool counts across papers for each model and method, then give each model equal weight in the mean. Unusable answers leave all reference facts as misses. The [matching policy](../../../docs/PIPELINE.md#annotation-state-and-fact-matching) reserves exact matches and sends remaining same-gene, same-category pairs to a shared judge. Each prediction and reference can count toward at most one match.
+
+The eight-model comparison reuses the [November study](../task1_multimodel_gold24_20261117/three-track/README.md) predictions. It covers the same 24 papers. The [offline replay](../2026-12-13_gold24_exact_replay.md) reproduced all 576 paper-level exact scores. Both the matching policy and the judge differ from November, so changes in reviewed scores cannot be attributed to either factor alone.
+
+<details>
+<summary>Judge identity and matching audit</summary>
+
+The shared reviewer evaluated 2,708 distinct cases across 5,631 candidate pairs. It received no extractor labels. The provider returned the checkpoint ID `deepseek/deepseek-v4-flash-0731`. The DeepSeek V4.1 extractor is from the same family. These judgments measure fact equivalence. Evidence support requires separate review. See the [study design](../../../docs/GOLD_STUDY.md) and [scoring implementation](../../../curatebench_evaluation.py).
+
+The [candidate decisions](judge_decisions.jsonl) record 301 equivalent pairs. One-to-one assignment added 289 true positives across all model and track combinations. The other 12 pairs shared a prediction or reference already assigned to a match. The assignment counts reproduce the change in true positives for each paper, model and track.
+
+Both comparisons use `exact_first_all_pairs_v2` with judge `deepseek-ai/DeepSeek-V4-Flash-0731`. The [manifest](comparison_manifest.json) records the fact-review protocol and hashes.
+
+</details>

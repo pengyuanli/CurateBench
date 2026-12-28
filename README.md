@@ -4,7 +4,9 @@ CurateBench evaluates how well language models turn biomedical papers into struc
 
 The **review workbench** lets a curator compare an annotation with a model prediction, locate the cited passage and record a verdict. The **research notebooks** run the same extraction and evaluation code across papers and models.
 
-**[Workbench user manual (PDF)](docs/CurateBench_User_Manual.pdf)** · [Research guide](docs/README.md) · [Eight-model results](results/experiments/task1_gold24_reviewed_v2_20261214/README.md) · [Data and transfer instructions](data/README.md)
+**[Experiment results](results/README.md)** · [Workbench user manual (PDF)](docs/CurateBench_User_Manual.pdf) · [Research guide](docs/README.md) · [Data and transfer instructions](data/README.md)
+
+**Running a study?** Start with the [four research notebooks](notebooks/README.md#first-session). Their default cells use saved examples and require no model credentials. To inspect individual facts, use the workbench below.
 
 ## Review your first paper
 
@@ -51,19 +53,15 @@ For a fair comparison, use the same PMIDs, input text, prompt contract, decoding
 
 **Task 2 · Evidence retrieval.** The research goal is to locate experimental evidence for a supplied curated fact. The current workflow checks model-proposed citations against the article and supports semantic evidence review. Standalone retrieval from supplied facts and database-ready generation remain research directions.
 
-## Results and scoring versions
+## Task 1 results
 
-The [November study](results/experiments/task1_multimodel_gold24_20261117/three-track/README.md) covers **24 Gold papers, 329 reference facts, eight extractors and 760 model calls**. Its reviewed results used `top_one_v1`. Current evaluations reserve exact matches, review every remaining same-gene and same-category pair, then assign equivalent pairs one-to-one (`exact_first_all_pairs_v2`).
+| Question | Comparison | Main finding |
+|---|---|---|
+| [1. Do gene hints help?](results/experiments/task1_gold24_reviewed_v2_20261214/README.md) | 24 papers · 8 models | Mean reviewed fact F1 was 14.04% for B, 17.30% for A1 and 19.37% for A2. |
+| [2. Does a higher output limit help?](results/experiments/task1_gold24_reviewed_v2_20261214/README.md#output-limits-on-the-same-24-papers) | Same 24 papers · 5 models · 2,048 vs 4,096 tokens per call | On B, all five models had fewer parse errors and higher reviewed F1 at the larger limit. |
+| [3. Does the pattern hold on more papers?](results/experiments/2026-12-14_gold40_core.md) | 40 papers · 5 models · 4,096 tokens per call | A2 had the highest mean reviewed F1 (22.08%). A1 led for two of the five models. |
 
-| Mean fact F1 across the eight models | B | A1 | A2 |
-|---|---:|---:|---:|
-| [Exact matches, verified by offline replay](results/experiments/2026-12-13_gold24_exact_replay.md) | 10.00% | 12.35% | 13.56% |
-| [Historical semantic review, v1](results/experiments/task1_multimodel_gold24_20261117/three-track/scores.csv) | 12.70% | 16.08% | 17.68% |
-| [December semantic review, v2](results/experiments/task1_gold24_reviewed_v2_20261214/README.md) | 14.04% | 17.30% | 19.37% |
-
-On these 24 papers, mean F1 was highest when each call focused on a single gene. That method required 47 extraction calls per model, compared with 24 for each of the other methods. The December replay verified all 576 paper-level exact scores. The v2 judge assessed 2,708 distinct cases across 5,631 candidate pairs. Both the judge and matching policy changed between reviews.
-
-The [expanded Gold study](docs/GOLD_STUDY.md) separates 440 papers with title or abstract hints from 28 with reference-derived hints. Five extractors also ran on [the same 24 papers at two output limits](results/experiments/task1_gold24_reviewed_v2_20261214/README.md#output-limits-on-the-same-24-papers). At 4,096 tokens per call, all five had fewer parse errors on B than at 2,048. Changes in judge-reviewed F1 varied by model and method.
+The 40-paper sample includes the original 24. The [results index](results/README.md) shows which runs overlap, how to compare scores and where to find the earlier pilots.
 
 ## Data and project structure
 

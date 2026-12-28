@@ -1,86 +1,73 @@
-# Results
+# Task 1 results
+
+We compare facts extracted from each paper with curated gene annotations. We test **B** (no gene list supplied), **A1** (all target genes in one call) and **A2** (one call per target gene, merged by paper). A1 and A2 receive the same gene names from the title or abstract.
 
 ## Choose a report
 
-- The [paired output-limit comparison](experiments/task1_gold24_reviewed_v2_20261214/README.md#output-limits-on-the-same-24-papers) covers five models, B, A1 and A2 at 2,048 and 4,096 tokens on the same 24 papers. See the [paired counts](experiments/task1_gold24_reviewed_v2_20261214/completion_limits_per_paper.csv) or [open the interactive report](../docs/WORKBENCH.md#compare-output-limits-across-papers).
+**Fact judge for reports 1–3** · `deepseek-ai/DeepSeek-V4-Flash-0731` · **Review completed** 2026-12-14 UTC · **Methods** B, A1 and A2. Each linked table names the extraction models. Dates below refer to when the predictions were recorded.
 
-- The [December Gold24 review](experiments/task1_gold24_reviewed_v2_20261214/README.md) applies the current matching policy to the same saved predictions from eight models. See the [expanded study guide](../docs/GOLD_STUDY.md) for the separate 4,096-token runs.
-- The [December offline replay](experiments/2026-12-13_gold24_exact_replay.md)
-  checks the 576 paper-level exact results against the current evaluator.
-- The [24-paper Gold comparison](experiments/task1_multimodel_gold24_20261117/three-track/README.md)
-  covers eight models across blind extraction (B), a supplied gene list (A1)
-  and a separate call for each supplied gene (A2). Its
-  [score table](experiments/task1_multimodel_gold24_20261117/three-track/scores.csv)
-  labels the sample, track, scoring stage and reference scope. Select
-  `cohort=pooled` and `scope=all` to compare all three tracks on the same
-  24 papers. `exact` contains direct matches and `fact_reviewed` includes
-  accepted semantic matches.
-- The [eight-paper pilot](experiments/task1_gold8_budgeted_20261016/README.md)
-  and [two-paper pilot](experiments/task1_two_paper_pilot_20261016/README.md)
-  include prompts, raw and parsed responses, per-paper scores, and individual
-  judge decisions. Open either in the [workbench](../docs/WORKBENCH.md) to
-  inspect the evidence behind a score.
+| Report | Papers · models | What changes | What stays the same |
+|---|---|---|---|
+| [1. Gene hints](experiments/task1_gold24_reviewed_v2_20261214/README.md) · Oct–Nov 2026 | 24 · 8 | B, A1 or A2 for each model | Papers, 329 reference facts and scoring rules |
+| [2. Output limits](experiments/task1_gold24_reviewed_v2_20261214/README.md#output-limits-on-the-same-24-papers) · Nov–Dec 2026 | 24 · 5 | 2,048 or 4,096 tokens per call | Same model, paper, method, prompt and scoring rules within each pair |
+| [3. Larger sample](experiments/2026-12-14_gold40_core.md) · Dec 2026 | 40 · 5 | Repeat the method comparison with 16 more papers | The five models and 4,096-token setting from report 2 |
 
-The November comparison used the historical `top_one_v1` matching policy.
-New evaluations use `exact_first_all_pairs_v2`, which submits all remaining
-same-gene, same-category candidate pairs after exact matching. Compare reviewed
-scores within one policy. See [matching and review](../docs/PIPELINE.md#annotation-state-and-fact-matching).
+**Read across a row** to compare extraction methods. **Compare only the two rows of report 2** to study output limits. Report 3 reuses the 24 papers and their 4,096-token predictions from report 2. It is a cumulative result.
 
-Full generated runs live in the Git-ignored `outputs/` directory. To reproduce
-the 24-paper comparison on another machine, see the
-[study archive transfer guide](../data/README.md#restore-the-gold24-study)
-and the [archived run plan](experiments/task1_multimodel_gold24_20261117/three-track/run_plan.json).
+### Mean judge-reviewed fact F1
 
-## Reference values
+| Report | B · Blind | A1 · Gene list | A2 · Per gene |
+|---|---:|---:|---:|
+| 1. Gene hints · 8 models | 14.04% | 17.30% | 19.37% |
+| 2. Output limit · 5 models · 2,048 | 13.98% | 18.19% | 20.42% |
+| 2. Output limit · 5 models · 4,096 | 21.39% | 20.32% | 21.86% |
+| 3. Larger sample · 5 models | 20.41% | 20.56% | 22.08% |
 
-[`baselines/slide-reference.csv`](baselines/slide-reference.csv) preserves
-exploratory GPT examples transcribed from the project slides. These are
-reference examples, not scores on the same Qwen pilot subset.
+- **Exact** matches a normalized gene, category and term. **Reviewed** adds equivalent wording accepted by the judge. Each prediction and reference can match at most once. Evidence support is a separate question.
+- **Fact F1** balances precision and recall. We pool counts across all annotated genes and papers for each model, then average the model F1 scores equally. Unusable responses leave the reference facts in the denominator. Higher is better.
+- **Target-only** tables answer a narrower question about the supplied genes. Compare A1 and A2 within those tables. Use the all-gene tables above for comparisons with B.
+
+[Scoring rules](../docs/PIPELINE.md#annotation-state-and-fact-matching) · [Extraction methods](../docs/EXPERIMENT_TRACKS.md) · [Compare in the workbench](../docs/WORKBENCH.md#compare-output-limits-across-papers) · [Notebook 04](../notebooks/04_compare.ipynb)
+
+## Scoring history
+
+The November and December reviews use the **same eight models and saved predictions** on 24 papers. The [offline replay](experiments/2026-12-13_gold24_exact_replay.md) reproduced all 576 paper-level exact scores. The judge changed from GPT-6.2-Astra to DeepSeek V4 Flash 0731 and the matching policy changed too. Differences between reviews cannot measure model improvement.
+
+| Scoring stage · mean fact F1 | B | A1 | A2 |
+|---|---:|---:|---:|
+| [Exact](experiments/2026-12-13_gold24_exact_replay.md) | 10.00% | 12.35% | 13.56% |
+| [November review · top_one_v1](experiments/task1_multimodel_gold24_20261117/three-track/README.md) | 12.70% | 16.08% | 17.68% |
+| [December review · exact_first_all_pairs_v2](experiments/task1_gold24_reviewed_v2_20261214/README.md) | 14.04% | 17.30% | 19.37% |
+
+All three current comparisons use the December policy. It reserves exact matches and reviews all remaining candidate pairs that share a gene and category.
 
 ## Recorded experiments
 
-| Experiment | Report | Compact metrics |
+The November 2026 pilots used GPT-6.2-Astra for semantic review. The two October 2026 pilots used Qwen3.5-2B for extraction and recorded in-session Codex decisions. The early diagnostics below include exact-only runs.
+
+| Purpose | Sample and methods | Report and data |
 |---|---|---|
-| 2026-12-14 Gold24 semantic review under v2 | [Report](experiments/task1_gold24_reviewed_v2_20261214/README.md) | [Scores](experiments/task1_gold24_reviewed_v2_20261214/scores.csv) · [Decisions](experiments/task1_gold24_reviewed_v2_20261214/judge_decisions.jsonl) |
-| 2026-11-17 Task 1 Gold three-track comparison | [Report and reproduction](experiments/task1_multimodel_gold24_20261117/three-track/README.md) | [Fact scores](experiments/task1_multimodel_gold24_20261117/three-track/scores.csv) · [Gene discovery](experiments/task1_multimodel_gold24_20261117/three-track/gene_discovery.csv) |
-| 2026-11-17 five-model Task 1 Gold pilot | [Initial report](experiments/task1_multimodel_gold24_20261117/README.md) | [Scores](experiments/task1_multimodel_gold24_20261117/scores.csv) · [Per-paper scores](experiments/task1_multimodel_gold24_20261117/per_paper.csv) |
-| 2026-11-17 Codex and Qwen on the same eight Gold papers | [Task 1 comparison](experiments/task1_codex_vs_qwen_20261117/README.md) | [Scores](experiments/task1_codex_vs_qwen_20261117/scores.csv) · [Per-paper scores](experiments/task1_codex_vs_qwen_20261117/per_paper.csv) |
-| 2026-10-16 eight-paper Gold A1/A2/B Task 1 pilot with Codex-assisted semantic review | [Report and reproducibility guide](experiments/task1_gold8_budgeted_20261016/README.md) | [Exact](experiments/task1_gold8_budgeted_20261016/bundle/comparison/exact/report.md) · [Reviewed](experiments/task1_gold8_budgeted_20261016/bundle/comparison/report.md) |
-| 2026-10-16 two-paper A1/A2/B Task 1 pilot with Codex-assisted semantic review | [Report and reproducibility guide](experiments/task1_two_paper_pilot_20261016/README.md) | [Exact](experiments/task1_two_paper_pilot_20261016/bundle/comparison/exact/report.md) · [Reviewed](experiments/task1_two_paper_pilot_20261016/bundle/comparison/report.md) |
-| 2026-09-30 Qwen3.5-2B targeted pilot, 67 attempted papers | [Inference and failure analysis](experiments/2026-09-30_qwen35-2b_pilot.md) | See evaluation below |
-| 2026-10-15 deterministic evaluation of that pilot | [Evaluation report](experiments/2026-10-15_qwen35-2b_evaluation.md) | [CSV](experiments/2026-10-15_qwen35-2b_evaluation.csv) |
-| 2026-10-15 A1/A2 decomposition prototype, PMID 12847081 | [Controlled comparison](experiments/2026-10-15_qwen35-2b_a1-vs-a2_pmid12847081.md) | [CSV](experiments/2026-10-15_qwen35-2b_a1-vs-a2_pmid12847081.csv) |
-| 2026-10-16 Task 1 pipeline audit and Qwen prompt/decoding diagnostics | [Audit and pilot notes](experiments/2026-10-16_qwen35_task1_audit.md) | [CSV](experiments/2026-10-16_qwen35_task1_audit.csv) |
+| Compare five models and inspect evidence | 24 papers for A1, 8 for all three methods | [November pilot](experiments/task1_multimodel_gold24_20261117/README.md) · [Scores](experiments/task1_multimodel_gold24_20261117/scores.csv) · [Per paper](experiments/task1_multimodel_gold24_20261117/per_paper.csv) |
+| Compare Codex and Qwen | 8 papers · B, A1, A2 | [Exact and reviewed](experiments/task1_codex_vs_qwen_20261117/README.md) · [Scores](experiments/task1_codex_vs_qwen_20261117/scores.csv) · [Per paper](experiments/task1_codex_vs_qwen_20261117/per_paper.csv) |
+| Trace a Qwen prediction from prompt to verdict | 8 papers · B, A1, A2 | [Pilot and files](experiments/task1_gold8_budgeted_20261016/README.md) · [Exact](experiments/task1_gold8_budgeted_20261016/bundle/comparison/exact/report.md) · [Reviewed](experiments/task1_gold8_budgeted_20261016/bundle/comparison/report.md) |
+| Check the full workflow on a small sample | 2 papers · B, A1, A2 | [Pilot and files](experiments/task1_two_paper_pilot_20261016/README.md) · [Exact](experiments/task1_two_paper_pilot_20261016/bundle/comparison/exact/report.md) · [Reviewed](experiments/task1_two_paper_pilot_20261016/bundle/comparison/report.md) |
 
-The September and early October pilots report deterministic scores. The
-two- and eight-paper pilots include a separately recorded Codex-assisted
-review. Each report identifies its own sample within the 468-paper Gold set.
-See [experiment tracks](../docs/EXPERIMENT_TRACKS.md) for scoring denominators.
+<details>
+<summary>Early Qwen diagnostics and historical slide examples</summary>
 
-## Generated evaluation artifacts
+- **September pilot** · 67 papers attempted. [Failures](experiments/2026-09-30_qwen35-2b_pilot.md) · [Exact evaluation](experiments/2026-10-15_qwen35-2b_evaluation.md) · [CSV](experiments/2026-10-15_qwen35-2b_evaluation.csv)
+- **First A1/A2 test** · PMID 12847081. [Comparison](experiments/2026-10-15_qwen35-2b_a1-vs-a2_pmid12847081.md) · [CSV](experiments/2026-10-15_qwen35-2b_a1-vs-a2_pmid12847081.csv)
+- **Prompt and decoding checks** · [October audit](experiments/2026-10-16_qwen35_task1_audit.md) · [CSV](experiments/2026-10-16_qwen35_task1_audit.csv)
+- **Slide examples** · [GPT reference values](baselines/slide-reference.csv) use a different sample and protocol. Keep these separate from the comparisons above.
 
-`python curatebench_evaluation.py tracked ...` writes to
-`outputs/evaluation/<evaluation-id>/`:
+</details>
 
-```text
-fact_level.csv             # Prediction/ground-truth matching
-evidence_level.csv         # Evidence-location diagnostics
-model_summary.csv          # Aggregated deterministic scores
-run_quality.csv            # Format validity, token limits, cost
-summary.json
-evaluation_manifest.json
-judge_requests.jsonl
-judge_prompt_bundle.jsonl
-evaluation_state.json
-```
+## Reproduce a comparison
 
-`python -m curatebench.judge_runner ...` saves judge responses, validated
-decisions, failures, usage, and provenance. Recorded external review can use
-the same decision schema. `python curatebench_evaluation.py apply-judge ...`
-then writes judge-adjusted scores without rerunning extraction.
+Use [Notebook 03](../notebooks/03_evaluate.ipynb) for matching and judge review, then [Notebook 04](../notebooks/04_compare.ipynb) for comparison. The two- and eight-paper pilots include prompts, responses and decisions. A full replay of the original 24-paper runs requires the [study archive](../data/README.md#restore-the-gold24-study) and [run plan](experiments/task1_multimodel_gold24_20261117/three-track/run_plan.json).
 
-Use [`notebooks/03_evaluate.ipynb`](../notebooks/03_evaluate.ipynb) to inspect
-evaluation and [`notebooks/04_compare.ipynb`](../notebooks/04_compare.ipynb)
-to display the A1/A2 or A1/A2/B comparison. Preserve model/version, prompt,
-decoding settings, PMID selection, source run, evaluation policy, judge identity,
-and run date with every reported result.
+Full runs stay in the Git-ignored `outputs/` directory. The [pipeline guide](../docs/PIPELINE.md) describes generated files. The [Gold study guide](../docs/GOLD_STUDY.md) covers larger batches and local reports.
+
+## Add a study
+
+Start each report with the extraction dates, paper and reference counts, methods run, model names and output limits. Record the review date, judge ID and matching policy separately. Mark exact-only results explicitly. Give each model a row, use B, A1 and A2 as columns and mark untested methods with a dash. Link the score tables and identify any papers or predictions reused from earlier studies.

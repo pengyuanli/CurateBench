@@ -1,13 +1,13 @@
 # CurateBench documentation
 
-The [illustrated workbench manual (PDF)](CurateBench_User_Manual.pdf) walks through a saved paper, then shows how to add annotations, compare models and exchange reviews. Download the PDF to use its clickable contents and bookmarks.
+Start with the [current review screen and result picker](WORKBENCH.md#review-a-fact). The [illustrated manual (PDF)](CurateBench_User_Manual.pdf) covers additional workflows with screenshots from the earlier layout.
 
 ## Start with a saved result
 
 From the repository root, run `python3 -m curatebench.workbench` and open
 [the local workbench](http://127.0.0.1:8765). Use **Choose paper** to find
 **PMID 21906946**. Under **Change result**, choose **Qwen3.5-2B** and
-**Supplied gene list (A1)**, then open the result with judge review. For `lipl-4`, compare
+**All supplied genes together (A1)**, then open **v1 · Judge review**. For `lipl-4`, compare
 the exact match for “intestine” with the reviewed match between
 “hypodermal seam cells” and “seam cell”. Both examples ship with the repository.
 

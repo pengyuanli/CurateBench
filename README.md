@@ -4,7 +4,7 @@ CurateBench evaluates how well language models turn biomedical papers into struc
 
 The **review workbench** lets a curator compare an annotation with a model prediction, locate the cited passage and record a verdict. The **research notebooks** run the same extraction and evaluation code across papers and models.
 
-**[Experiment results](results/README.md)** · [Workbench user manual (PDF)](docs/CurateBench_User_Manual.pdf) · [Research guide](docs/README.md) · [Data and transfer instructions](data/README.md)
+**[Experiment results](results/README.md)** · [Review a paper](docs/WORKBENCH.md#review-a-fact) · [User manual (PDF)](docs/CurateBench_User_Manual.pdf) · [Research guide](docs/README.md) · [Data and transfer instructions](data/README.md)
 
 **Running a study?** Start with the [four research notebooks](notebooks/README.md#first-session). Their default cells use saved examples and require no model credentials. To inspect individual facts, use the workbench below.
 
@@ -17,7 +17,7 @@ python3 -m curatebench.workbench
 ```
 
 1. Open [CurateBench on this computer](http://127.0.0.1:8765). Use **Choose paper** to find PMID **21906946**.
-2. In **Change result**, choose **Qwen3.5-2B**, **Supplied gene list (A1)** and the version with judge review. Search for `lipl-4` and select the “seam cell” row.
+2. In **Change result**, choose **Qwen3.5-2B**, **All supplied genes together (A1)** and **v1 · Judge review**. Open the result, search for `lipl-4` and select the “seam cell” row.
 3. **Show in article** highlights the passage. **Back to review** returns to the same row. **Match** and **No match** save a local decision. Stop the server with Ctrl-C when finished.
 
 The Git checkout includes **eight sample papers** with saved predictions and the **24-paper study reports**. To browse all 24 papers and eight models in the workbench, [restore the study archive](data/README.md#restore-the-gold24-study) or use the full project package. New studies can start from [your own papers and model connection](docs/WORKBENCH.md#start-with-your-own-papers).

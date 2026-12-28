@@ -2,7 +2,7 @@
 
 The workbench puts a paper’s reference annotations next to the model’s statements. Read the evidence, decide whether the statements mean the same thing, and correct any mistakes.
 
-Follow the [illustrated user manual (PDF)](CurateBench_User_Manual.pdf) alongside the workbench. Page 5 explains the review panel, page 14 explains the scores and pages 22–23 show how to share a review. Pages 26–31 cover output limits, per-gene usage, study reports and per-paper exports.
+For a first review, use the [current screenshots below](#review-a-fact). The [illustrated manual (PDF)](CurateBench_User_Manual.pdf) shows the earlier layout. Pages 22–23 cover sharing a review and pages 26–31 cover output limits, study reports and exports.
 
 ## Open the sample
 
@@ -31,9 +31,13 @@ The saved experiments are examples. A new paper can be imported and scored even 
 
 ## Review a fact
 
-1. Use **Choose paper** to find PMID **21906946**. In **Change result**, choose **Qwen3.5-2B** and **Supplied gene list (A1)**. Look for **Includes judge review** and click **Open result**.
-2. Search for `lipl-4` and select the “seam cell” row. Green marks the **Human annotation** and blue marks the **AI prediction**. **Show in article** highlights the passage in context. When the quoted words cannot be located, **Search article** lets you check a shorter phrase. Use **Back to review**, Escape or browser Back to return to the same fact.
-3. Choose **Match** or **No match** to save your decision. Your verdict appears below the automatic result. Use **Edit review** to add a note, change the decision or remove it. **Next unreviewed** takes you to the next prediction awaiting your review.
+Use **Choose paper** to find PMID **21906946**. In **Change result**, open **Qwen3.5-2B** with **All supplied genes together (A1)** and **v1 · Judge review**. Search for `lipl-4` and select “seam cell”. If you have both scoring versions, v1 matches this pair and v2 leaves it unmatched.
+
+1. **Compare the terms.** The human annotation says “seam cell”. The AI predicted “hypodermal seam cells”. Open **Full wording** to check the complete statements for qualifiers.
+2. **Check the paper.** The judge explains why it linked the two terms. Check the cited passage independently with **Show in article**. If the quote is missing, use **Search article** to try a shorter phrase. **Back to review** returns to the selected row.
+3. **Record your decision.** Choose **Match** for this pair, **Choose another annotation** to link a different reference, or **No match** if none fits. **Edit review** lets you change or undo the decision. Use **Next unreviewed** to continue.
+
+The header counts human annotations matched by the system. **Your review** counts predictions you have checked. A paper can have more predictions than annotations. **Other annotations considered** lists alternative comparisons for this prediction, separate from the selected pair.
 
 ![A selected reference and AI statement with evidence and two review choices](images/workbench-review.png)
 
@@ -41,17 +45,31 @@ The saved experiments are examples. A new paper can be imported and scored even 
 
 **Missed by AI** means the system could not pair a human annotation with an AI prediction. When candidates are available, use **Review predictions** to inspect them one at a time. **Save match** links the selected prediction. Each annotation can be claimed once per review, within the same gene and category.
 
-**Change result** lets you pick a **model**, **gene selection method** and **output limit per call**. Only saved combinations appear. A disabled limit means only one is available. **Not recorded** means the run did not record a limit. The picker keeps the limit across changes when possible and flags a fallback. Open **saved versions** or **Result details** for the review stage, policy, settings and run ID. Browsing never submits a model request.
+### Choose a different result
 
-To correct the reference itself, use **Edit** beside the annotation or **More → Edit annotations**. Saving a change creates a local revision and starts a new review for that revision. Previously saved results keep their original reference set.
+**Change result** opens saved results without running a model. A fixed value appears as text. A menu appears when several choices are available. Your library may contain fewer versions than the example below.
+
+![Saved result picker with an AI model, gene selection method, fixed answer limit, scoring version and expandable run details](images/workbench-result.png)
+
+| Field | What it means |
+|---|---|
+| AI model | Which model extracted the statements from the article. |
+| How the AI looked for genes | B lets the AI find genes. A1 supplies all targets together. A2 asks about each supplied gene separately. |
+| Answer limit | Maximum answer length in tokens, per paper for B and A1 or per gene for A2. Look for a warning if your previous limit is unavailable. |
+| Scoring version | Exact scoring matches standardized terms. Judge review also checks for equivalent wording. The v1 and v2 labels identify the matching rules. |
+| Run details | Full model identifiers, prompt version, saved parameters and run ID, when recorded. |
 
 ## Edit annotations and check revisions
+
+Use **Edit annotation** to correct the reference itself or **More → Edit annotations** for the full list. If a change would regenerate the statement or clear its ontology ID, the editor explains this before saving. A change starts a new local revision. Previous results and reviews keep their original references.
 
 See the [annotation editor](images/workbench-annotations.png) with a 53-fact reference set.
 
 Search by gene, term or ontology ID and optionally select a category. Select a row to edit or remove that fact. **Revision history** opens a read-only list, with the current version first. Expand a revision to see added and removed annotations, completion status changes and the full set. An edit appears as the old fact removed and the new fact added. Revision 0 shows the original set.
 
 ## Understand scores and compare results
+
+Open **How to read these scores** on a score or comparison page for the definitions of B, A1, A2, precision, recall and F1.
 
 See the [score summary for A2](images/workbench-scores.png) and [comparison filtered to blind extraction](images/workbench-comparison.png) for PMID 19809494 in the expanded study.
 

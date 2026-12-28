@@ -174,15 +174,16 @@ fallbacks. `gold.json` and `balanced.json` preserve the frozen selections;
 
 ## Correspondence audit
 
-The local reorganization was checked on 2026-10-16:
+The local data audit on 2026-12-28 found 4,322 download files in `pmc_papers/`.
+Of these, 3,008 contain a “No result can be found” response and 17 contain only
+a title and abstract. The remaining 1,297 contain article body text. Each has a
+byte-identical copy in `pmc_papers_selected/`, the input to notebook 01.
 
-- The original `pmc_papers/` corpus contains 4,322 paper JSON files; the selected
-  subset contains 1,297. Unselected corpus papers are not missing benchmark data.
 - `papers.jsonl` contains exactly 1,297 unique PMIDs. Every record has curated
   facts, target genes, a corresponding selected BioC paper, and a corresponding
   `raw/ground_truth/by_paper/Alliance_Groundtruth_wb_<PMID>.json` file.
-- All 468 Gold and 812 Balanced PMIDs exist in the normalized dataset and have
-  facts. These are overlapping selections from the same 1,297-paper dataset.
+- The frozen Gold and Balanced selections contain 468 and 812 papers respectively.
+  They share 416 papers, covering 864 distinct PMIDs in the normalized dataset.
 - macOS `._*` metadata files are excluded from paper counts and processing.
 
 Full raw sources and `prepared/` are not included on GitHub. Historical local

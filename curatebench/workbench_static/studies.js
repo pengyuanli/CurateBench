@@ -73,6 +73,7 @@ async function studyView() {
   $('content').innerHTML = `<section class="panel tool-panel" id="study-page">
     <div class="tool-heading"><div><h2>Compare results</h2>${compareTabs(true)}</div>
       <button id="download-table" type="button" disabled>Download CSV</button></div>
+    ${scoreGuide()}
     <div id="study-tools" class="toolbar"></div>
     <div id="study-title" role="status">Reading completed reports…</div>
     <div id="study-table"></div><p class="small" id="study-note"></p>
@@ -141,7 +142,7 @@ async function studyView() {
         reportTable(['Model', 'F1 · '+low, 'F1 · '+high, 'Change', 'Parse errors', 'Limit hits'], rows, context);
         if ($('paper-scores')) paperScores(limits, method, $('study-stage').value, context);
         note.textContent = 'Read each pair from ' + low + ' to ' + high + ' tokens. Change is in percentage points. ' +
-          'The last two columns count papers. ' +
+          'Parse errors count papers with unreadable answers. Limit hits count papers where an answer reached the length limit. ' +
           (method === 'A2' ? 'Each gene has its own limit. A paper counts once if any call hits the limit. ' : '') +
           'The paper set, prompts and scoring policy match. ' +
           'Sampling and the serving date can also affect scores.';
@@ -191,7 +192,7 @@ async function studyView() {
           categories[category], $('study-stage')?.selectedOptions[0].textContent, s.policy,
           stage === 'fact_reviewed' && s.judge_model].filter(Boolean).join(' · ');
         title.innerHTML = '<h3>' + esc(s.papers + ' papers · ' + s.models + ' models') + '</h3><p class="small">' +
-          esc([s.policy && 'Policy '+s.policy, stage === 'fact_reviewed' && ('Judge · '+(s.judge_model || 'Not recorded')),
+          esc([stage === 'fact_reviewed' && ('Judge · '+(s.judge_model || 'Not recorded')), s.policy && 'Matching rules '+s.policy,
             usage ? 'Extraction totals across papers' : quality ? 'Counts are papers' : 'Scores pool counts across papers'].filter(Boolean).join(' · ')) + '</p>';
         const heads = ['Model','Method','Limit / call', ...(usage ? ['Input tokens','Output tokens','Generation (s)'] : quality ?
           ['Usable','Strictly valid','Parse errors','Limit hits'] :

@@ -22,7 +22,7 @@ const papers = range(468, (i) => ({
   title: 'Study ' + i + (i % 2 ? ' Alpha' : ' Beta'),
   runs: i <= 8 ? runs : [],
 }));
-const catalog = { papers, categories: [], job_options: { models, output_limits: [1536, 2048, 4096] } };
+const catalog = { papers, categories: ['molecular_functions'], job_options: { models, output_limits: [1536, 2048, 4096] } };
 const assets = { '/': 'index.html', '/style.css': 'style.css', '/app.js': 'app.js', '/studies.js': 'studies.js' };
 const origin = 'http://curatebench.invalid';
 
@@ -63,9 +63,17 @@ test('saved selections, output limits, study scores and job confirmation remain 
       if (url.pathname === '/api/paper') {
         const current = runs.find((r) => r.id === url.searchParams.get('run'));
         const record = papers.find((p) => p.pmid === url.searchParams.get('pmid'));
-        const view = { record, history: [], annotation_status: 'complete' };
-        const detail = current && { run: current, track: current.track, metrics: {}, predictions: [], references: [] };
-        return route.fulfill({ json: { view, detail, human: { counts: {}, decisions: [] } } });
+        const ref = { gene: 'pat-10', category: 'molecular_functions', status: 'TP', prediction_id: 'p1',
+          ground_truth_id: 'r1', term: 'calcium ion binding', annotation: 'Full reference statement' };
+        const pred = { ...ref, term: 'calcium binding', statement: 'Full prediction statement',
+          review_status: 'semantic_match', match_method: 'llm_judge', candidates: [
+            { ground_truth_id: 'r2', equivalent: false, ground_truth_term: 'Other term', reason: 'Different function' },
+            { ground_truth_id: 'r1', equivalent: true, reason: 'Equivalent terms' },
+          ] };
+        const view = { record, history: [], annotation_status: 'complete', references: [ref] };
+        const detail = current && { run: current, track: current.track, metrics: {}, predictions: [pred], references: [ref] };
+        const counts = { matched: 0, no_match: 0, scorable: 1, unreviewed: 1 };
+        return route.fulfill({ json: { view, detail, human: { counts, decisions: [] } } });
       }
     }
     errors.push(request.method() + ' ' + url.pathname);
@@ -94,7 +102,17 @@ test('saved selections, output limits, study scores and job confirmation remain 
   await el('paper-status').selectOption('with');
   await search('paper-search', '90000002');
   await el('inspector').waitFor();
+  assert.equal(await el('inspector .reference p').innerText(), 'calcium ion binding');
+  assert.equal(await el('inspector .prediction p').innerText(), 'calcium binding');
+  assert.match(await el('inspector .rationale').innerText(), /Equivalent terms/);
+  assert.ok(await el('inspector .alternative').isHidden());
+  await click('wording summary');
+  assert.match(await el('wording').innerText(), /Full reference statement[\s\S]*Full prediction statement/);
+  await click('inspector .other-comparisons summary');
+  assert.match(await el('inspector .alternative').innerText(), /Different function/);
+  assert.ok(await el('match').isVisible());
   await click('change-run');
+  assert.ok(await el('run-summary').isHidden());
   await click('model-picker');
   await search('choice-dialog input', 'Model-22');
   assert.equal(await el('model').inputValue(), 'group/Model-22');
@@ -108,6 +126,7 @@ test('saved selections, output limits, study scores and job confirmation remain 
   await click('versions summary');
   await click('run-picker');
   await search('choice-dialog input', 'experiment_17');
+  assert.match(await el('run-summary').innerText(), /experiment_17/);
   assert.equal(await el('result-limit').inputValue(), '2048');
   await el('result-limit').selectOption('4096');
   assert.equal(await el('run').inputValue(), 'long');
@@ -116,10 +135,14 @@ test('saved selections, output limits, study scores and job confirmation remain 
   assert.match(await el('version-note').innerText(), /review stage/);
   await el('track').selectOption('A1');
   assert.ok(await el('result-limit').isDisabled());
+  assert.ok(await el('result-limit').isHidden());
+  assert.match(await el('limit-field .fixed-value').innerText(), /2,048 tokens/);
+  assert.ok(await el('run').isHidden());
   assert.ok(await el('version-note').isHidden());
   assert.match(await el('limit-note').innerText(), /unavailable/);
   assert.equal(await el('run').inputValue(), 'targeted');
   await el('track').selectOption('B');
+  assert.ok(await el('result-limit').isVisible());
   assert.equal(await el('run').inputValue(), 'version-17');
   await click('result-form .primary');
   await el('modal').waitFor({ state: 'hidden' });

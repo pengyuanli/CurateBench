@@ -203,7 +203,10 @@ function searchableSelect(id, title, describe = () => '') {
   const select = $(id);
   $(id + '-picker')?.remove();
   select.oninvalid = null;
-  select.hidden = select.options.length - Number(select.options[0]?.value === '') > 8;
+  const longVersion = id === 'run' && select.options.length > 1 && [...select.options].some(
+    (opt) => opt.textContent.length > (matchMedia('(max-width: 540px)').matches ? 32 : 55),
+  );
+  select.hidden = longVersion || select.options.length - Number(select.options[0]?.value === '') > 8;
   if (!select.hidden) return;
   const button = document.createElement('button');
   button.id = id + '-picker';
@@ -265,15 +268,21 @@ function limitsFor(pool) {
   values.sort((a,b) => (Number(a) || Infinity) - (Number(b) || Infinity));
   return values.map((key) => option(key, key === 'unknown' ? 'Not recorded' : tokenCount(key) + ' tokens')).join('');
 }
-function methodSummary(run) {
-  const s = run.settings || {};
-  return [
-    s.prompt_version && 'Prompt ' + s.prompt_version,
-    s.section_mode && nice(s.section_mode) + ' input',
-    s.temperature != null && 'Temperature ' + s.temperature,
-    s.qwen_enable_thinking != null && (s.qwen_enable_thinking ? 'Thinking on' : 'Thinking off'),
-    run.judge_model && 'Judge ' + modelName({ model: run.judge_model }),
-  ].filter(Boolean).join(' · ');
+function runDetails(run) {
+  const settings = run.settings || {};
+  const entries = [
+    ['Extraction model', run.model],
+    ['Matching policy', protocol(run) || 'Not recorded'],
+    ...(run.has_review ? [['Judge model', run.judge_model || 'Not recorded']] : []),
+    ['Output limit', limitText(run)],
+    ...Object.entries(settingNames).filter(([key]) => settings[key] != null).map(([key, label]) => {
+      const value = settings[key];
+      return [label, typeof value === 'boolean' ? yesNo(value) : value];
+    }),
+    ['Run ID', run.run_id],
+    ['Result ID', run.id],
+  ];
+  return entries.map(([label, value]) => '<dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd>').join('');
 }
 function runLabel(r) {
   const stage = r.has_review ? 'With judge' : 'Exact only';
@@ -310,7 +319,9 @@ function matchingRun(pool, cur) {
 }
 function versionLabel(r) {
   const source = r.received ? r.label.slice(r.model.length).replace(/^ · /, '') : r.job_id ? 'Local run' : '';
-  return [source, r.has_review ? 'With judge' : 'Exact only', protocol(r)].filter(Boolean).join(' · ');
+  const review = r.judge_model ? 'Judge · ' + modelName({model: r.judge_model}) : 'Judge review';
+  return [protocol(r), r.received ? source || 'Shared review' : source,
+    r.has_review ? review : 'Exact matches only'].filter(Boolean).join(' · ');
 }
 function versionOptions(pool) {
   const labels = pool.map(versionLabel);
@@ -337,7 +348,7 @@ function versionOptions(pool) {
     .join('');
 }
 
-const trackNames = { B: 'Genes found by the model', A1: 'Supplied gene list', A2: 'One gene at a time' };
+const trackNames = { B: 'AI finds the genes', A1: 'All supplied genes together', A2: 'One supplied gene at a time' };
 function controls() {
   const d = state.detail;
   $('pmid').textContent = 'PMID ' + state.pmid;
@@ -348,7 +359,11 @@ function controls() {
   $('compare').disabled = false;
   $('details').disabled = !d && !state.job;
   $('change-run').hidden = state.tab !== 'facts' || runs().length < 2;
-  if (state.tab === 'compare' || state.tab === 'annotations' || state.tab === 'studies') {
+  if (state.tab === 'studies' || (state.tab === 'compare' && !d)) {
+    $('result').textContent = 'Comparing results across papers';
+    return;
+  }
+  if (state.tab === 'compare' || state.tab === 'annotations') {
     $('result').textContent = d
       ? [modelName(d.run), tracks[d.track], limitText(d.run)].join(' · ')
       : 'No saved predictions';
@@ -370,7 +385,8 @@ function controls() {
       : d.score_stage === 'judge_adjusted_partial'
         ? 'Partial review'
         : '';
-  $('result').textContent = [model, tracks[d.track], limitText(d.run), score, stage].filter(Boolean).join(' · ');
+  const version = protocol(d.run);
+  $('result').textContent = [model, tracks[d.track], limitText(d.run), version && 'Rules ' + version, score, stage].filter(Boolean).join(' · ');
 }
 async function chooseResult() {
   await refreshCatalog();
@@ -390,40 +406,50 @@ async function chooseResult() {
     .sort((a, b) => a[1].localeCompare(b[1], 'en', { numeric: true }))
     .map(([id, name]) => option(id, names.indexOf(name) === names.lastIndexOf(name) ? name : id));
   modal(
-    'Choose a result',
+    'Choose a saved result',
     `<form id="result-form">
-    ${field('Model', '<select id="model">' + choices.join('') + '</select>')}
-    ${field('How were genes selected?', '<select id="track"></select>')}
-    ${field('Output limit per call', '<select id="result-limit"></select>')}
-    <small id="limit-note" role="status" hidden></small>
+    ${field('AI model', '<select id="model">' + choices.join('') + '</select>')}
+    ${field('How the AI looked for genes', '<select id="track"></select>')}
+    <label id="limit-field" class="field"><span id="limit-label"></span><select id="result-limit"></select></label>
+    <small id="limit-note" class="selection-note" role="status" hidden></small>
+    ${field('Scoring version', '<select id="run"></select>')}
+    <small id="version-note" class="selection-note" role="status" hidden></small>
     <details id="versions">
-      <summary id="versions-label"></summary>
-      ${field('Saved result', '<select id="run"></select>')}
-      <div id="run-summary" class="small"></div>
+      <summary>Run details</summary>
+      <dl id="run-summary" class="readout"></dl>
     </details>
-    <small id="version-note" role="status" hidden></small>
-    <div><button class="primary">Open result</button></div></form>`,
+    <div class="result-actions"><small>Opens a saved result without running AI.</small><button class="primary">Open result</button></div></form>`,
   );
+  // A single saved value is information, not a choice. Retain the underlying
+  // select for the same model / method / limit / version selection logic.
+  function showField(id) {
+    const select = $(id);
+    const label = select.closest('label');
+    label.querySelector('.fixed-value')?.remove();
+    const fixed = select.options.length === 1;
+    label.classList.toggle('fixed-field', fixed);
+    if (fixed) {
+      select.hidden = true;
+      const value = document.createElement('span');
+      value.className = 'fixed-value';
+      value.textContent = select.selectedOptions[0].textContent;
+      label.append(value);
+    }
+  }
   let selected = current;
   const picked = new Map();
   function preview() {
     selected = opts.find((r) => r.id === $('run').value);
     picked.set(JSON.stringify([selected.model, selected.track, limitKey(selected)]), selected);
-    const n = $('run').options.length;
-    const stage = selected.has_review ? 'Includes judge review' : 'Exact matching only';
-    $('versions-label').textContent =
-      (selected.received ? 'Shared review' : stage) +
-      ' · ' +
-      (n === 1 ? 'Result details' : n + ' saved versions');
-    $('run-summary').textContent = [methodSummary(selected), 'Run ' + selected.run_id, 'ID ' + selected.id.slice(-6)].filter(Boolean).join(' · ');
+    $('run-summary').innerHTML = runDetails(selected);
     const changes = [];
-    if (selected.policy !== current.policy) changes.push('scoring policy');
+    if (selected.policy !== current.policy) changes.push('scoring version');
     if (!!selected.has_review !== !!current.has_review) changes.push('review stage');
-    else if (selected.judge_model !== current.judge_model && selected.has_review) changes.push('recorded judge');
+    else if (selected.judge_model !== current.judge_model && selected.has_review) changes.push('judge model');
     const warning = $('version-note');
     warning.hidden = !changes.length;
     warning.textContent = changes.length
-      ? 'This selection also changes the ' + changes.join(' and ') + '. Check the saved version before comparing scores.'
+      ? 'Changing the ' + changes.join(' and ') + ' can change which statements match.'
       : '';
   }
   const matchingScope = () => opts.filter((r) => r.model === $('model').value && r.track === $('track').value);
@@ -434,6 +460,7 @@ async function chooseResult() {
     $('run').innerHTML = versionOptions(pool);
     $('run').value = target.id;
     searchableSelect('run', 'Choose a saved version', (id) => pool.find((r) => r.id === id).run_id);
+    showField('run');
     preview();
   }
   function updateLimits() {
@@ -443,11 +470,12 @@ async function chooseResult() {
     select.innerHTML = limitsFor(pool);
     select.value = limitKey(matchingRun(pool, selected));
     select.disabled = select.options.length === 1;
+    $('limit-label').textContent = $('track').value === 'A2' ? 'Answer limit per gene' : 'Answer limit per paper';
     searchableSelect('result-limit', 'Choose an output limit');
+    showField('result-limit');
     const note = $('limit-note');
     note.textContent = wanted !== select.value
-      ? 'The previous limit is unavailable for this selection. Check the new limit above.'
-      : select.disabled ? 'Only one limit is saved for this selection.' : '';
+      ? 'The previous limit is unavailable for this selection. Check the new limit above.' : '';
     note.hidden = !note.textContent;
     updateVersions();
   }
@@ -457,10 +485,13 @@ async function chooseResult() {
     );
     $('track').innerHTML = methods.map((t) => option(t, trackNames[t] + ' (' + t + ')')).join('');
     if (methods.includes(selected.track)) $('track').value = selected.track;
+    $('track').hidden = false;
+    showField('track');
     updateLimits();
   }
   if (models.has(current.model)) $('model').value = current.model;
   searchableSelect('model', 'Choose a model');
+  showField('model');
   $('model').onchange = updateMethods;
   $('track').onchange = updateLimits;
   $('result-limit').onchange = () => {
@@ -603,7 +634,7 @@ function comparisonView() {
   const options = [option('all', 'All facts')];
   if (counts.scorable) {
     options.push(
-      option('open', 'Needs my review'),
+      option('open', 'Predictions to review'),
       option('done', 'Reviewed by me'),
       option('different', 'I disagree with the result'),
     );
@@ -702,7 +733,7 @@ function comparisonView() {
     else
       $('inspector').innerHTML = empty(
         state.filter === 'open' && !counts.unreviewed
-          ? 'Review complete.'
+          ? 'All eligible predictions reviewed.'
           : 'Choose a fact to see the comparison.',
       );
     const selected = body.querySelector('.selected');
@@ -765,38 +796,37 @@ function decisionExplanation(p, selectedPair) {
   const method = p.review_status;
   const explanations = {
     semantic_match: [
-      'Why the judge matched them',
+      'AI judge · Match',
       selectedPair?.reason || p.judge_reason || 'The statements describe the same fact.',
     ],
-    exact_match: ['Why they match', 'The gene, category and normalized term agree.'],
-    unreviewed: ['Review pending', 'Some possible matches are still waiting for the judge.'],
+    exact_match: ['Exact match', 'The gene, category and term agree after standardizing the wording.'],
+    unreviewed: ['Judge review incomplete', 'Some possible matches have not been assessed.'],
     reviewed_no_match: [
-      'Why there is no match',
-      'The judge did not assign an annotation to this prediction.',
+      'No annotation matched',
+      'The automatic review did not link this prediction to an annotation.',
     ],
-    no_candidate: ['Why there is no match', 'No remaining annotation has this gene and category.'],
+    no_candidate: ['No annotation matched', 'No remaining annotation has this gene and category.'],
     unscored: ['Not scored', 'This category is unscored or the annotations are still in progress.'],
   };
   const [label, reason] = explanations[method] || ['Automatic decision', 'No decision recorded.'];
+  return `<section class="rationale">${block(label, reason)}</section>`;
+}
+
+function otherComparisons(p, selectedPair) {
   const rest = (p.candidates || []).filter((pair) => pair !== selectedPair);
-  const details = rest.length
-    ? `<details class="expand"><summary>Other annotations checked (${rest.length})</summary>
-    ${rest
-      .map(
-        (
-          pair,
-        ) => `<div class="partition"><strong>${esc(pair.ground_truth_term || pair.ground_truth_id)}</strong>
-      <small>${esc(pairOutcome(pair))}</small><p>${esc(pair.reason || '')}</p></div>`,
-      )
-      .join('')}</details>`
-    : '';
-  return `<section class="rationale">${block(label, reason)}${details}</section>`;
+  if (!rest.length) return '';
+  const title = selectedPair ? 'Other annotations considered' : 'Candidate annotations';
+  return `<details class="other-comparisons"><summary>${title} (${rest.length})</summary>
+    <p>${selectedPair ? 'Other possible matches' : 'Possible matches'} for “${esc(p.term || p.statement)}”</p>
+    ${rest.map(pair => `<div class="alternative"><strong>${esc(pair.ground_truth_term || pair.ground_truth_id)}</strong>
+      <span>${esc(pairOutcome(pair))}</span>${pair.reason ? '<p>' + esc(pair.reason) + '</p>' : ''}</div>`).join('')}
+    </details>`;
 }
 
 function pairOutcome(pair) {
   if (!pair) return 'This pair was not assessed.';
   if (pair.equivalent == null) return 'Awaiting the judge’s decision.';
-  if (pair.equivalent === false) return 'The judge found a difference.';
+  if (pair.equivalent === false) return 'Different meaning';
   return pair.judge_assignment === 'accepted_one_to_one'
     ? 'Matched by the judge.'
     : 'Equivalent, but not assigned to this pair.';
@@ -835,7 +865,7 @@ function predictionReview(p, currentRef, reviewed, total) {
   if (state.view.annotation_status !== 'complete')
     return '<div class="review-box"><p>Complete the human annotations before reviewing predictions.</p><button class="link" id="manage-refs">Edit annotations</button></div>';
   const human = decisionFor(p);
-  const progress = `<small class="progress">${reviewed} of ${total} reviewed</small>`;
+  const progress = `<small class="progress">${reviewed} of ${total} ${total === 1 ? 'prediction' : 'predictions'} reviewed</small>`;
   if (human) {
     const verdict = state.view.references.find((ref) => ref.ground_truth_id === human.ground_truth_id);
     const different = verdict && verdict.ground_truth_id !== currentRef?.ground_truth_id;
@@ -848,14 +878,14 @@ function predictionReview(p, currentRef, reviewed, total) {
   const refs = availableReferences(p);
   const direct = currentRef && refs.some((ref) => ref.ground_truth_id === currentRef.ground_truth_id);
   let question = direct
-    ? 'Do these statements describe the same fact?'
-    : 'Does this match another annotation?';
-  if (!refs.length) question = 'No unused annotation has the same gene and category.';
+    ? 'Do the annotation and AI prediction mean the same thing?'
+    : 'Does this prediction match an available annotation?';
+  if (!refs.length) question = 'No unused annotation has this gene and category.';
   return `<section class="review-box"><div class="caption"><strong>Your review</strong>${progress}</div>
     <p>${question}</p><div class="buttons">
     ${refs.length ? `<button class="primary" id="match" data-ref="${esc(direct ? currentRef.ground_truth_id : '')}">${direct ? 'Match' : 'Choose a match'}</button>` : ''}
-    <button id="no-match">No match</button>
-    ${direct && refs.length > 1 ? '<button class="link" id="other">Different match</button>' : ''}
+    <button id="no-match" title="Record that no annotation matches this prediction">No match</button>
+    ${direct && refs.length > 1 ? '<button class="link" id="other">Choose another annotation</button>' : ''}
     ${!refs.length ? '<button class="link" id="manage-refs">Edit annotations</button>' : ''}</div></section>`;
 }
 
@@ -890,6 +920,34 @@ function missingReview(r, currentRef, alternatives) {
     <div class="buttons"><button class="primary" id="link-prediction">Review ${count === 1 ? 'prediction' : count + ' predictions'}</button></div></section>`;
 }
 
+// Keep the biological terms together. Preserve the exact wording, including
+// qualifiers, even when the model and curator used the same ontology term.
+function factComparison(r, p, referenceLabel, editable, status) {
+  const annotation = r?.annotation || r?.term;
+  const statement = p?.statement || p?.term;
+  const hasWording = (r?.term && r.term !== annotation) || (p?.term && p.term !== statement);
+  const emptyRef = status === 'FP' ? 'No matching annotation' : 'No annotation assigned';
+  const emptyPred = status === 'FN' ? 'No matching prediction' : 'No prediction assigned';
+  return `<div class="comparison">
+    <div class="pair">
+      <section class="reference">
+        <h3>${referenceLabel}</h3>
+        ${r ? '<p>' + esc(r.term || annotation) + '</p>' : '<p class="absent">' + emptyRef + '</p>'}
+        ${r?.ontology_id ? '<span class="ontology">' + esc(r.ontology_id) + '</span>' : ''}
+      </section>
+      <section class="prediction">
+        <h3>AI prediction</h3>
+        ${p ? '<p>' + esc(p.term || statement) + '</p>' : '<p class="absent">' + emptyPred + '</p>'}
+      </section>
+    </div>
+    ${editable ? '<button id="edit-ref" class="link">Edit annotation</button>' : ''}
+    ${hasWording ? `<details id="wording"><summary>Full wording</summary>
+      ${r ? block(referenceLabel, annotation) : ''}
+      ${p ? block('AI prediction', statement) : ''}
+    </details>` : ''}
+    </div>`;
+}
+
 function inspector(x, reviewed, total) {
   const { r, p } = x;
   const peer = state.detail.received;
@@ -912,23 +970,15 @@ function inspector(x, reviewed, total) {
     ? inspectReview('Shared by ' + (peer.reviewer || 'a collaborator'), peer, p, peer.references) +
       inspectReview('Your original review', state.original_review, p, state.view.references)
     : '';
-  const comparison = `<div class="pair">
-    <section class="reference"><div class="caption"><strong>${referenceLabel}</strong>
-      ${r?.ontology_id ? '<span class="ontology">' + esc(r.ontology_id) + '</span>' : ''}
-      ${editable ? '<button id="edit-ref" class="link">Edit</button>' : ''}</div>
-      ${r ? '<p>' + esc(r.annotation || r.term) + '</p>' : '<p class="absent">' + (status === 'FP' ? 'The system found no matching human annotation for this prediction.' : 'No annotation assigned.') + '</p>'}</section>
-    <section class="prediction"><div class="caption"><strong>AI prediction</strong></div>
-      ${p ? '<p>' + esc(p.statement || p.term) + '</p>' : '<p class="absent">The system found no matching AI prediction for this annotation.</p>'}</section>
-    </div>`;
   $('inspector').innerHTML = `<div class="review-head">
     <h2>${esc(r?.gene || p.gene)}</h2><span>${esc(categories[category] || nice(category))}</span>
-    <span class="outcome ${status.toLowerCase()}">${labels[status]}</span>
     <button id="back-list" class="link">Back to facts</button></div>
-    ${comparison}
+    ${factComparison(r, p, referenceLabel, editable, status)}
     ${p ? decisionExplanation(p, related) : ''}
     ${evidenceView(evidence)}
     ${reviewerContext}
-    ${p ? predictionReview(p, currentRef, reviewed, total) : missingReview(r, currentRef, alternatives)}`;
+    ${p ? predictionReview(p, currentRef, reviewed, total) : missingReview(r, currentRef, alternatives)}
+    ${p ? otherComparisons(p, related) : ''}`;
   on('back-list', 'click', () => document.querySelector('.alignment').scrollIntoView({ block: 'start' }));
   on('next-fact', 'click', nextUnreviewed);
   on('manage-refs', 'click', () => openView('annotations'));
@@ -1160,13 +1210,22 @@ function scoreGroups(rows) {
   const list = [...groups.values()];
   for (const g of list) {
     const protocols = list.filter((x) => x.mode === g.mode && x.policy === g.policy);
-    const label = g.mode === 'reviewed' ? 'Judge-reviewed' : 'Exact matches';
+    const label = g.mode === 'reviewed' ? 'With judge review' : 'Exact matches';
     const suffix = protocols.length > 1 ? ' · ' + (g.judge ? g.judge.slice(0, 7) : 'Unrecorded judge') : '';
     g.name = label + ' · ' + (protocol(g) || 'Unknown policy') + suffix;
   }
   return list;
 }
 const metricLabels = { precision: 'Precision', recall: 'Recall', f1: 'F1' };
+function scoreGuide() {
+  return `<details class="score-guide"><summary>How to read these scores</summary>
+    <p><strong>B</strong> lets the AI find genes. <strong>A1</strong> gives it the whole gene list. <strong>A2</strong> asks about each gene separately.</p>
+    <p><strong>Precision</strong> · Of the AI predictions scored, what share matched an annotation?</p>
+    <p><strong>Recall</strong> · Of the reference annotations, what share did the AI recover?</p>
+    <p><strong>F1</strong> · A combined score. It is high only when both precision and recall are high.</p>
+    <p><strong>Exact</strong> uses standardized terms. <strong>Judge review</strong> also allows different wording with the same meaning. Check the cited passage separately for evidence.</p>
+  </details>`;
+}
 const factCounts = { TP: 'Matched', FP: 'Unmatched', FN: 'Missed' };
 const metricHelp = {
   precision: 'Share of scored AI predictions that match a reference annotation.',
@@ -1243,7 +1302,8 @@ async function compareView() {
       <div><h2>Compare results</h2>${compareTabs(false)}</div>
       <div id="score-groups"></div>
     </div>
-    <p class="small">PMID ${esc(pmid)} · Same article and reference annotations</p>
+    <p class="small">PMID ${esc(pmid)} · Same paper and annotations. Select a model in the table to review its predictions.</p>
+    ${scoreGuide()}
     <div id="compare-tools"></div>
     <div id="compare-body"></div>
     <p class="small tool-footer" id="comparison-note" role="status">Checking saved results…</p>
@@ -1650,16 +1710,14 @@ function annotationForm(index) {
       field(
         'Category',
         '<select id="category">' +
-          state.catalog.categories.map((c) => option(c, nice(c))).join('') +
+          state.catalog.categories.map((c) => option(c, categories[c] || nice(c))).join('') +
           '</select>',
       ) +
       '</div>' +
       field('Ontology term', '<input id="term" required>') +
       field('Ontology ID (optional)', '<input id="ontology">') +
-      field('Statement (optional; generated if blank)', '<textarea id="statement" rows="3"></textarea>') +
-      (f.source_refs?.length || f.evidence_codes?.length
-        ? '<small>Changing the gene, category, term or ID leaves the previous source and evidence metadata with the earlier revision.</small>'
-        : '') +
+      field('Statement (generated if blank)', '<textarea id="statement" rows="3"></textarea>') +
+      '<small id="edit-preview" role="status" hidden></small>' +
       '<div class="buttons"><button class="primary">Save annotation</button>' +
       (index !== undefined ? '<button type="button" id="remove-fact">Remove annotation</button>' : '') +
       '</div></form>',
@@ -1669,8 +1727,7 @@ function annotationForm(index) {
   $('term').value = f.ontology_label || '';
   $('ontology').value = f.ontology_id || '';
   $('statement').value = f.statement || '';
-  form('annotation-form', () => {
-    const updated = facts.slice();
+  function draft() {
     const edited = {
       gene_name: $('gene').value.trim(),
       category: $('category').value,
@@ -1681,10 +1738,27 @@ function annotationForm(index) {
     const changed =
       index !== undefined &&
       ['gene_name', 'category', 'ontology_label', 'ontology_id'].some((k) => (f[k] || '') !== edited[k]);
-    if (changed && edited.statement === f.statement) edited.statement = '';
-    if (changed && edited.ontology_label !== f.ontology_label && edited.ontology_id === f.ontology_id)
+    const notices = [];
+    if (changed && edited.statement === f.statement) {
+      edited.statement = '';
+      if (f.statement) notices.push('Saving will regenerate the statement unless you edit it.');
+    }
+    if (changed && edited.ontology_label !== f.ontology_label && edited.ontology_id === f.ontology_id) {
       edited.ontology_id = '';
-    updated[index ?? updated.length] = changed ? edited : { ...f, ...edited };
+      if (f.ontology_id) notices.push('Enter the new term’s ID or the old ID will be cleared.');
+    }
+    if (changed && (f.source_refs?.length || f.evidence_codes?.length))
+      notices.push('The original source and evidence metadata will stay with the previous revision.');
+    return { fact: changed ? edited : { ...f, ...edited }, notices };
+  }
+  $('annotation-form').oninput = () => {
+    const { notices } = draft();
+    $('edit-preview').hidden = !notices.length;
+    $('edit-preview').textContent = notices.join(' ');
+  };
+  form('annotation-form', () => {
+    const updated = facts.slice();
+    updated[index ?? updated.length] = draft().fact;
     return saveFacts(updated, state.view.annotation_status);
   });
   on('remove-fact', 'click', () => {
@@ -1760,6 +1834,7 @@ function runView() {
         </section>
       </div>
       ${before}
+      ${scoreGuide()}
       <div class="score-sub">
         <section><h3>Extraction and judge</h3>
           ${dl([
@@ -2116,7 +2191,7 @@ function jobForm(rescore = false) {
                 .join('') +
               '</select>',
           ) +
-          '<div id="budget">' + field('Output limit per call', '<select id="job-cap">' +
+          '<div id="budget">' + field('Maximum answer length per request', '<select id="job-cap">' +
             caps.map((n) => option(n, tokenCount(n) + ' tokens')).join('') + '</select>') + '</div>' +
           '<small id="call-count"></small>') +
       '<small id="job-note"></small>' +
@@ -2148,9 +2223,11 @@ function jobForm(rescore = false) {
       const missing = t !== 'B' && !n;
       $('job-form').querySelector('button.primary').disabled = missing;
       $('call-count').textContent = missing
-        ? 'A targeted extraction requires a target gene list.'
-        : (t === 'A2' ? n : 1) + ' extraction call' + (t === 'A2' && n !== 1 ? 's' : '') + ' for this paper.' +
-          (t === 'A2' && selectedModel().limit ? ' Each gene gets its own output limit.' : '');
+        ? 'This paper has no target genes listed. Choose “AI finds the genes (B)” to continue.'
+        : t === 'A2' ? `The AI reads this paper once per gene (${n} ${n === 1 ? 'request' : 'requests'}).` +
+          (selectedModel().limit ? ' Each answer has its own length limit.' : '')
+        : t === 'A1' ? `The AI receives all ${n} supplied ${n === 1 ? 'gene' : 'genes'} in one request.`
+        : 'The AI reads the paper once and identifies the genes itself.';
     }
   };
   if (!rescore) {

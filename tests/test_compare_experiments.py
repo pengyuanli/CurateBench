@@ -1,5 +1,6 @@
 import csv
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -40,6 +41,24 @@ def write_csv(path, rows):
 
 
 class ThreeTrackComparisonTests(unittest.TestCase):
+    def test_portable_pilots_reproduce_gene_discovery_without_local_outputs(self):
+        studies = (("task1_two_paper_pilot_20261016", "task1_pilot_2papers_20261016"),
+                   ("task1_gold8_budgeted_20261016", "task1_gold8_budgeted_20261016"))
+        for study, sample in studies:
+            with self.subTest(study=study), tempfile.TemporaryDirectory() as tmp:
+                bundle = Path(tmp) / "bundle"
+                shutil.copytree(Path("results/experiments") / study / "bundle", bundle)
+                archive = json.loads((bundle / "comparison/comparison.json").read_text())
+                evaluations = [bundle / "evaluation" / track for track in ("A1", "A2", "B")]
+                papers = Path("data/samples") / f"{sample}.jsonl"
+                output = Path(tmp) / "replay"
+                result = compare_experiments(*evaluations, papers, output)
+                self.assertEqual(result["coverage"]["status"], "complete_selected_set")
+                self.assertEqual(result["gene_discovery"], archive["gene_discovery"])
+                next((bundle / "inference/B/parsed").glob("*.json")).write_text("{}")
+                with self.assertRaisesRegex(ValueError, "changed bundle file"):
+                    compare_experiments(*evaluations, papers, output)
+
     def _runs_with_manifest(self, root, label, pmids, selected):
         run_dir = root / f"{label.lower()}_source_run"
         metadata_dir = run_dir / "metadata"

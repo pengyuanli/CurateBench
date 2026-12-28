@@ -63,9 +63,9 @@ class ReplayEvaluationsTests(unittest.TestCase):
         self.assertFalse(Path("replay").exists())
         pin.unlink()
         Path("bundle/inference/A1/metadata/22822152.json").unlink()
-        with self.assertRaisesRegex(ValueError, "Missing or duplicate extraction"):
+        with self.assertRaisesRegex(ValueError, r"Missing or changed bundle file: inference/A1/metadata/22822152\.json"):
             replay_evaluations("plan.json", "replay")
-        self.assertFalse(Path("replay/run_plan.json").exists())
+        self.assertFalse(Path("replay").exists())
 
 
 if __name__ == "__main__":

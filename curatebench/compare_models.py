@@ -70,7 +70,7 @@ def compare_models(plan_file: str | Path, output: str | Path) -> dict:
             expected_sources = set()
             for model, path in present.items():
                 state = _read(path)
-                verify_comparison_inputs(state, path, track, papers_by_pmid, source_cache)
+                state = verify_comparison_inputs(state, path, track, papers_by_pmid, source_cache)
                 policies.add(matching_policy(state))
                 if len(policies) > 1:
                     raise ValueError("Cannot compare different fact matching policies")

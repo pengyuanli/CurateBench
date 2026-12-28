@@ -84,6 +84,27 @@ class StudySummaryTests(unittest.TestCase):
         self.assertNotIn("(scores.csv)", copied)
         self.assertNotIn(str(self.root), copied)
 
+    def test_summary_distinguishes_unknown_limits_from_known_limits(self):
+        self.comparison()
+        table = self.root / "scores.csv"
+        with table.open(newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        with table.open("w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+            writer.writerows(dict(row, model="Managed", completion_cap="", output_cap_papers="") for row in rows)
+        plan = self.root / "run_plan.json"
+        spec = json.loads(plan.read_text())
+        spec["models"]["managed"] = {"id": "m2", "label": "Managed"}
+        plan.write_text(json.dumps(spec))
+        receipt = self.root / "comparison_manifest.json"
+        manifest = json.loads(receipt.read_text())
+        manifest["published_tables"]["scores.csv"] = sha256_file(table)
+        receipt.write_text(json.dumps(manifest))
+        report = write_summary(self.root, self.output, title="Test").read_text()
+        self.assertIn("4,096. No limit recorded for Managed.", report)
+
     def test_pooled_scores_do_not_count_each_cohort_twice(self):
         self.comparison(pooled=True, reviewed=True)
         report = write_summary(self.root, self.output, title="Test").read_text()

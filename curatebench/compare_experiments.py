@@ -656,7 +656,9 @@ def compare_experiments(
     source_cache = {}
     for label in TRACKS:
         states[label], state_paths[label] = _load_state(evaluation_dirs[label])
-        verify_comparison_inputs(states[label], state_paths[label], label, paper_records, source_cache)
+        states[label] = verify_comparison_inputs(
+            states[label], state_paths[label], label, paper_records, source_cache
+        )
     if len({matching_policy(state) for state in states.values()}) > 1:
         raise ValueError("Cannot compare different fact matching policies")
     row_maps = {label: _rows_by_pmid(states[label]["run_rows"]) for label in TRACKS}

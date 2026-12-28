@@ -150,8 +150,37 @@ def matching_policy(state):
     return policy
 
 
+def _portable_state(state, state_path, track):
+    """Resolve archived artifacts in memory, leaving the original evaluation intact."""
+    bundle = state_path.parent.parent.parent
+    index = bundle / "bundle_manifest.json"
+    if state_path.parent.parent.name != "evaluation" or not index.is_file():
+        return state, None
+    if state_path.parent.name != track:
+        raise ValueError(f"Bundle evaluation does not match track {track}")
+    pins = {item["path"]: item["sha256"] for item in json.loads(index.read_text())["files"]}
+
+    def checked(path):
+        name = path.relative_to(bundle).as_posix()
+        if (not path.is_file() or not path.resolve().is_relative_to(bundle.resolve())
+                or pins.get(name) != sha256_file(path)):
+            raise ValueError(f"Missing or changed bundle file: {name}")
+        return path
+
+    checked(state_path)
+    run = bundle / "inference" / track
+    rows = []
+    for row in state["run_rows"]:
+        pmid = str(row["pmid"])
+        if not pmid.isascii() or not pmid.isdigit():
+            raise ValueError("Invalid PMID in archived evaluation")
+        rows.append({**row, "metadata_file": str(checked(run / "metadata" / f"{pmid}.json")),
+                     "parsed_file": str(checked(run / "parsed" / f"{pmid}.json"))})
+    return {**state, "run_rows": rows}, checked(run / "manifest.json")
+
+
 def verify_comparison_inputs(state, state_path, track, papers, source_cache):
-    """Check the assigned track and reference content for each attempted paper."""
+    """Return a checked comparison state with paths resolved for portable bundles."""
     from curatebench_evaluation import load_prepared_papers
 
     manifest_path = Path(state_path).with_name("evaluation_manifest.json")
@@ -161,14 +190,15 @@ def verify_comparison_inputs(state, state_path, track, papers, source_cache):
     if not manifest_path.is_file():
         if matching_policy(state) == "exact_first_all_pairs_v2":
             raise ValueError(f"Missing evaluation manifest: {manifest_path}")
-        return
+        return state
     manifest = json.loads(manifest_path.read_text())
     if manifest.get("evaluation_state_sha256") and manifest["evaluation_state_sha256"] != sha256_file(state_path):
         raise ValueError(f"Saved evaluation state differs from its manifest: {state_path}")
     source = manifest["source"]
     if any(row["run_id"] != source["run_id"] for row in state["run_rows"]):
         raise ValueError(f"Evaluation state and run manifest disagree: {state_path}")
-    run_path = Path(source["run_manifest"])
+    state, bundled_manifest = _portable_state(state, Path(state_path), track)
+    run_path = bundled_manifest or Path(source["run_manifest"])
     if not run_path.is_file() and state_path.parent.parent.name == "evaluation":
         bundled = state_path.parent.parent.parent / "inference" / state_path.parent.name / "manifest.json"
         if bundled.is_file():
@@ -195,3 +225,4 @@ def verify_comparison_inputs(state, state_path, track, papers, source_cache):
         if row.get("evaluation_status", "evaluated") == "evaluated" and (
                 pmid not in source_papers or source_papers[pmid] != papers.get(pmid)):
             raise ValueError(f"Prepared paper or annotations differ for PMID {pmid}")
+    return state

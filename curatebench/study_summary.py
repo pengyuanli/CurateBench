@@ -180,6 +180,9 @@ def write_summary(folder: Path, output: Path, *, title: str) -> Path:
             lines.append("| " + " | ".join([_cell(model), *values]) + " |")
     caps = sorted({int(r["completion_cap"]) for r in exact.values() if r["completion_cap"]})
     limits = ", ".join(f"{x:,}" for x in caps) if caps else "unreported"
+    missing_limits = sorted({r["model"] for r in exact.values() if not r["completion_cap"]})
+    if caps and missing_limits:
+        limits += ". No limit recorded for " + ", ".join(_cell(name) for name in missing_limits) + "."
     lines += ["", "## Reading these results", "",
               f"**Output limit per call (tokens)** · {limits}", "",
               "Usable counts papers with content the evaluator could score. Parse errors and limit hits also "
